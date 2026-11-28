@@ -4,11 +4,11 @@ One state diagram per PM2 scenario with meaningful lifecycle transitions. Invali
 
 ## Required files
 
-- `01-goal-state.puml` — Ahmed — `#58`
+- `01-goal-state.puml` — Ahmed — `#58` — done
 - `plan-draft-state.puml` — Yomna — `#59` — done
-- `habit-state.puml` — Mostafa — `#60`
+- `habit-state.puml` — Mostafa — `#60` — done
 - `skill-state.puml` — Arwa — `#61` — done
-- `notification-state.puml` — Muhammed — `#62`
+- `notification-state.puml` — Muhammed — `#62` — done
 
 ## Goal rules
 

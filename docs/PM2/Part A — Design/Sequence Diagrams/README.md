@@ -6,9 +6,9 @@ One sequence diagram per PM2 scenario. Show the ordered messages that implement 
 
 - `01-ahmed-complete-goal-sequence.puml` — Ahmed — `#56` — done
 - `generate-goal-plan-sequence.puml` — Yomna — `#59` — done
-- `complete-habit-sequence.puml` — Mostafa — `#60`
+- `complete-habit-sequence.puml` — Mostafa — `#60` — done
 - `add-skill-sequence.puml` — Arwa — `#61` — done
-- `deadline-reminders-sequence.puml` — Muhammed — `#62`
+- `deadline-reminders-sequence.puml` — Muhammed — `#62` — done
 
 ## Rules
 
