@@ -57,7 +57,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task Health_ReturnsHealthy()
+    public async Task TC_10_1_11_Health_ReturnsHealthy()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -68,7 +68,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task AddSkill_ReturnsCreatedActiveSkillThatCanBeRetrieved()
+    public async Task TC_10_1_12_AddSkill_ReturnsCreatedActiveSkillThatCanBeRetrieved()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -93,7 +93,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task AddSkill_SameNameTwice_ReturnsConflict()
+    public async Task TC_10_1_13_AddSkill_SameNameTwice_ReturnsConflict()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -107,7 +107,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task AddSkill_MissingName_ReturnsBadRequest()
+    public async Task TC_10_1_14_AddSkill_MissingName_ReturnsBadRequest()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -121,7 +121,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task AddSkill_InvalidLevel_ReturnsBadRequest()
+    public async Task TC_10_1_15_AddSkill_InvalidLevel_ReturnsBadRequest()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -135,7 +135,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task GetSkill_WhenMissing_ReturnsNotFound()
+    public async Task TC_10_1_16_GetSkill_WhenMissing_ReturnsNotFound()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();
@@ -147,7 +147,7 @@ public class SkillApiTests
     }
 
     [Fact]
-    public async Task GetSkills_WithoutStudentId_ReturnsBadRequest()
+    public async Task TC_10_1_17_GetSkills_WithoutStudentId_ReturnsBadRequest()
     {
         using var factory = new SkillApiFactory();
         using var client = factory.CreateClient();

@@ -10,7 +10,7 @@ namespace Aspirra.SkillService.Tests;
 public class SkillStateTransitionTests
 {
     [Fact]
-    public void NewSkill_StartsInNewState()
+    public void TC_10_1_18_NewSkill_StartsInNewState()
     {
         var skill = new Skill();
 
@@ -18,7 +18,7 @@ public class SkillStateTransitionTests
     }
 
     [Fact]
-    public void Activate_FromNew_BecomesActive()
+    public void TC_10_1_19_Activate_FromNew_BecomesActive()
     {
         var skill = new Skill { Status = SkillStatus.New };
 
@@ -28,7 +28,7 @@ public class SkillStateTransitionTests
     }
 
     [Fact]
-    public void Activate_FromActive_ThrowsInvalidTransition()
+    public void TC_10_1_20_Activate_FromActive_ThrowsInvalidTransition()
     {
         var skill = SkillFixtures.ExistingSqlSkill();
 
@@ -39,7 +39,7 @@ public class SkillStateTransitionTests
     }
 
     [Fact]
-    public async Task AddSkill_WhenDuplicate_SkillIsNeverActivatedOrSaved()
+    public async Task TC_10_1_21_AddSkill_WhenDuplicate_SkillIsNeverActivatedOrSaved()
     {
         Skill? captured = null;
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
@@ -61,7 +61,7 @@ public class SkillStateTransitionTests
     }
 
     [Fact]
-    public async Task AddSkill_WhenUnique_IsSavedInActiveState()
+    public async Task TC_10_1_22_AddSkill_WhenUnique_IsSavedInActiveState()
     {
         Skill? captured = null;
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);

@@ -17,7 +17,37 @@ Owner: `muhammedhanii`. Status/Actual Result are filled from the latest test run
 
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
-| TC-18.1-01 | FR-18.1 | Verify: The system shall send reminders for upcoming assignments and exam deadlines. | Valid request | Requirement satisfied | — | Planned |
+| TC-18.1-01 | FR-18.1 | Send reminders | When email succeeds | Saves sent notification | As expected | Passed |
+| TC-18.1-02 | FR-18.1 | Send reminders | When email fails | Saves failed notification | As expected | Passed |
+| TC-18.1-03 | FR-18.1 | Send reminders | With completed deadline | Sends nothing | As expected | Passed |
+| TC-18.1-04 | FR-18.1 | Send reminders | With no deadlines | Does not save | As expected | Passed |
+| TC-18.1-05 | FR-18.1 | Send reminders | With two deadlines | Sends two emails and saves once | As expected | Passed |
+| TC-18.1-06 | FR-18.1 | Send reminders | With invalid input | Is rejected before any call | As expected | Passed |
+| TC-18.1-07 | FR-18.1 | Retry | From failed | Sends and marks sent | As expected | Passed |
+| TC-18.1-08 | FR-18.1 | Retry | When email fails again | Stays failed and returns send failed | As expected | Passed |
+| TC-18.1-09 | FR-18.1 | Retry | When not failed | Is rejected without sending | As expected | Passed |
+| TC-18.1-10 | FR-18.1 | Retry | When missing | Returns not found | As expected | Passed |
+| TC-18.1-11 | FR-18.1 | Get notification | When exists | Returns it | As expected | Passed |
+| TC-18.1-12 | FR-18.1 | Get notification | With empty id | Returns not found without repository call | As expected | Passed |
+| TC-18.1-13 | FR-18.1 | Get deadlines | Valid input | Returns assignments and exams inside the window | As expected | Passed |
+| TC-18.1-14 | FR-18.1 | Get deadlines | When service returns error | Returns empty | As expected | Passed |
+| TC-18.1-15 | FR-18.1 | Get deadlines | When service is down | Returns empty | As expected | Passed |
+| TC-18.1-16 | FR-18.1 | To deadlines | With null summary | Returns empty | As expected | Passed |
+| TC-18.1-17 | FR-18.1 | Health | Valid input | Returns healthy | As expected | Passed |
+| TC-18.1-18 | FR-18.1 | Send deadline reminders | Valid input | Returns sent notification that can be retrieved | As expected | Passed |
+| TC-18.1-19 | FR-18.1 | Failed reminder | Can be retried once | Then retry is rejected | As expected | Passed |
+| TC-18.1-20 | FR-18.1 | Retry | When email fails again | Returns bad gateway | As expected | Passed |
+| TC-18.1-21 | FR-18.1 | Retry | When missing | Returns not found | As expected | Passed |
+| TC-18.1-22 | FR-18.1 | Get notification | When missing | Returns not found | As expected | Passed |
+| TC-18.1-23 | FR-18.1 | Send deadline reminders | Without email | Returns bad request | As expected | Passed |
+| TC-18.1-24 | FR-18.1 | New notification | Valid input | Starts pending | As expected | Passed |
+| TC-18.1-25 | FR-18.1 | Mark sent | From pending | Becomes sent | As expected | Passed |
+| TC-18.1-26 | FR-18.1 | Mark failed | From pending | Becomes failed | As expected | Passed |
+| TC-18.1-27 | FR-18.1 | Mark sent | From failed | Retry becomes sent | As expected | Passed |
+| TC-18.1-28 | FR-18.1 | Mark failed | From failed | Retry fails again and stays failed | As expected | Passed |
+| TC-18.1-29 | FR-18.1 | Mark sent | From sent | Throws invalid transition | As expected | Passed |
+| TC-18.1-30 | FR-18.1 | Mark failed | From sent | Throws invalid transition | As expected | Passed |
+| TC-18.1-31 | FR-18.1 | Can retry | When not failed | Is false | As expected | Passed |
 | TC-18.2-01 | FR-18.2 | Verify: The system shall send reminders for scheduled study tasks. | Valid request | Requirement satisfied | — | Planned |
 | TC-18.3-01 | FR-18.3 | Verify: The system shall send reminders for scheduled habits. | Valid request | Requirement satisfied | — | Planned |
 | TC-18.4-01 | FR-18.4 | Verify: The system shall send early warning notifications when a student is at risk of missing dea | Valid request | Requirement satisfied | — | Planned |

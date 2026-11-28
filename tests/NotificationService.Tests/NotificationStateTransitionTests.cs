@@ -10,13 +10,13 @@ public class NotificationStateTransitionTests
     private static readonly DateTime Now = new(2026, 11, 26, 9, 0, 0, DateTimeKind.Utc);
 
     [Fact]
-    public void NewNotification_StartsPending()
+    public void TC_18_1_24_NewNotification_StartsPending()
     {
         Assert.Equal(NotificationStatus.Pending, new Notification().Status);
     }
 
     [Fact]
-    public void MarkSent_FromPending_BecomesSent()
+    public void TC_18_1_25_MarkSent_FromPending_BecomesSent()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Pending);
 
@@ -28,7 +28,7 @@ public class NotificationStateTransitionTests
     }
 
     [Fact]
-    public void MarkFailed_FromPending_BecomesFailed()
+    public void TC_18_1_26_MarkFailed_FromPending_BecomesFailed()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Pending);
 
@@ -40,7 +40,7 @@ public class NotificationStateTransitionTests
     }
 
     [Fact]
-    public void MarkSent_FromFailed_RetryBecomesSent()
+    public void TC_18_1_27_MarkSent_FromFailed_RetryBecomesSent()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Failed);
 
@@ -52,7 +52,7 @@ public class NotificationStateTransitionTests
     }
 
     [Fact]
-    public void MarkFailed_FromFailed_RetryFailsAgainAndStaysFailed()
+    public void TC_18_1_28_MarkFailed_FromFailed_RetryFailsAgainAndStaysFailed()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Failed);
 
@@ -63,7 +63,7 @@ public class NotificationStateTransitionTests
     }
 
     [Fact]
-    public void MarkSent_FromSent_ThrowsInvalidTransition()
+    public void TC_18_1_29_MarkSent_FromSent_ThrowsInvalidTransition()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Sent);
 
@@ -74,7 +74,7 @@ public class NotificationStateTransitionTests
     }
 
     [Fact]
-    public void MarkFailed_FromSent_ThrowsInvalidTransition()
+    public void TC_18_1_30_MarkFailed_FromSent_ThrowsInvalidTransition()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Sent);
 
@@ -85,7 +85,7 @@ public class NotificationStateTransitionTests
     [Theory]
     [InlineData(NotificationStatus.Sent)]
     [InlineData(NotificationStatus.Pending)]
-    public void CanRetry_WhenNotFailed_IsFalse(NotificationStatus status)
+    public void TC_18_1_31_CanRetry_WhenNotFailed_IsFalse(NotificationStatus status)
     {
         var notification = NotificationFixtures.NotificationWithStatus(status);
 

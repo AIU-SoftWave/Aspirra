@@ -59,7 +59,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task CompleteHabit_FirstCompletion_AddsLogAndRecalculatesStreak()
+    public async Task TC_13_3_01_CompleteHabit_FirstCompletion_AddsLogAndRecalculatesStreak()
     {
         var date = new DateOnly(2026, 11, 23);
         var habit = CreateHabit(date);
@@ -84,7 +84,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task CompleteHabit_SameDayDuplicate_DoesNotAddAnotherLogOrIncrementStreak()
+    public async Task TC_13_3_02_CompleteHabit_SameDayDuplicate_DoesNotAddAnotherLogOrIncrementStreak()
     {
         var date = new DateOnly(2026, 11, 23);
         var habit = CreateHabit(date);
@@ -103,7 +103,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task CompleteHabit_IncompleteLog_UpdatesExistingLogWithoutAddingAnother()
+    public async Task TC_13_2_01_CompleteHabit_IncompleteLog_UpdatesExistingLogWithoutAddingAnother()
     {
         var date = new DateOnly(2026, 11, 23);
         var habit = CreateHabit(date);
@@ -124,7 +124,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task CompleteHabit_ConsecutiveDailyCompletions_CountsEachScheduledDay()
+    public async Task TC_13_3_03_CompleteHabit_ConsecutiveDailyCompletions_CountsEachScheduledDay()
     {
         var firstDate = new DateOnly(2026, 11, 23);
         var habit = CreateHabit(firstDate);
@@ -146,7 +146,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_MissedDailySchedule_ReturnsZero()
+    public async Task TC_13_3_04_GetStreaks_MissedDailySchedule_ReturnsZero()
     {
         var today = new DateOnly(2026, 11, 25);
         var habit = CreateHabit(today.AddDays(-3));
@@ -172,7 +172,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_DailyScheduleStillInProgress_PreservesPreviousStreak()
+    public async Task TC_13_3_05_GetStreaks_DailyScheduleStillInProgress_PreservesPreviousStreak()
     {
         var today = new DateOnly(2026, 11, 25);
         var habit = CreateHabit(today.AddDays(-3));
@@ -196,7 +196,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_ConsecutiveWeeklySchedules_CountsScheduledDays()
+    public async Task TC_13_3_06_GetStreaks_ConsecutiveWeeklySchedules_CountsScheduledDays()
     {
         var firstMonday = new DateOnly(2026, 11, 2);
         var today = firstMonday.AddDays(8);
@@ -219,7 +219,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_WeeklyScheduleStillInProgress_DoesNotResetEarly()
+    public async Task TC_13_3_07_GetStreaks_WeeklyScheduleStillInProgress_DoesNotResetEarly()
     {
         var firstMonday = new DateOnly(2026, 11, 2);
         var today = firstMonday.AddDays(7);
@@ -243,7 +243,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_MissedWeeklySchedule_ReturnsZeroAfterPeriodEnds()
+    public async Task TC_13_3_08_GetStreaks_MissedWeeklySchedule_ReturnsZeroAfterPeriodEnds()
     {
         var firstMonday = new DateOnly(2026, 11, 2);
         var today = firstMonday.AddDays(8);
@@ -266,7 +266,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task CompleteHabit_MissingHabit_ReturnsNotFoundWithoutRepositoryWrites()
+    public async Task TC_13_2_02_CompleteHabit_MissingHabit_ReturnsNotFoundWithoutRepositoryWrites()
     {
         var repository = new Mock<IHabitRepository>(MockBehavior.Strict);
         repository
@@ -285,7 +285,7 @@ public class CompleteHabitMoqTests
     }
 
     [Fact]
-    public async Task GetStreaks_UsesStudentScopedHabitQuery()
+    public async Task TC_13_3_09_GetStreaks_UsesStudentScopedHabitQuery()
     {
         var today = new DateOnly(2026, 11, 25);
         var habit = CreateHabit(today);

@@ -3,7 +3,7 @@
 **Course:** CSE454 — Advanced Software Engineering, Alamein International University  
 **Repository:** https://github.com/AIU-SoftWave/Aspirra  
 **Tools:** xUnit, Moq, GitHub Actions  
-**Date:** 2026-11-26
+**Date:** 2026-11-28
 
 **Team:** Ahmed Mohamed Ahmed (Leader), Yomna Mohamed Fekry, Arwa Mohey Hamdy, Mostafa Khamis Abozead, Muhammed Hany Hamdy
 
@@ -72,11 +72,11 @@ Implementation: implemented, automated tests exist
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
 | FR-05.1 | The system shall allow a student to input a goal in natural language for AI processing. | All mapped test cases pass (TC-05.1-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.2 | The system shall generate a structured goal roadmap with milestones, tasks, and deadlines from natural language input. | All mapped test cases pass (TC-05.2-01, TC-05.2-02, TC-05.2-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
+| FR-05.2 | The system shall generate a structured goal roadmap with milestones, tasks, and deadlines from natural language input. | All mapped test cases pass (TC-05.2-01, TC-05.2-02, TC-05.2-03, TC-05.2-04, TC-05.2-05, TC-05.2-01, TC-05.2-02, TC-05.2-03); valid input succeeds and invalid input is rejected with the documented error. | 8 |
 | FR-05.3 | The system shall allow a student to review AI-generated milestones and tasks before saving. | All mapped test cases pass (TC-05.3-01, TC-05.3-02, TC-05.3-03, TC-05.3-04); valid input succeeds and invalid input is rejected with the documented error. | 4 |
-| FR-05.4 | The system shall allow a student to edit AI-generated milestones before saving. | All mapped test cases pass (TC-05.4-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.5 | The system shall allow a student to edit AI-generated tasks before saving. | All mapped test cases pass (TC-05.5-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.6 | The system shall require student approval before applying AI-generated goals to their plan. | All mapped test cases pass (TC-05.6-01, TC-05.6-02, TC-05.6-03, TC-05.6-04, TC-05.6-05, TC-05.6-06); valid input succeeds and invalid input is rejected with the documented error. | 6 |
+| FR-05.4 | The system shall allow a student to edit AI-generated milestones before saving. | All mapped test cases pass (TC-05.4-01, TC-05.4-01); valid input succeeds and invalid input is rejected with the documented error. | 2 |
+| FR-05.5 | The system shall allow a student to edit AI-generated tasks before saving. | All mapped test cases pass (TC-05.5-01, TC-05.5-01); valid input succeeds and invalid input is rejected with the documented error. | 2 |
+| FR-05.6 | The system shall require student approval before applying AI-generated goals to their plan. | All mapped test cases pass (TC-05.6-01, TC-05.6-02, TC-05.6-01, TC-05.6-02, TC-05.6-03, TC-05.6-04, TC-05.6-05, TC-05.6-06); valid input succeeds and invalid input is rejected with the documented error. | 8 |
 
 ### StudyPlannerService — FR-06 Generate Study Plans
 Implementation: **not implemented yet** — test cases are planned drafts
@@ -128,11 +128,11 @@ Implementation: **not implemented yet** — test cases are planned drafts
 | FR-09.6 | The system shall regenerate the career roadmap after the target career is updated. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 
 ### SkillService — FR-10 Track Skills
-Implementation: **not implemented yet** — test cases are planned drafts
+Implementation: implemented, automated tests exist
 
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
-| FR-10.1 | The system shall allow a student to add technical and soft skills with current skill level. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
+| FR-10.1 | The system shall allow a student to add technical and soft skills with current skill level. | All mapped test cases pass (TC-10.1-01, TC-10.1-02, TC-10.1-03, TC-10.1-04, TC-10.1-05, TC-10.1-06, TC-10.1-07, TC-10.1-08, TC-10.1-09, TC-10.1-10, TC-10.1-11, TC-10.1-12, TC-10.1-13, TC-10.1-14, TC-10.1-15, TC-10.1-16, TC-10.1-17, TC-10.1-18, TC-10.1-19, TC-10.1-20, TC-10.1-21, TC-10.1-22); valid input succeeds and invalid input is rejected with the documented error. | 22 |
 | FR-10.2 | The system shall compare a student's skills against the required skills of their target career. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-10.3 | The system shall identify skill gaps based on career requirements. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-10.4 | The system shall allow a student to update skill levels as they progress. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
@@ -167,8 +167,8 @@ Implementation: implemented, automated tests exist
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
 | FR-13.1 | The system shall allow a student to create a habit with name, frequency, goal, and reminder settings. | All mapped test cases pass (TC-13.1-01, TC-13.1-02, TC-13.1-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
-| FR-13.2 | The system shall allow a student to mark a habit as completed for a scheduled day. | All mapped test cases pass (TC-13.2-01, TC-13.2-02, TC-13.2-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
-| FR-13.3 | The system shall track habit streaks based on consecutive completions. | All mapped test cases pass (TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05); valid input succeeds and invalid input is rejected with the documented error. | 5 |
+| FR-13.2 | The system shall allow a student to mark a habit as completed for a scheduled day. | All mapped test cases pass (TC-13.2-01, TC-13.2-02, TC-13.2-01, TC-13.2-02, TC-13.2-03); valid input succeeds and invalid input is rejected with the documented error. | 5 |
+| FR-13.3 | The system shall track habit streaks based on consecutive completions. | All mapped test cases pass (TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05, TC-13.3-06, TC-13.3-07, TC-13.3-08, TC-13.3-09, TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05); valid input succeeds and invalid input is rejected with the documented error. | 14 |
 | FR-13.4 | The system shall allow a student to link habits to academic goals. | All mapped test cases pass (TC-13.4-01, TC-13.4-02); valid input succeeds and invalid input is rejected with the documented error. | 2 |
 
 ### AnalyticsService — FR-14 Analyze Study Workload
@@ -217,11 +217,11 @@ Implementation: **not implemented yet** — test cases are planned drafts
 | FR-17.6 | The system shall display career progress on the dashboard. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 
 ### NotificationService — FR-18 Send Notifications
-Implementation: **not implemented yet** — test cases are planned drafts
+Implementation: implemented, automated tests exist
 
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
-| FR-18.1 | The system shall send reminders for upcoming assignments and exam deadlines. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
+| FR-18.1 | The system shall send reminders for upcoming assignments and exam deadlines. | All mapped test cases pass (TC-18.1-01, TC-18.1-02, TC-18.1-03, TC-18.1-04, TC-18.1-05, TC-18.1-06, TC-18.1-07, TC-18.1-08, TC-18.1-09, TC-18.1-10, TC-18.1-11, TC-18.1-12, TC-18.1-13, TC-18.1-14, TC-18.1-15, TC-18.1-16, TC-18.1-17, TC-18.1-18, TC-18.1-19, TC-18.1-20, TC-18.1-21, TC-18.1-22, TC-18.1-23, TC-18.1-24, TC-18.1-25, TC-18.1-26, TC-18.1-27, TC-18.1-28, TC-18.1-29, TC-18.1-30, TC-18.1-31); valid input succeeds and invalid input is rejected with the documented error. | 31 |
 | FR-18.2 | The system shall send reminders for scheduled study tasks. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-18.3 | The system shall send reminders for scheduled habits. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-18.4 | The system shall send early warning notifications when a student is at risk of missing deadlines. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
@@ -369,6 +369,11 @@ Owner: `YomnaElmenawy`. Status/Actual Result are filled from the latest test run
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 | TC-05.1-01 | FR-05.1 | Generate plan | Empty description | Returns required field error | As expected | Passed |
+| TC-05.2-01 | FR-05.2 | Generate plan | With valid ai plan | Creates draft and saves once | As expected | Passed |
+| TC-05.2-02 | FR-05.2 | Generate plan | When ai throws | Returns ai unavailable and does not persist | As expected | Passed |
+| TC-05.2-03 | FR-05.2 | Generate plan | When ai returns empty milestones | Returns ai unavailable and does not persist | As expected | Passed |
+| TC-05.2-04 | FR-05.2 | Generate plan | When milestone title is blank | Returns plan invalid and does not persist | As expected | Passed |
+| TC-05.2-05 | FR-05.2 | Generate plan | When task duration non positive | Returns plan invalid and does not persist | As expected | Passed |
 | TC-05.2-01 | FR-05.2 | Generate plan | With description | Creates draft with milestones and tasks | As expected | Passed |
 | TC-05.2-02 | FR-05.2 | Generate plan | Ai unavailable | Returns ai unavailable error | As expected | Passed |
 | TC-05.2-03 | FR-05.2 | Generate plan | Invalid structure | Returns plan invalid error | As expected | Passed |
@@ -376,8 +381,12 @@ Owner: `YomnaElmenawy`. Status/Actual Result are filled from the latest test run
 | TC-05.3-02 | FR-05.3 | Get tasks | Valid input | Returns only approved plan tasks | As expected | Passed |
 | TC-05.3-03 | FR-05.3 | Get draft | Missing | Returns not found | As expected | Passed |
 | TC-05.3-04 | FR-05.3 | Discard | Missing | Returns not found | As expected | Passed |
+| TC-05.4-01 | FR-05.4 | Update draft | When draft | Updates milestones and saves once | As expected | Passed |
 | TC-05.4-01 | FR-05.4 | Update draft | Valid input | Edits milestones and tasks | As expected | Passed |
+| TC-05.5-01 | FR-05.5 | Update draft | When approved | Returns plan not editable and does not save | As expected | Passed |
 | TC-05.5-01 | FR-05.5 | Update draft | Approved plan | Returns not editable | As expected | Passed |
+| TC-05.6-01 | FR-05.6 | Approve | Draft with valid goal | Transitions to approved and saves once | As expected | Passed |
+| TC-05.6-02 | FR-05.6 | Approve | When already approved | Is idempotent without external or save calls | As expected | Passed |
 | TC-05.6-01 | FR-05.6 | Approve | With existing goal | Approves and saves once | As expected | Passed |
 | TC-05.6-02 | FR-05.6 | Approve | When goal does not exist | Returns goal not found and does not save | As expected | Passed |
 | TC-05.6-03 | FR-05.6 | Approve | When draft missing | Returns not found | As expected | Passed |
@@ -439,7 +448,28 @@ Owner: `ArwaMohey`. Status/Actual Result are filled from the latest test run (`0
 
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
-| TC-10.1-01 | FR-10.1 | Verify: The system shall allow a student to add technical and soft skills with current skill level | Valid request | Requirement satisfied | — | Planned |
+| TC-10.1-01 | FR-10.1 | Add skill | With valid input | Saves active skill once | As expected | Passed |
+| TC-10.1-02 | FR-10.1 | Add skill | Valid input | Trims name and parses type ignoring case | As expected | Passed |
+| TC-10.1-03 | FR-10.1 | Add skill | Uses student id from request | When argument is empty | As expected | Passed |
+| TC-10.1-04 | FR-10.1 | Add skill | When duplicate name | Returns duplicate and does not persist | As expected | Passed |
+| TC-10.1-05 | FR-10.1 | Add skill | With missing or invalid field | Is rejected before repository | As expected | Passed |
+| TC-10.1-06 | FR-10.1 | Get skill | When missing | Returns not found | As expected | Passed |
+| TC-10.1-07 | FR-10.1 | Get skill | With empty id | Returns not found without repository call | As expected | Passed |
+| TC-10.1-08 | FR-10.1 | Get skill | When exists | Returns skill | As expected | Passed |
+| TC-10.1-09 | FR-10.1 | Get skills | Valid input | Returns skills of student | As expected | Passed |
+| TC-10.1-10 | FR-10.1 | Get skills | Without student id | Returns empty without repository call | As expected | Passed |
+| TC-10.1-11 | FR-10.1 | Health | Valid input | Returns healthy | As expected | Passed |
+| TC-10.1-12 | FR-10.1 | Add skill | Valid input | Returns created active skill that can be retrieved | As expected | Passed |
+| TC-10.1-13 | FR-10.1 | Add skill | Same name twice | Returns conflict | As expected | Passed |
+| TC-10.1-14 | FR-10.1 | Add skill | Missing name | Returns bad request | As expected | Passed |
+| TC-10.1-15 | FR-10.1 | Add skill | Invalid level | Returns bad request | As expected | Passed |
+| TC-10.1-16 | FR-10.1 | Get skill | When missing | Returns not found | As expected | Passed |
+| TC-10.1-17 | FR-10.1 | Get skills | Without student id | Returns bad request | As expected | Passed |
+| TC-10.1-18 | FR-10.1 | New skill | Valid input | Starts in new state | As expected | Passed |
+| TC-10.1-19 | FR-10.1 | Activate | From new | Becomes active | As expected | Passed |
+| TC-10.1-20 | FR-10.1 | Activate | From active | Throws invalid transition | As expected | Passed |
+| TC-10.1-21 | FR-10.1 | Add skill | When duplicate | Skill is never activated or saved | As expected | Passed |
+| TC-10.1-22 | FR-10.1 | Add skill | When unique | Is saved in active state | As expected | Passed |
 | TC-10.2-01 | FR-10.2 | Verify: The system shall compare a student's skills against the required skills of their target ca | Valid request | Requirement satisfied | — | Planned |
 | TC-10.3-01 | FR-10.3 | Verify: The system shall identify skill gaps based on career requirements. | Valid request | Requirement satisfied | — | Planned |
 | TC-10.4-01 | FR-10.4 | Verify: The system shall allow a student to update skill levels as they progress. | Valid request | Requirement satisfied | — | Planned |
@@ -478,9 +508,20 @@ Owner: `Mostafa-abozead`. Status/Actual Result are filled from the latest test r
 | TC-13.1-01 | FR-13.1 | Create habit | With valid data | Sets zero streak | As expected | Passed |
 | TC-13.1-02 | FR-13.1 | Create habit | Missing name | Returns required field error | As expected | Passed |
 | TC-13.1-03 | FR-13.1 | Create habit | Invalid frequency | Returns invalid frequency error | As expected | Passed |
+| TC-13.2-01 | FR-13.2 | Complete habit | Incomplete log | Updates existing log without adding another | As expected | Passed |
+| TC-13.2-02 | FR-13.2 | Complete habit | Missing habit | Returns not found without repository writes | As expected | Passed |
 | TC-13.2-01 | FR-13.2 | Complete habit | When no log exists | Adds log and saves | As expected | Passed |
 | TC-13.2-02 | FR-13.2 | Complete habit | When log already completed | Does not add log | As expected | Passed |
 | TC-13.2-03 | FR-13.2 | Complete habit | When habit missing | Returns not found and does not persist | As expected | Passed |
+| TC-13.3-01 | FR-13.3 | Complete habit | First completion | Adds log and recalculates streak | As expected | Passed |
+| TC-13.3-02 | FR-13.3 | Complete habit | Same day duplicate | Does not add another log or increment streak | As expected | Passed |
+| TC-13.3-03 | FR-13.3 | Complete habit | Consecutive daily completions | Counts each scheduled day | As expected | Passed |
+| TC-13.3-04 | FR-13.3 | Get streaks | Missed daily schedule | Returns zero | As expected | Passed |
+| TC-13.3-05 | FR-13.3 | Get streaks | Daily schedule still in progress | Preserves previous streak | As expected | Passed |
+| TC-13.3-06 | FR-13.3 | Get streaks | Consecutive weekly schedules | Counts scheduled days | As expected | Passed |
+| TC-13.3-07 | FR-13.3 | Get streaks | Weekly schedule still in progress | Does not reset early | As expected | Passed |
+| TC-13.3-08 | FR-13.3 | Get streaks | Missed weekly schedule | Returns zero after period ends | As expected | Passed |
+| TC-13.3-09 | FR-13.3 | Get streaks | Valid input | Uses student scoped habit query | As expected | Passed |
 | TC-13.3-01 | FR-13.3 | Complete habit | First time | Sets streak to one | As expected | Passed |
 | TC-13.3-02 | FR-13.3 | Complete habit | Consecutive days | Increments streak | As expected | Passed |
 | TC-13.3-03 | FR-13.3 | Complete habit | Missed scheduled day | Resets streak to one | As expected | Passed |
@@ -539,7 +580,37 @@ Owner: `muhammedhanii`. Status/Actual Result are filled from the latest test run
 
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
-| TC-18.1-01 | FR-18.1 | Verify: The system shall send reminders for upcoming assignments and exam deadlines. | Valid request | Requirement satisfied | — | Planned |
+| TC-18.1-01 | FR-18.1 | Send reminders | When email succeeds | Saves sent notification | As expected | Passed |
+| TC-18.1-02 | FR-18.1 | Send reminders | When email fails | Saves failed notification | As expected | Passed |
+| TC-18.1-03 | FR-18.1 | Send reminders | With completed deadline | Sends nothing | As expected | Passed |
+| TC-18.1-04 | FR-18.1 | Send reminders | With no deadlines | Does not save | As expected | Passed |
+| TC-18.1-05 | FR-18.1 | Send reminders | With two deadlines | Sends two emails and saves once | As expected | Passed |
+| TC-18.1-06 | FR-18.1 | Send reminders | With invalid input | Is rejected before any call | As expected | Passed |
+| TC-18.1-07 | FR-18.1 | Retry | From failed | Sends and marks sent | As expected | Passed |
+| TC-18.1-08 | FR-18.1 | Retry | When email fails again | Stays failed and returns send failed | As expected | Passed |
+| TC-18.1-09 | FR-18.1 | Retry | When not failed | Is rejected without sending | As expected | Passed |
+| TC-18.1-10 | FR-18.1 | Retry | When missing | Returns not found | As expected | Passed |
+| TC-18.1-11 | FR-18.1 | Get notification | When exists | Returns it | As expected | Passed |
+| TC-18.1-12 | FR-18.1 | Get notification | With empty id | Returns not found without repository call | As expected | Passed |
+| TC-18.1-13 | FR-18.1 | Get deadlines | Valid input | Returns assignments and exams inside the window | As expected | Passed |
+| TC-18.1-14 | FR-18.1 | Get deadlines | When service returns error | Returns empty | As expected | Passed |
+| TC-18.1-15 | FR-18.1 | Get deadlines | When service is down | Returns empty | As expected | Passed |
+| TC-18.1-16 | FR-18.1 | To deadlines | With null summary | Returns empty | As expected | Passed |
+| TC-18.1-17 | FR-18.1 | Health | Valid input | Returns healthy | As expected | Passed |
+| TC-18.1-18 | FR-18.1 | Send deadline reminders | Valid input | Returns sent notification that can be retrieved | As expected | Passed |
+| TC-18.1-19 | FR-18.1 | Failed reminder | Can be retried once | Then retry is rejected | As expected | Passed |
+| TC-18.1-20 | FR-18.1 | Retry | When email fails again | Returns bad gateway | As expected | Passed |
+| TC-18.1-21 | FR-18.1 | Retry | When missing | Returns not found | As expected | Passed |
+| TC-18.1-22 | FR-18.1 | Get notification | When missing | Returns not found | As expected | Passed |
+| TC-18.1-23 | FR-18.1 | Send deadline reminders | Without email | Returns bad request | As expected | Passed |
+| TC-18.1-24 | FR-18.1 | New notification | Valid input | Starts pending | As expected | Passed |
+| TC-18.1-25 | FR-18.1 | Mark sent | From pending | Becomes sent | As expected | Passed |
+| TC-18.1-26 | FR-18.1 | Mark failed | From pending | Becomes failed | As expected | Passed |
+| TC-18.1-27 | FR-18.1 | Mark sent | From failed | Retry becomes sent | As expected | Passed |
+| TC-18.1-28 | FR-18.1 | Mark failed | From failed | Retry fails again and stays failed | As expected | Passed |
+| TC-18.1-29 | FR-18.1 | Mark sent | From sent | Throws invalid transition | As expected | Passed |
+| TC-18.1-30 | FR-18.1 | Mark failed | From sent | Throws invalid transition | As expected | Passed |
+| TC-18.1-31 | FR-18.1 | Can retry | When not failed | Is false | As expected | Passed |
 | TC-18.2-01 | FR-18.2 | Verify: The system shall send reminders for scheduled study tasks. | Valid request | Requirement satisfied | — | Planned |
 | TC-18.3-01 | FR-18.3 | Verify: The system shall send reminders for scheduled habits. | Valid request | Requirement satisfied | — | Planned |
 | TC-18.4-01 | FR-18.4 | Verify: The system shall send early warning notifications when a student is at risk of missing dea | Valid request | Requirement satisfied | — | Planned |
@@ -590,6 +661,8 @@ Framework: xUnit with Moq (the .NET equivalents of JUnit and Mockito). Every tes
 | CourseService | [CourseService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/CourseService.Tests) |
 | GoalPlannerService | [GoalPlannerService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/GoalPlannerService.Tests) |
 | HabitService | [HabitService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/HabitService.Tests) |
+| NotificationService | [NotificationService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/NotificationService.Tests) |
+| SkillService | [SkillService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/SkillService.Tests) |
 | StudentService | [StudentService.Tests](https://github.com/AIU-SoftWave/Aspirra/tree/develop/tests/StudentService.Tests) |
 
 ## Test case → method map
@@ -655,16 +728,25 @@ Framework: xUnit with Moq (the .NET equivalents of JUnit and Mockito). Every tes
 | TC-03.4-01 | FR-03.4 | `TC_03_4_01_UpdateCourse_ChangesFields` | [UpdateCourseTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/CourseService.Tests/UpdateCourseTests.cs) |
 | TC-03.5-01 | FR-03.5 | `TC_03_5_01_RemoveCourse_DeletesCourse` | [RemoveCourseTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/CourseService.Tests/RemoveCourseTests.cs) |
 | TC-05.1-01 | FR-05.1 | `TC_05_1_01_GeneratePlan_EmptyDescription_ReturnsRequiredFieldError` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.2-01 | FR-05.2 | `TC_05_2_01_GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.2-01 | FR-05.2 | `TC_05_2_01_GeneratePlan_WithDescription_CreatesDraftWithMilestonesAndTasks` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.2-02 | FR-05.2 | `TC_05_2_02_GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.2-02 | FR-05.2 | `TC_05_2_02_GeneratePlan_AiUnavailable_ReturnsAiUnavailableError` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.2-03 | FR-05.2 | `TC_05_2_03_GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.2-03 | FR-05.2 | `TC_05_2_03_GeneratePlan_InvalidStructure_ReturnsPlanInvalidError` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.2-04 | FR-05.2 | `TC_05_2_04_GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
+| TC-05.2-05 | FR-05.2 | `TC_05_2_05_GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.3-01 | FR-05.3 | `TC_05_3_01_Discard_DeletesDraft` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
 | TC-05.3-02 | FR-05.3 | `TC_05_3_02_GetTasks_ReturnsOnlyApprovedPlanTasks` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
 | TC-05.3-03 | FR-05.3 | `TC_05_3_03_GetDraft_Missing_ReturnsNotFound` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
 | TC-05.3-04 | FR-05.3 | `TC_05_3_04_Discard_Missing_ReturnsNotFound` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.4-01 | FR-05.4 | `TC_05_4_01_UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.4-01 | FR-05.4 | `TC_05_4_01_UpdateDraft_EditsMilestonesAndTasks` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.5-01 | FR-05.5 | `TC_05_5_01_UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.5-01 | FR-05.5 | `TC_05_5_01_UpdateDraft_ApprovedPlan_ReturnsNotEditable` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
+| TC-05.6-01 | FR-05.6 | `TC_05_6_01_Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.6-01 | FR-05.6 | `TC_05_6_01_Approve_WithExistingGoal_ApprovesAndSavesOnce` | [GoalPlannerMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GoalPlannerMoqTests.cs) |
+| TC-05.6-02 | FR-05.6 | `TC_05_6_02_Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls` | [GeneratePlanMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs) |
 | TC-05.6-02 | FR-05.6 | `TC_05_6_02_Approve_WhenGoalDoesNotExist_ReturnsGoalNotFoundAndDoesNotSave` | [GoalPlannerMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GoalPlannerMoqTests.cs) |
 | TC-05.6-03 | FR-05.6 | `TC_05_6_03_Approve_WhenDraftMissing_ReturnsNotFound` | [GoalPlannerMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/GoalPlannerMoqTests.cs) |
 | TC-05.6-04 | FR-05.6 | `TC_05_6_04_Approve_ValidDraft_SetsApproved` | [PlansControllerTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/GoalPlannerService.Tests/PlansControllerTests.cs) |
@@ -673,16 +755,80 @@ Framework: xUnit with Moq (the .NET equivalents of JUnit and Mockito). Every tes
 | TC-13.1-01 | FR-13.1 | `TC_13_1_01_CreateHabit_WithValidData_SetsZeroStreak` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
 | TC-13.1-02 | FR-13.1 | `TC_13_1_02_CreateHabit_MissingName_ReturnsRequiredFieldError` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
 | TC-13.1-03 | FR-13.1 | `TC_13_1_03_CreateHabit_InvalidFrequency_ReturnsInvalidFrequencyError` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.2-01 | FR-13.2 | `TC_13_2_01_CompleteHabit_IncompleteLog_UpdatesExistingLogWithoutAddingAnother` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.2-01 | FR-13.2 | `TC_13_2_01_CompleteHabit_WhenNoLogExists_AddsLogAndSaves` | [HabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitMoqTests.cs) |
+| TC-13.2-02 | FR-13.2 | `TC_13_2_02_CompleteHabit_MissingHabit_ReturnsNotFoundWithoutRepositoryWrites` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.2-02 | FR-13.2 | `TC_13_2_02_CompleteHabit_WhenLogAlreadyCompleted_DoesNotAddLog` | [HabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitMoqTests.cs) |
 | TC-13.2-03 | FR-13.2 | `TC_13_2_03_CompleteHabit_WhenHabitMissing_ReturnsNotFoundAndDoesNotPersist` | [HabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitMoqTests.cs) |
+| TC-13.3-01 | FR-13.3 | `TC_13_3_01_CompleteHabit_FirstCompletion_AddsLogAndRecalculatesStreak` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.3-01 | FR-13.3 | `TC_13_3_01_CompleteHabit_FirstTime_SetsStreakToOne` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.3-02 | FR-13.3 | `TC_13_3_02_CompleteHabit_SameDayDuplicate_DoesNotAddAnotherLogOrIncrementStreak` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.3-02 | FR-13.3 | `TC_13_3_02_CompleteHabit_ConsecutiveDays_IncrementsStreak` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.3-03 | FR-13.3 | `TC_13_3_03_CompleteHabit_ConsecutiveDailyCompletions_CountsEachScheduledDay` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.3-03 | FR-13.3 | `TC_13_3_03_CompleteHabit_MissedScheduledDay_ResetsStreakToOne` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.3-04 | FR-13.3 | `TC_13_3_04_GetStreaks_MissedDailySchedule_ReturnsZero` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.3-04 | FR-13.3 | `TC_13_3_04_CompleteHabit_SameDayTwice_DoesNotIncrementStreak` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.3-05 | FR-13.3 | `TC_13_3_05_GetStreaks_DailyScheduleStillInProgress_PreservesPreviousStreak` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.3-05 | FR-13.3 | `TC_13_3_05_GetStreaks_ShowsDoneToday` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-13.3-06 | FR-13.3 | `TC_13_3_06_GetStreaks_ConsecutiveWeeklySchedules_CountsScheduledDays` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
+| TC-13.3-07 | FR-13.3 | `TC_13_3_07_GetStreaks_WeeklyScheduleStillInProgress_DoesNotResetEarly` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
+| TC-13.3-08 | FR-13.3 | `TC_13_3_08_GetStreaks_MissedWeeklySchedule_ReturnsZeroAfterPeriodEnds` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
+| TC-13.3-09 | FR-13.3 | `TC_13_3_09_GetStreaks_UsesStudentScopedHabitQuery` | [CompleteHabitMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/CompleteHabitMoqTests.cs) |
 | TC-13.4-01 | FR-13.4 | `TC_13_4_01_LinkHabitToGoal_StoresGoalId` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
 | TC-13.4-02 | FR-13.4 | `TC_13_4_02_LinkHabitToGoal_HabitNotFound_ReturnsNotFound` | [HabitServiceTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/HabitService.Tests/HabitServiceTests.cs) |
+| TC-18.1-01 | FR-18.1 | `TC_18_1_01_SendReminders_WhenEmailSucceeds_SavesSentNotification` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-02 | FR-18.1 | `TC_18_1_02_SendReminders_WhenEmailFails_SavesFailedNotification` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-03 | FR-18.1 | `TC_18_1_03_SendReminders_WithCompletedDeadline_SendsNothing` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-04 | FR-18.1 | `TC_18_1_04_SendReminders_WithNoDeadlines_DoesNotSave` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-05 | FR-18.1 | `TC_18_1_05_SendReminders_WithTwoDeadlines_SendsTwoEmailsAndSavesOnce` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-06 | FR-18.1 | `TC_18_1_06_SendReminders_WithInvalidInput_IsRejectedBeforeAnyCall` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-07 | FR-18.1 | `TC_18_1_07_Retry_FromFailed_SendsAndMarksSent` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-08 | FR-18.1 | `TC_18_1_08_Retry_WhenEmailFailsAgain_StaysFailedAndReturnsSendFailed` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-09 | FR-18.1 | `TC_18_1_09_Retry_WhenNotFailed_IsRejectedWithoutSending` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-10 | FR-18.1 | `TC_18_1_10_Retry_WhenMissing_ReturnsNotFound` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-11 | FR-18.1 | `TC_18_1_11_GetNotification_WhenExists_ReturnsIt` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-12 | FR-18.1 | `TC_18_1_12_GetNotification_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall` | [DeadlineRemindersMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs) |
+| TC-18.1-13 | FR-18.1 | `TC_18_1_13_GetDeadlines_ReturnsAssignmentsAndExamsInsideTheWindow` | [HttpAssessmentClientTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/HttpAssessmentClientTests.cs) |
+| TC-18.1-14 | FR-18.1 | `TC_18_1_14_GetDeadlines_WhenServiceReturnsError_ReturnsEmpty` | [HttpAssessmentClientTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/HttpAssessmentClientTests.cs) |
+| TC-18.1-15 | FR-18.1 | `TC_18_1_15_GetDeadlines_WhenServiceIsDown_ReturnsEmpty` | [HttpAssessmentClientTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/HttpAssessmentClientTests.cs) |
+| TC-18.1-16 | FR-18.1 | `TC_18_1_16_ToDeadlines_WithNullSummary_ReturnsEmpty` | [HttpAssessmentClientTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/HttpAssessmentClientTests.cs) |
+| TC-18.1-17 | FR-18.1 | `TC_18_1_17_Health_ReturnsHealthy` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-18 | FR-18.1 | `TC_18_1_18_SendDeadlineReminders_ReturnsSentNotificationThatCanBeRetrieved` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-19 | FR-18.1 | `TC_18_1_19_FailedReminder_CanBeRetriedOnce_ThenRetryIsRejected` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-20 | FR-18.1 | `TC_18_1_20_Retry_WhenEmailFailsAgain_ReturnsBadGateway` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-21 | FR-18.1 | `TC_18_1_21_Retry_WhenMissing_ReturnsNotFound` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-22 | FR-18.1 | `TC_18_1_22_GetNotification_WhenMissing_ReturnsNotFound` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-23 | FR-18.1 | `TC_18_1_23_SendDeadlineReminders_WithoutEmail_ReturnsBadRequest` | [NotificationApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationApiTests.cs) |
+| TC-18.1-24 | FR-18.1 | `TC_18_1_24_NewNotification_StartsPending` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-25 | FR-18.1 | `TC_18_1_25_MarkSent_FromPending_BecomesSent` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-26 | FR-18.1 | `TC_18_1_26_MarkFailed_FromPending_BecomesFailed` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-27 | FR-18.1 | `TC_18_1_27_MarkSent_FromFailed_RetryBecomesSent` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-28 | FR-18.1 | `TC_18_1_28_MarkFailed_FromFailed_RetryFailsAgainAndStaysFailed` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-29 | FR-18.1 | `TC_18_1_29_MarkSent_FromSent_ThrowsInvalidTransition` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-30 | FR-18.1 | `TC_18_1_30_MarkFailed_FromSent_ThrowsInvalidTransition` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-18.1-31 | FR-18.1 | `TC_18_1_31_CanRetry_WhenNotFailed_IsFalse` | [NotificationStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/NotificationService.Tests/NotificationStateTransitionTests.cs) |
+| TC-10.1-01 | FR-10.1 | `TC_10_1_01_AddSkill_WithValidInput_SavesActiveSkillOnce` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-02 | FR-10.1 | `TC_10_1_02_AddSkill_TrimsNameAndParsesTypeIgnoringCase` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-03 | FR-10.1 | `TC_10_1_03_AddSkill_UsesStudentIdFromRequest_WhenArgumentIsEmpty` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-04 | FR-10.1 | `TC_10_1_04_AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-05 | FR-10.1 | `TC_10_1_05_AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-06 | FR-10.1 | `TC_10_1_06_GetSkill_WhenMissing_ReturnsNotFound` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-07 | FR-10.1 | `TC_10_1_07_GetSkill_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-08 | FR-10.1 | `TC_10_1_08_GetSkill_WhenExists_ReturnsSkill` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-09 | FR-10.1 | `TC_10_1_09_GetSkills_ReturnsSkillsOfStudent` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-10 | FR-10.1 | `TC_10_1_10_GetSkills_WithoutStudentId_ReturnsEmptyWithoutRepositoryCall` | [AddSkillMoqTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/AddSkillMoqTests.cs) |
+| TC-10.1-11 | FR-10.1 | `TC_10_1_11_Health_ReturnsHealthy` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-12 | FR-10.1 | `TC_10_1_12_AddSkill_ReturnsCreatedActiveSkillThatCanBeRetrieved` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-13 | FR-10.1 | `TC_10_1_13_AddSkill_SameNameTwice_ReturnsConflict` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-14 | FR-10.1 | `TC_10_1_14_AddSkill_MissingName_ReturnsBadRequest` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-15 | FR-10.1 | `TC_10_1_15_AddSkill_InvalidLevel_ReturnsBadRequest` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-16 | FR-10.1 | `TC_10_1_16_GetSkill_WhenMissing_ReturnsNotFound` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-17 | FR-10.1 | `TC_10_1_17_GetSkills_WithoutStudentId_ReturnsBadRequest` | [SkillApiTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillApiTests.cs) |
+| TC-10.1-18 | FR-10.1 | `TC_10_1_18_NewSkill_StartsInNewState` | [SkillStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillStateTransitionTests.cs) |
+| TC-10.1-19 | FR-10.1 | `TC_10_1_19_Activate_FromNew_BecomesActive` | [SkillStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillStateTransitionTests.cs) |
+| TC-10.1-20 | FR-10.1 | `TC_10_1_20_Activate_FromActive_ThrowsInvalidTransition` | [SkillStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillStateTransitionTests.cs) |
+| TC-10.1-21 | FR-10.1 | `TC_10_1_21_AddSkill_WhenDuplicate_SkillIsNeverActivatedOrSaved` | [SkillStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillStateTransitionTests.cs) |
+| TC-10.1-22 | FR-10.1 | `TC_10_1_22_AddSkill_WhenUnique_IsSavedInActiveState` | [SkillStateTransitionTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/SkillService.Tests/SkillStateTransitionTests.cs) |
 | TC-01.1-01 | FR-01.1 | `TC_01_1_01_CreateProfile_WithRequiredFields_CreatesProfile` | [CreateProfileTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/StudentService.Tests/CreateProfileTests.cs) |
 | TC-01.1-02 | FR-01.1 | `TC_01_1_02_CreateProfile_Duplicate_ReturnsDuplicateError` | [CreateProfileTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/StudentService.Tests/CreateProfileTests.cs) |
 | TC-01.2-01 | FR-01.2 | `TC_01_2_01_UpdateProfile_ChangesFields` | [UpdateProfileTests.cs](https://github.com/AIU-SoftWave/Aspirra/blob/develop/tests/StudentService.Tests/UpdateProfileTests.cs) |
@@ -703,19 +849,21 @@ Framework: xUnit with Moq (the .NET equivalents of JUnit and Mockito). Every tes
 
 # 4. Testing Results
 
-Generated: 2026-11-26 on branch `develop`.
+Generated: 2026-11-28 on branch `develop`.
 
 ## Pass / fail summary
 
-| Test project | Passed | Failed | Not run | Total |
-|---|---|---|---|---|
-| AcademicService.Tests | 37 | 0 | 0 | 37 |
-| AssessmentService.Tests | 11 | 0 | 0 | 11 |
-| CourseService.Tests | 10 | 0 | 0 | 10 |
-| GoalPlannerService.Tests | 16 | 0 | 0 | 16 |
-| HabitService.Tests | 13 | 0 | 0 | 13 |
-| StudentService.Tests | 14 | 0 | 0 | 14 |
-| **Total** | **101** | **0** | **0** | **101** |
+| Test project | Mapped TCs | Executions Passed | Failed | Not run | Total Executions |
+|---|---|---|---|---|---|
+| AcademicService.Tests | 37 | 37 | 0 | 0 | 37 |
+| AssessmentService.Tests | 11 | 11 | 0 | 0 | 11 |
+| CourseService.Tests | 10 | 10 | 0 | 0 | 10 |
+| GoalPlannerService.Tests | 25 | 25 | 0 | 0 | 25 |
+| HabitService.Tests | 24 | 24 | 0 | 0 | 24 |
+| NotificationService.Tests | 31 | 37 | 0 | 0 | 37 |
+| SkillService.Tests | 22 | 30 | 0 | 0 | 30 |
+| StudentService.Tests | 14 | 14 | 0 | 0 | 14 |
+| **Total** | **174** | **188** | **0** | **0** | **188** |
 
 ## Coverage (line coverage per service, from coverlet/opencover)
 
@@ -724,23 +872,25 @@ Generated: 2026-11-26 on branch `develop`.
 | AcademicService | 197 | 380 | 51.8% |
 | AssessmentService | 216 | 579 | 37.3% |
 | CourseService | 143 | 501 | 28.5% |
-| GoalPlannerService | 289 | 740 | 39.1% |
-| HabitService | 182 | 538 | 33.8% |
+| GoalPlannerService | 291 | 740 | 39.3% |
+| HabitService | 191 | 542 | 35.2% |
+| NotificationService | 287 | 475 | 60.4% |
+| SkillService | 186 | 331 | 56.2% |
 | StudentService | 219 | 618 | 35.4% |
+| **Overall** | **1730** | **4166** | **41.5%** |
 
 Quality-gate coverage (authoritative) is reported by SonarCloud: https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra
 
-## Pipeline screenshot
+## Pipeline & CI evidence
 
-![GitHub Actions run](images/pipeline-green.png)
-
-> Add `images/pipeline-green.png` — a screenshot of the green `CI - Build, Test and Push to GHCR` run on GitHub Actions after the PR is opened.
+- GitHub Actions (`CI - Build, Test and Push to GHCR`): https://github.com/AIU-SoftWave/Aspirra/actions
+- Local Jenkins (`aspirra-pm2`): Build #1 (`SUCCESS`, `4m 12s`) & Build #2 (`SUCCESS`, `19.0s`), 188/188 passed, 16 archived artifacts (see `docs/PM2/Part B — DevOps/README.md`).
 
 ## Reproduce
 
 ```bash
-dotnet test Aspirra.slnx -c Release --settings coverlet.runsettings --collect:"XPlat Code Coverage" --results-directory artifacts/coverage
+dotnet test Aspirra.slnx -c Release --settings coverlet.runsettings --collect:"XPlat Code Coverage" --results-directory artifacts/coverage --logger trx
 ```
 
-Services without source code yet (14 of 20) have no executable tests; their test cases are marked **Planned**.
+Services without source code yet (12 of 20) have no executable tests; their test cases are marked **Planned**.
 

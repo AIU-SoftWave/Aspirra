@@ -17,7 +17,28 @@ Owner: `ArwaMohey`. Status/Actual Result are filled from the latest test run (`0
 
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
-| TC-10.1-01 | FR-10.1 | Verify: The system shall allow a student to add technical and soft skills with current skill level | Valid request | Requirement satisfied | — | Planned |
+| TC-10.1-01 | FR-10.1 | Add skill | With valid input | Saves active skill once | As expected | Passed |
+| TC-10.1-02 | FR-10.1 | Add skill | Valid input | Trims name and parses type ignoring case | As expected | Passed |
+| TC-10.1-03 | FR-10.1 | Add skill | Uses student id from request | When argument is empty | As expected | Passed |
+| TC-10.1-04 | FR-10.1 | Add skill | When duplicate name | Returns duplicate and does not persist | As expected | Passed |
+| TC-10.1-05 | FR-10.1 | Add skill | With missing or invalid field | Is rejected before repository | As expected | Passed |
+| TC-10.1-06 | FR-10.1 | Get skill | When missing | Returns not found | As expected | Passed |
+| TC-10.1-07 | FR-10.1 | Get skill | With empty id | Returns not found without repository call | As expected | Passed |
+| TC-10.1-08 | FR-10.1 | Get skill | When exists | Returns skill | As expected | Passed |
+| TC-10.1-09 | FR-10.1 | Get skills | Valid input | Returns skills of student | As expected | Passed |
+| TC-10.1-10 | FR-10.1 | Get skills | Without student id | Returns empty without repository call | As expected | Passed |
+| TC-10.1-11 | FR-10.1 | Health | Valid input | Returns healthy | As expected | Passed |
+| TC-10.1-12 | FR-10.1 | Add skill | Valid input | Returns created active skill that can be retrieved | As expected | Passed |
+| TC-10.1-13 | FR-10.1 | Add skill | Same name twice | Returns conflict | As expected | Passed |
+| TC-10.1-14 | FR-10.1 | Add skill | Missing name | Returns bad request | As expected | Passed |
+| TC-10.1-15 | FR-10.1 | Add skill | Invalid level | Returns bad request | As expected | Passed |
+| TC-10.1-16 | FR-10.1 | Get skill | When missing | Returns not found | As expected | Passed |
+| TC-10.1-17 | FR-10.1 | Get skills | Without student id | Returns bad request | As expected | Passed |
+| TC-10.1-18 | FR-10.1 | New skill | Valid input | Starts in new state | As expected | Passed |
+| TC-10.1-19 | FR-10.1 | Activate | From new | Becomes active | As expected | Passed |
+| TC-10.1-20 | FR-10.1 | Activate | From active | Throws invalid transition | As expected | Passed |
+| TC-10.1-21 | FR-10.1 | Add skill | When duplicate | Skill is never activated or saved | As expected | Passed |
+| TC-10.1-22 | FR-10.1 | Add skill | When unique | Is saved in active state | As expected | Passed |
 | TC-10.2-01 | FR-10.2 | Verify: The system shall compare a student's skills against the required skills of their target ca | Valid request | Requirement satisfied | — | Planned |
 | TC-10.3-01 | FR-10.3 | Verify: The system shall identify skill gaps based on career requirements. | Valid request | Requirement satisfied | — | Planned |
 | TC-10.4-01 | FR-10.4 | Verify: The system shall allow a student to update skill levels as they progress. | Valid request | Requirement satisfied | — | Planned |

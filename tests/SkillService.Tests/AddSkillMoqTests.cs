@@ -25,7 +25,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task AddSkill_WithValidInput_SavesActiveSkillOnce()
+    public async Task TC_10_1_01_AddSkill_WithValidInput_SavesActiveSkillOnce()
     {
         var repository = RepositoryWithoutDuplicate();
         var service = new Services.SkillService(repository.Object);
@@ -53,7 +53,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task AddSkill_TrimsNameAndParsesTypeIgnoringCase()
+    public async Task TC_10_1_02_AddSkill_TrimsNameAndParsesTypeIgnoringCase()
     {
         var repository = RepositoryWithoutDuplicate();
         var service = new Services.SkillService(repository.Object);
@@ -71,7 +71,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task AddSkill_UsesStudentIdFromRequest_WhenArgumentIsEmpty()
+    public async Task TC_10_1_03_AddSkill_UsesStudentIdFromRequest_WhenArgumentIsEmpty()
     {
         var repository = RepositoryWithoutDuplicate();
         var service = new Services.SkillService(repository.Object);
@@ -83,7 +83,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist()
+    public async Task TC_10_1_04_AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         repository
@@ -113,7 +113,7 @@ public class AddSkillMoqTests
     [InlineData("23101371", "SQL", "Technical", null, SkillErrorCodes.RequiredField)]
     [InlineData("23101371", "SQL", "Technical", 0, SkillErrorCodes.InvalidLevel)]
     [InlineData("23101371", "SQL", "Technical", 6, SkillErrorCodes.InvalidLevel)]
-    public async Task AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository(
+    public async Task TC_10_1_05_AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository(
         string? studentId,
         string? name,
         string? type,
@@ -136,7 +136,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task GetSkill_WhenMissing_ReturnsNotFound()
+    public async Task TC_10_1_06_GetSkill_WhenMissing_ReturnsNotFound()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         repository
@@ -152,7 +152,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task GetSkill_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall()
+    public async Task TC_10_1_07_GetSkill_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         var service = new Services.SkillService(repository.Object);
@@ -165,7 +165,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task GetSkill_WhenExists_ReturnsSkill()
+    public async Task TC_10_1_08_GetSkill_WhenExists_ReturnsSkill()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         repository
@@ -181,7 +181,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task GetSkills_ReturnsSkillsOfStudent()
+    public async Task TC_10_1_09_GetSkills_ReturnsSkillsOfStudent()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         repository
@@ -196,7 +196,7 @@ public class AddSkillMoqTests
     }
 
     [Fact]
-    public async Task GetSkills_WithoutStudentId_ReturnsEmptyWithoutRepositoryCall()
+    public async Task TC_10_1_10_GetSkills_WithoutStudentId_ReturnsEmptyWithoutRepositoryCall()
     {
         var repository = new Mock<ISkillRepository>(MockBehavior.Strict);
         var service = new Services.SkillService(repository.Object);

@@ -92,7 +92,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task Health_ReturnsHealthy()
+    public async Task TC_18_1_17_Health_ReturnsHealthy()
     {
         using var factory = CreateFactory();
         using var client = factory.CreateClient();
@@ -103,7 +103,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task SendDeadlineReminders_ReturnsSentNotificationThatCanBeRetrieved()
+    public async Task TC_18_1_18_SendDeadlineReminders_ReturnsSentNotificationThatCanBeRetrieved()
     {
         using var factory = CreateFactory();
         using var client = factory.CreateClient();
@@ -123,7 +123,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task FailedReminder_CanBeRetriedOnce_ThenRetryIsRejected()
+    public async Task TC_18_1_19_FailedReminder_CanBeRetriedOnce_ThenRetryIsRejected()
     {
         using var factory = CreateFactory(emailFailsFirst: true);
         using var client = factory.CreateClient();
@@ -144,7 +144,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task Retry_WhenEmailFailsAgain_ReturnsBadGateway()
+    public async Task TC_18_1_20_Retry_WhenEmailFailsAgain_ReturnsBadGateway()
     {
         using var factory = CreateFactory();
         factory.EmailGateway
@@ -162,7 +162,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task Retry_WhenMissing_ReturnsNotFound()
+    public async Task TC_18_1_21_Retry_WhenMissing_ReturnsNotFound()
     {
         using var factory = CreateFactory();
         using var client = factory.CreateClient();
@@ -174,7 +174,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task GetNotification_WhenMissing_ReturnsNotFound()
+    public async Task TC_18_1_22_GetNotification_WhenMissing_ReturnsNotFound()
     {
         using var factory = CreateFactory();
         using var client = factory.CreateClient();
@@ -185,7 +185,7 @@ public class NotificationApiTests
     }
 
     [Fact]
-    public async Task SendDeadlineReminders_WithoutEmail_ReturnsBadRequest()
+    public async Task TC_18_1_23_SendDeadlineReminders_WithoutEmail_ReturnsBadRequest()
     {
         using var factory = CreateFactory();
         using var client = factory.CreateClient();

@@ -9,9 +9,20 @@ Owner: `Mostafa-abozead`. Status/Actual Result are filled from the latest test r
 | TC-13.1-01 | FR-13.1 | Create habit | With valid data | Sets zero streak | As expected | Passed |
 | TC-13.1-02 | FR-13.1 | Create habit | Missing name | Returns required field error | As expected | Passed |
 | TC-13.1-03 | FR-13.1 | Create habit | Invalid frequency | Returns invalid frequency error | As expected | Passed |
+| TC-13.2-01 | FR-13.2 | Complete habit | Incomplete log | Updates existing log without adding another | As expected | Passed |
+| TC-13.2-02 | FR-13.2 | Complete habit | Missing habit | Returns not found without repository writes | As expected | Passed |
 | TC-13.2-01 | FR-13.2 | Complete habit | When no log exists | Adds log and saves | As expected | Passed |
 | TC-13.2-02 | FR-13.2 | Complete habit | When log already completed | Does not add log | As expected | Passed |
 | TC-13.2-03 | FR-13.2 | Complete habit | When habit missing | Returns not found and does not persist | As expected | Passed |
+| TC-13.3-01 | FR-13.3 | Complete habit | First completion | Adds log and recalculates streak | As expected | Passed |
+| TC-13.3-02 | FR-13.3 | Complete habit | Same day duplicate | Does not add another log or increment streak | As expected | Passed |
+| TC-13.3-03 | FR-13.3 | Complete habit | Consecutive daily completions | Counts each scheduled day | As expected | Passed |
+| TC-13.3-04 | FR-13.3 | Get streaks | Missed daily schedule | Returns zero | As expected | Passed |
+| TC-13.3-05 | FR-13.3 | Get streaks | Daily schedule still in progress | Preserves previous streak | As expected | Passed |
+| TC-13.3-06 | FR-13.3 | Get streaks | Consecutive weekly schedules | Counts scheduled days | As expected | Passed |
+| TC-13.3-07 | FR-13.3 | Get streaks | Weekly schedule still in progress | Does not reset early | As expected | Passed |
+| TC-13.3-08 | FR-13.3 | Get streaks | Missed weekly schedule | Returns zero after period ends | As expected | Passed |
+| TC-13.3-09 | FR-13.3 | Get streaks | Valid input | Uses student scoped habit query | As expected | Passed |
 | TC-13.3-01 | FR-13.3 | Complete habit | First time | Sets streak to one | As expected | Passed |
 | TC-13.3-02 | FR-13.3 | Complete habit | Consecutive days | Increments streak | As expected | Passed |
 | TC-13.3-03 | FR-13.3 | Complete habit | Missed scheduled day | Resets streak to one | As expected | Passed |

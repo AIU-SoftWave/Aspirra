@@ -12,7 +12,7 @@ CSE454 Test Report assignment. Tools: xUnit + Moq (.NET equivalents of JUnit/Moc
 ## Conventions
 - Test case ID: `TC-<FR>-<nn>`, e.g. `TC-02.1-01`; test method: `TC_02_1_01_<Scenario>`.
 - Each member owns the test-case file for their services and may refine Input/Expected wording.
-- Services with no source yet (14 of 20) have **Planned** test cases; add real tests when the service lands, named with the same TC ID scheme.
+- Services with no source yet (12 of 20) have **Planned** test cases; add real tests when the service lands, named with the same TC ID scheme.
 
 ## Regenerating
 ```bash
