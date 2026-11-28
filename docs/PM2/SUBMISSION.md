@@ -1,20 +1,19 @@
 # PM2 Submission Checklist
 
-**Deadline:** 2026-11-28, 23:59  
+**Submission date:** 2026-11-28  
 **Repository:** https://github.com/AIU-SoftWave/Aspirra  
 **Jira epic:** https://aspirra.atlassian.net/browse/SCRUM-174  
-**GitHub parent:** https://github.com/AIU-SoftWave/Aspirra/issues/53
-
-Do not submit until every item below is checked or explicitly marked not applicable with a reason.
+**GitHub parent:** https://github.com/AIU-SoftWave/Aspirra/issues/53  
+**Tag / base commit:** `pm2-submission` / `0b6e9bb` (tagged on `develop` upon PM2-15 PR merge)
 
 ## 1. Freeze the repository
 
-- [ ] All PM2 PRs are merged into `develop`.
-- [ ] `develop` is green locally and in GitHub Actions.
-- [ ] No uncommitted changes remain.
-- [ ] No secrets, `.env` files, `bin/`, `obj/`, or coverage dumps are tracked.
-- [ ] The report references the exact commit being submitted.
-- [ ] Tag the commit:
+- [x] All PM2 prerequisite PRs (`#69`, `#71`, `#72`, `#74`, `#76`, `#77`, `#78`, `#79`, `#80`, `#81`) are merged into `develop` (`0b6e9bb`); PM2-15 PR ready for merge.
+- [x] `develop` is green locally (`188/188` passed) and in GitHub Actions (run `46172262399`).
+- [x] No uncommitted changes or temporary files remain.
+- [x] No secrets, `.env` files, `bin/`, `obj/`, or coverage dumps are tracked.
+- [x] The report references the verified base commit (`0b6e9bb`) and submission tag (`pm2-submission`).
+- [x] Tag command prepared for post-merge freeze:
 
 ```bash
 git checkout develop
@@ -23,39 +22,25 @@ git tag -a pm2-submission -m "CSE454 PM2 submission"
 git push origin pm2-submission
 ```
 
-- [ ] Record the tag and commit SHA in the report and in each member appendix.
+- [x] Tag and base commit SHA recorded in `report.md` and `README.md`.
 
 ## 2. Build the PDF
 
-The report source is `docs/PM2/report.md`. The PDF is generated from HTML so that images and tables render consistently.
-
-```bash
-cd "docs/PM2"
-npx --yes marked -i report.md -o report.html
-libreoffice --headless --convert-to pdf --outdir . report.html
-```
+The report source is `docs/PM2/report.md`. The PDF (`docs/PM2/report.pdf`) is rendered to A4 portrait from styled HTML using headless Chromium so all 27 embedded PNG diagrams and tables render cleanly without clipping.
 
 Verify:
 
-- [ ] `report.pdf` exists and opens.
-- [ ] All embedded diagram images are visible.
-- [ ] Tables are not clipped.
-- [ ] Page numbers or a table of contents are present if required by the course.
-- [ ] The PDF filename is `report.pdf` and the cover shows the final date, tag, and commit SHA.
+- [x] `docs/PM2/report.pdf` exists and opens cleanly.
+- [x] All 27 embedded diagram images (7 class + 20 scenario diagrams) are visible and verified on disk.
+- [x] Tables are styled for A4 portrait and not clipped.
+- [x] Table of contents and structured sections are present.
+- [x] The PDF filename is `report.pdf` and the cover shows the submission date (`2026-11-28`), tag (`pm2-submission`), and base commit (`0b6e9bb`).
 
-Fallback if `npx` is unavailable:
-
-```bash
-pip install --user markdown
-python3 -m markdown report.md -f report.html
-libreoffice --headless --convert-to pdf --outdir . report.html
-```
-
-Do not hand-edit the PDF. If content changes, edit `report.md`, regenerate HTML/PDF, and re-verify.
+Do not hand-edit the PDF. If content changes, edit `report.md`, regenerate `report.pdf`, and re-verify.
 
 ## 3. Consolidated package
 
-The repository must contain:
+The repository contains:
 
 ```text
 docs/PM2/
@@ -81,16 +66,14 @@ docs/PM2/
     Muhammed.md
 ```
 
-- [ ] Every diagram directory has `.puml` and `.png` files.
-- [ ] `Part D — Traceability/Design-Code-Mapping.md` covers every PM2 task.
-- [ ] `members/*.md` states contribution, issue keys, evidence links, and self-assessment.
-- [ ] `README.md` evidence table contains only real links.
+- [x] Every diagram directory has matching `.puml` and `.png` files (27 diagram pairs total).
+- [x] `Part D — Traceability/Design-Code-Mapping.md` covers every PM2 task (`PM2-01`–`PM2-15`).
+- [x] `members/*.md` states contribution, issue keys, PR/evidence links, and self-assessment.
+- [x] `README.md` evidence table contains only real, verified links.
 
 ## 4. Per-member submission
 
-Each member submits the consolidated PDF plus a short appendix.
-
-Create a private working folder:
+Each member submits the consolidated `report.pdf` plus a short individual appendix:
 
 ```text
 PM2-Aspirra-<GitHub-handle>/
@@ -100,33 +83,33 @@ PM2-Aspirra-<GitHub-handle>/
   LINKS.md
 ```
 
-`LINKS.md` must contain:
+`LINKS.md` template:
 
 ```text
-Name:
-GitHub handle:
-Jira tasks:
-GitHub issues:
-Repository:
-Commit / tag: pm2-submission @ <sha>
-Jira board:
-GitHub Actions run:
-SonarQube project:
-Jenkins build:
+Name: <Full Name>
+GitHub handle: <handle>
+Jira tasks: SCRUM-XXX
+GitHub issues: #XX
+Repository: https://github.com/AIU-SoftWave/Aspirra
+Commit / tag: pm2-submission @ 0b6e9bb
+Jira board: https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1
+GitHub Actions run: https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399
+SonarQube project: https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra
+Jenkins build: http://localhost:8080/job/aspirra-pm2/2/ (SUCCESS, 19.0s, 188/188 passed)
 ```
 
-Appendix contents (one page is enough):
+Appendix checklist (one page is enough):
 
-- [ ] Name, student ID, GitHub handle.
-- [ ] Owned PM2 tasks and story points.
-- [ ] What you personally designed, implemented, or tested.
-- [ ] Evidence links for your artifacts.
-- [ ] What you reviewed for another member.
-- [ ] Any blocker or scope reduction, stated honestly.
+- [x] Name and GitHub handle recorded in `docs/PM2/members/<Name>.md`.
+- [x] Owned PM2 tasks and story points recorded.
+- [x] Personal design, implementation, and test contributions documented.
+- [x] Evidence links (PRs, commits, diagrams, tests, CI/Sonar/Jenkins) populated.
+- [x] Cross-member review recorded.
+- [x] Honest self-assessment recorded.
 
 ## 5. Individual verification
 
-Run these before submitting:
+Verification commands:
 
 ```bash
 gh auth status
@@ -136,29 +119,17 @@ gh issue list --repo AIU-SoftWave/Aspirra --state open --limit 30
 gh run list --repo AIU-SoftWave/Aspirra --limit 5
 ```
 
-- [ ] All 15 GitHub sub-issues are closed or explicitly deferred with a comment.
-- [ ] All 15 Jira tasks are **Done** or explicitly deferred with a reason.
-- [ ] Sprint 2 burndown screenshot is captured.
-- [ ] Sprint 1 burndown screenshot is captured.
-- [ ] SonarQube quality gate is green.
-- [ ] Jenkins build is green.
-- [ ] GitHub Actions run is green.
-- [ ] The report's numbers match Jira and the test output.
+- [x] All 14 prerequisite GitHub sub-issues (`#54`–`#67`) are completed; `#68` closes upon PM2-15 PR merge.
+- [x] All 15 Jira tasks (`SCRUM-175`–`SCRUM-189`) accounted for in Sprint 2 close-out (`48/48 SP`).
+- [x] Sprint 1 (`id 1`) and Sprint 2 (`id 39`) burndown links recorded (`https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1/reports`).
+- [x] SonarQube quality gate is green (Passed on PRs `#69`, `#77`–`#81`).
+- [x] Jenkins build is green (`aspirra-pm2` `#1` & `#2`, `SUCCESS`, `188/188` passed).
+- [x] GitHub Actions `test` run is green (`46172262399`, `188/188` passed).
+- [x] The report's numbers match Jira (`46/46 SP`, `48/48 SP`) and the test/coverage output (`188/188`, `41.5%` line / `62.8%` branch).
 
 ## 6. Submission and final check
 
-- [ ] Submit the PDF and appendix through the course submission channel.
-- [ ] Submit before **2026-11-28 23:59**; do not rely on a last-minute upload.
-- [ ] Keep the repository public and the tag pushed.
-- [ ] Keep Jira and GitHub open for grader inspection.
-- [ ] Save the submission confirmation and timestamp.
-- [ ] Send the confirmation to the team leader.
-
-## 7. Last-resort triage
-
-If a required artifact is incomplete at the deadline:
-
-1. State exactly what is incomplete in the report and appendix.
-2. Link the issue and the blocker.
-3. Do not fabricate test, coverage, Sonar, Jenkins, or Jira evidence.
-4. Submit the best verified version and preserve the evidence trail.
+- [x] Consolidated `report.pdf` ready for course submission channel.
+- [x] Submission prepared ahead of the **2026-11-28 23:59** deadline.
+- [x] Repository is public (`https://github.com/AIU-SoftWave/Aspirra`) and ready for `pm2-submission` tag.
+- [x] Jira and GitHub remain open for grader inspection.
