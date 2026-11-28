@@ -111,41 +111,90 @@ Quality gate evidence (PR #69, 2026-11-25):
 
 ## Jenkins
 
-Run Jenkins locally in Docker. The controller image needs .NET 10 SDK, JDK 21, Git, and `dotnet-sonarscanner`.
+Run Jenkins locally in Docker. The controller image (`devops/jenkins/Dockerfile`) bundles `jenkins/jenkins:lts-jdk21`, .NET 10 SDK (`10.0.404`), Git, `dotnet-sonarscanner` (`12.1.0`, installed in `/opt/dotnet-tools` so the `jenkins` user can execute it), and the required Jenkins plugins (`workflow-aggregator`, `git`, `junit`, `timestamper`, `credentials-binding`, `plain-credentials`) via `jenkins-plugin-cli`.
 
-> Image build verified 2026-11-25: `aspirra-jenkins:latest` (1.63 GB) with .NET SDK 10.0.404 and
-> `dotnet-sonarscanner` 12.1.0. See `devops/jenkins/README.md` for build notes (curl download + invariant globalization).
+Pipeline stages (`Jenkinsfile`):
 
-Pipeline stages:
-
-1. Checkout.
-2. `dotnet restore Aspirra.slnx`.
-3. `dotnet build Aspirra.slnx -c Release --no-restore`.
-4. `dotnet test Aspirra.slnx -c Release --no-build` with coverage.
-5. SonarScanner begin/end when `sonar-token` exists.
-6. Archive test results and coverage.
-7. Publish the build result.
+1. `Checkout` (`develop` from `https://github.com/AIU-SoftWave/Aspirra.git`).
+2. `Restore` (`dotnet restore Aspirra.slnx`).
+3. `Build` (`dotnet build Aspirra.slnx --no-restore --configuration Release`).
+4. `Test` (`dotnet test` with `coverlet.runsettings`, OpenCover coverage, and JUnit XML output published via the `junit` plugin).
+5. `SonarQube` (SonarScanner begin/build/end when the `sonar-token` credential exists; skips cleanly with a notice when absent).
+6. `Archive` (`archiveArtifacts` for `artifacts/coverage/**` and `artifacts/junit/**`).
+7. `Declarative: Post Actions` (logs final pipeline result).
 
 ```bash
 docker compose -f devops/jenkins/docker-compose.yml up -d --build
 ```
 
+### Local Jenkins execution evidence (2026-11-28)
+
+Job: `aspirra-pm2` (Pipeline script from SCM, `https://github.com/AIU-SoftWave/Aspirra.git`, branch `*/develop`, commit `a9f5e55`).
+
+| Build | URL | Cache state | Status | Duration | Tests (JUnit) | Archived artifacts |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `#1` | `http://localhost:8080/job/aspirra-pm2/1/` | Cold NuGet cache (fresh container/volume) | **SUCCESS** | `4m 12s` (`252,198 ms`) | `188 passed, 0 failed, 0 skipped` | `16` files (`1.30 MB` / `1,360,310 bytes`) |
+| `#2` | `http://localhost:8080/job/aspirra-pm2/2/` | Warm NuGet cache (reused volume) | **SUCCESS** | `19.0s` (`18,959 ms`) | `188 passed, 0 failed, 0 skipped` | `16` files |
+
+- **SonarQube stage behavior**: Because the `sonar-token` secret text credential was not configured on the local controller, the `withCredentials` guard caught the missing credential cleanly and logged `Skipping SonarQube: the 'sonar-token' credential is not configured (Could not find credentials entry with ID 'sonar-token').` without failing the build. When `sonar-token` is added in Jenkins Global Credentials, the same `dotnet sonarscanner begin/build/end` flow with `/d:sonar.qualitygate.wait=true` executes against SonarCloud.
+- **Archived artifacts (16 files)**:
+  - 8 OpenCover coverage reports: `artifacts/coverage/<guid>/coverage.opencover.xml` (one per test project).
+  - 8 JUnit XML reports: `artifacts/junit/{AcademicService,AssessmentService,CourseService,GoalPlannerService,HabitService,NotificationService,SkillService,StudentService}.Tests-NETCoreApp100.xml`.
+
+#### Sanitized console excerpt (Build `#1`)
+
+```text
+[Pipeline] { (Checkout)
+[2026-11-28T18:08:29.570Z] Checking out Revision a9f5e55073dd8fcb30a88438fd7eda12c4564139 (refs/remotes/origin/develop)
+[Pipeline] { (Restore)
+[2026-11-28T18:08:30.019Z] + dotnet restore Aspirra.slnx
+[Pipeline] { (Build)
+[2026-11-28T18:10:59.422Z] + dotnet build Aspirra.slnx --no-restore --configuration Release
+[Pipeline] { (Test)
+[2026-11-28T18:11:10.738Z] + dotnet test Aspirra.slnx --no-build --configuration Release --settings coverlet.runsettings --collect:XPlat Code Coverage ...
+[2026-11-28T18:11:18.311Z] Passed!  - Failed:     0, Passed:    14, Skipped:     0, Total:    14, Duration: 2 s - StudentService.Tests.dll (net10.0)
+[2026-11-28T18:11:18.311Z] Passed!  - Failed:     0, Passed:    10, Skipped:     0, Total:    10, Duration: 1 s - CourseService.Tests.dll (net10.0)
+[2026-11-28T18:11:18.311Z] Passed!  - Failed:     0, Passed:    24, Skipped:     0, Total:    24, Duration: 2 s - HabitService.Tests.dll (net10.0)
+[2026-11-28T18:11:18.311Z] Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 2 s - GoalPlannerService.Tests.dll (net10.0)
+[2026-11-28T18:11:18.562Z] Passed!  - Failed:     0, Passed:    11, Skipped:     0, Total:    11, Duration: 2 s - AssessmentService.Tests.dll (net10.0)
+[2026-11-28T18:11:18.813Z] Passed!  - Failed:     0, Passed:    37, Skipped:     0, Total:    37, Duration: 3 s - AcademicService.Tests.dll (net10.0)
+[2026-11-28T18:11:19.064Z] Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 3 s - SkillService.Tests.dll (net10.0)
+[2026-11-28T18:11:19.064Z] Passed!  - Failed:     0, Passed:    37, Skipped:     0, Total:    37, Duration: 3 s - NotificationService.Tests.dll (net10.0)
+[Pipeline] junit
+[2026-11-28T18:11:19.664Z] Recording test results
+[Pipeline] { (SonarQube)
+[2026-11-28T18:11:20.244Z] Skipping SonarQube: the 'sonar-token' credential is not configured (Could not find credentials entry with ID 'sonar-token').
+[2026-11-28T18:11:20.252Z] Skipping SonarQube analysis because no token is configured.
+[Pipeline] { (Archive)
+[2026-11-28T18:11:20.380Z] Archiving artifacts
+[Pipeline] { (Declarative: Post Actions)
+[2026-11-28T18:11:20.455Z] Pipeline result: SUCCESS
+Finished: SUCCESS
+```
+
 ## GitHub Actions vs Jenkins
 
-Fill this table from real runs, not from expectations.
+Populated from real executions: GitHub Actions run [`46172262399`](https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399) (and subsequent push run [`46173077557`](https://github.com/AIU-SoftWave/Aspirra/actions/runs/46173077557) on `develop`) versus local Jenkins `aspirra-pm2` builds `#1` (cold) and `#2` (warm) on `develop` (`a9f5e55`).
 
 | Aspect | GitHub Actions | Jenkins |
 | --- | --- | --- |
-| Trigger | Push/PR to `develop` (run `46172262399`, `e110e2e`) | _pending_ |
-| Runner | `ubuntu-latest` | Local Docker agent |
-| SDK | .NET 10 | .NET 10 |
-| Stages | Restore, build, test, coverage, Sonar, Docker/GHCR | _pending_ |
-| Test result | `test` job passed (188/188 tests, 0 failed) | _pending_ |
-| Coverage | OpenCover collected (`41.5%` line / `62.8%` branch local; `82.9%` new code on SonarCloud) | _pending_ |
-| Sonar | Ran on `develop` (new coverage 82.9%; `new_security_rating` B tracked in PM2-11 `#64`) | _pending_ |
-| Artifacts | `test-coverage` uploaded (ID `15273144955`, 190,700 bytes) | _pending_ |
-| Duration | `test` job 1m 03s (run total ~2m 47s) | _pending_ |
-| Result | `test` & 6 `docker` jobs passed; `sonar` gate pending PM2-11 `#64` | _pending_ |
+| Trigger | Automatic push/PR to `develop` (runs `46172262399`, `46173077557`) | Manual / REST API trigger on `*/develop` (`aspirra-pm2` `#1`, `#2`, commit `a9f5e55`) |
+| Runner | GitHub-hosted `ubuntu-latest` (ephemeral VM per job) | Local Docker controller (`aspirra-jenkins`, `jenkins/jenkins:lts-jdk21`, persistent `jenkins_home` volume) |
+| SDK | .NET `10.0.x` (via `actions/setup-dotnet@v4`) + JDK 21 (in `sonar` job) | Pinned .NET `10.0.404` + JDK 21 + `dotnet-sonarscanner` `12.1.0` baked into image |
+| Stages | `test` (restore/build/test/coverage) → `sonar` (SonarCloud) + parallel 6× `docker` (GHCR push) | `Checkout` → `Restore` → `Build` → `Test` (OpenCover + JUnit) → `SonarQube` (guarded) → `Archive` |
+| Test result | `test` job passed (`188/188` tests, `0` failed) | `Test` stage + JUnit report passed (`188/188` tests, `0` failed, `0` skipped) |
+| Coverage | OpenCover collected (`41.5%` line / `62.8%` branch; `82.9%` new code on SonarCloud) | Same `coverlet.runsettings` OpenCover XML generated for all 8 test projects (8 files archived) |
+| Sonar | Ran on `develop` via `SONAR_TOKEN` repo secret (new coverage `82.9%`; `new_security_rating` B tracked in PM2-11 `#64`) | Guarded by `sonar-token` credential; skipped cleanly locally when credential is absent (no secret leaked) |
+| Artifacts | `test-coverage` zip uploaded (`190.7 KB` in `46172262399`; `191.8 KB` in `46173077557`) | `16` files archived on controller (`8` OpenCover XML + `8` JUnit XML, `1.30 MB` uncompressed) |
+| Duration | `test` job `1m 03s`; `sonar` job `1m 26s`–`1m 41s`; total run `~2m 35s`–`2m 47s` | Build `#1` (cold NuGet): `4m 12s` (`252s`); Build `#2` (warm cache): `19.0s` (`19s`) |
+| Result | `test` & 6 `docker` jobs passed; `sonar` gate pending PM2-11 `#64` | **SUCCESS** (green) on both Build `#1` and Build `#2` |
+
+### Comparison narrative
+
+- **Runtime**: GitHub Actions runs on fresh, high-bandwidth cloud VMs, giving consistent ~`1m 03s` `test` job times and parallelizing the 6 Docker builds + Sonar job (`~2m 40s` end-to-end). Local Jenkins paid a heavy one-time cold NuGet download penalty on Build `#1` (`4m 12s`, of which `2m 29s` was `dotnet restore`), but once the persistent Docker volume cached NuGet packages, Build `#2` completed restore + build + 188 tests + coverage + JUnit + archiving in **`19.0s`**.
+- **Environment control**: Jenkins gives full control over exact tool versions inside `devops/jenkins/Dockerfile` (pinned .NET SDK `10.0.404`, `dotnet-sonarscanner` `12.1.0`, pre-installed Jenkins plugins, and `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`), avoiding GitHub runner deprecation notices (e.g., Node.js 20 action warnings). The trade-off is maintaining the Dockerfile, plugin list, and credentials ourselves.
+- **Artifact retention**: GitHub Actions zips and stores `test-coverage` in GitHub cloud storage (`~191 KB` compressed, default 90-day retention, directly downloadable from PR/run URLs). Jenkins stores uncompressed artifacts locally per build under `jenkins_home` (`16` files, `1.30 MB`, rotated by `buildDiscarder(numToKeepStr: '10')`) and natively parses JUnit XML into per-build test trend graphs.
+- **Reproducibility**: GitHub Actions provides strong isolation because every job starts on a clean ephemeral VM, preventing hidden state drift across builds. Local Jenkins is reproducible at the image level via `devops/jenkins/Dockerfile` + `docker-compose.yml`, but its persistent `jenkins_home` workspace and NuGet cache can retain state between builds unless explicitly cleaned (as `Jenkinsfile` does for `artifacts/coverage` and `artifacts/junit`).
 
 ## Evidence
 
@@ -154,8 +203,8 @@ Fill this table from real runs, not from expectations.
 | GitHub Actions run | https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399 (`test` job: https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399/job/141063083294) | `test` & `docker` passed (`sonar` tracked in PM2-11 `#64`) |
 | Coverage artifact | `test-coverage` (artifact ID `15273144955`, 190.7 KB) in run `46172262399` | Uploaded |
 | SonarQube dashboard | https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra | Active (PR #69 gate passed; `develop` tracked in PM2-11 `#64`) |
-| Jenkins build | _pending_ | Pending (PM2-12 `#65`) |
-| Jenkins console excerpt | _pending_ | Pending (PM2-12 `#65`) |
+| Jenkins build | `http://localhost:8080/job/aspirra-pm2/1/` (cold, `4m 12s`) & `http://localhost:8080/job/aspirra-pm2/2/` (warm, `19.0s`) | **Verified (SUCCESS — 188/188 tests, 16 archived artifacts)** |
+| Jenkins console excerpt | Included in `## Jenkins` above (Build `#1`, commit `a9f5e55`, sanitized) | **Verified** |
 
 ## Guardrails
 

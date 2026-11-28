@@ -2,11 +2,12 @@
 
 Local Jenkins controller with the .NET 10 SDK, JDK 21, Git, and the SonarScanner for .NET pre-installed. It runs the `Jenkinsfile` in this repository.
 
-> **Build verified (2026-11-25):** `docker build -t aspirra-jenkins devops/jenkins` completes
-> successfully. Result: image `aspirra-jenkins:latest` (1.63 GB), .NET SDK `10.0.404`,
-> `dotnet-sonarscanner` `12.1.0`. The SDK is downloaded with `curl` (retry flags) and the CLI
-> runs with invariant globalization (`DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`) because the
-> Debian base ships no ICU.
+> **Build & pipeline verified (2026-11-28):** `docker compose -f devops/jenkins/docker-compose.yml up -d --build`
+> builds and starts `aspirra-jenkins` with .NET SDK `10.0.404`, `dotnet-sonarscanner` `12.1.0`
+> (installed in `/opt/dotnet-tools` so the `jenkins` user can run it), and pre-installed Jenkins plugins
+> (`workflow-aggregator`, `git`, `junit`, `timestamper`, `credentials-binding`, `plain-credentials`).
+> Local pipeline `aspirra-pm2` passed (`SUCCESS`, `188/188` tests, `16` archived artifacts) in `4m 12s`
+> on cold Build `#1` and `19.0s` on warm Build `#2`.
 
 ## Start
 
@@ -48,6 +49,7 @@ If `sonar-token` is missing, the pipeline prints a skip message and completes wi
 
 ## Notes
 
-- The agent image installs the .NET 10 SDK via the official `dotnet-install.sh` script.
-- `dotnet-sonarscanner` is installed as a global .NET tool inside the image.
-- Test results are published with the JUnit plugin; coverage XML is archived for the report.
+- The controller image downloads the pinned .NET 10 SDK tarball with `curl --proto '=https' --tlsv1.2 --retry 5` (avoiding `dotnet-install.sh` timeouts and satisfying SonarCloud rule `docker:S6506`) and sets `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` because the Debian base ships no ICU.
+- `dotnet-sonarscanner` is installed into `/opt/dotnet-tools` (`chmod -R a+rX`) so the non-root `jenkins` user can execute it.
+- Required Jenkins plugins (`workflow-aggregator`, `git`, `junit`, `timestamper`, `credentials-binding`, `plain-credentials`) are pre-installed via `jenkins-plugin-cli` so `Jenkinsfile` runs out of the box.
+- Test results are published with the JUnit plugin; coverage and JUnit XML files are archived for the report.
