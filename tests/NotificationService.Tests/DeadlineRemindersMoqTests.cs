@@ -41,7 +41,7 @@ public class DeadlineRemindersMoqTests
             .ThrowsAsync(new HttpRequestException("SMTP server unavailable"));
 
     [Fact]
-    public async Task SendReminders_WhenEmailSucceeds_SavesSentNotification()
+    public async Task TC_18_1_01_SendReminders_WhenEmailSucceeds_SavesSentNotification()
     {
         SetupDeadlines(NotificationFixtures.DatabaseProjectDeadline());
         SetupRepositoryWrites();
@@ -77,7 +77,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task SendReminders_WhenEmailFails_SavesFailedNotification()
+    public async Task TC_18_1_02_SendReminders_WhenEmailFails_SavesFailedNotification()
     {
         SetupDeadlines(NotificationFixtures.DatabaseProjectDeadline());
         SetupRepositoryWrites();
@@ -98,7 +98,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task SendReminders_WithCompletedDeadline_SendsNothing()
+    public async Task TC_18_1_03_SendReminders_WithCompletedDeadline_SendsNothing()
     {
         SetupDeadlines(NotificationFixtures.CompletedDeadline());
 
@@ -115,7 +115,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task SendReminders_WithNoDeadlines_DoesNotSave()
+    public async Task TC_18_1_04_SendReminders_WithNoDeadlines_DoesNotSave()
     {
         SetupDeadlines();
 
@@ -128,7 +128,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task SendReminders_WithTwoDeadlines_SendsTwoEmailsAndSavesOnce()
+    public async Task TC_18_1_05_SendReminders_WithTwoDeadlines_SendsTwoEmailsAndSavesOnce()
     {
         var exam = NotificationFixtures.DatabaseProjectDeadline();
         exam.AssessmentId = "exam-4001";
@@ -156,7 +156,7 @@ public class DeadlineRemindersMoqTests
     [InlineData("student-1001", "not-an-email", 1, NotificationErrorCodes.RequiredField)]
     [InlineData("student-1001", "student1001@aiu.edu.eg", 0, NotificationErrorCodes.InvalidDays)]
     [InlineData("student-1001", "student1001@aiu.edu.eg", 31, NotificationErrorCodes.InvalidDays)]
-    public async Task SendReminders_WithInvalidInput_IsRejectedBeforeAnyCall(
+    public async Task TC_18_1_06_SendReminders_WithInvalidInput_IsRejectedBeforeAnyCall(
         string studentId,
         string email,
         int days,
@@ -173,7 +173,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task Retry_FromFailed_SendsAndMarksSent()
+    public async Task TC_18_1_07_Retry_FromFailed_SendsAndMarksSent()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Failed);
         _repository
@@ -194,7 +194,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task Retry_WhenEmailFailsAgain_StaysFailedAndReturnsSendFailed()
+    public async Task TC_18_1_08_Retry_WhenEmailFailsAgain_StaysFailedAndReturnsSendFailed()
     {
         var notification = NotificationFixtures.NotificationWithStatus(NotificationStatus.Failed);
         _repository
@@ -215,7 +215,7 @@ public class DeadlineRemindersMoqTests
     [Theory]
     [InlineData(NotificationStatus.Sent)]
     [InlineData(NotificationStatus.Pending)]
-    public async Task Retry_WhenNotFailed_IsRejectedWithoutSending(NotificationStatus status)
+    public async Task TC_18_1_09_Retry_WhenNotFailed_IsRejectedWithoutSending(NotificationStatus status)
     {
         var notification = NotificationFixtures.NotificationWithStatus(status);
         _repository
@@ -234,7 +234,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task Retry_WhenMissing_ReturnsNotFound()
+    public async Task TC_18_1_10_Retry_WhenMissing_ReturnsNotFound()
     {
         _repository
             .Setup(r => r.GetByIdAsync("missing", It.IsAny<CancellationToken>()))
@@ -249,7 +249,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task GetNotification_WhenExists_ReturnsIt()
+    public async Task TC_18_1_11_GetNotification_WhenExists_ReturnsIt()
     {
         _repository
             .Setup(r => r.GetByIdAsync(NotificationFixtures.NotificationId, It.IsAny<CancellationToken>()))
@@ -262,7 +262,7 @@ public class DeadlineRemindersMoqTests
     }
 
     [Fact]
-    public async Task GetNotification_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall()
+    public async Task TC_18_1_12_GetNotification_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall()
     {
         var result = await CreateService().GetNotificationAsync(" ");
 

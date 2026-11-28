@@ -96,7 +96,7 @@ public class GeneratePlanMoqTests
         };
 
     [Fact]
-    public async Task GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce()
+    public async Task TC_05_2_01_GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce()
     {
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
         var aiProvider = new Mock<IAIProvider>(MockBehavior.Strict);
@@ -136,7 +136,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist()
+    public async Task TC_05_2_02_GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist()
     {
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
         var aiProvider = new Mock<IAIProvider>(MockBehavior.Strict);
@@ -164,7 +164,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist()
+    public async Task TC_05_2_03_GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist()
     {
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
         var aiProvider = new Mock<IAIProvider>(MockBehavior.Strict);
@@ -192,7 +192,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist()
+    public async Task TC_05_2_04_GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist()
     {
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
         var aiProvider = new Mock<IAIProvider>(MockBehavior.Strict);
@@ -234,7 +234,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist()
+    public async Task TC_05_2_05_GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist()
     {
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
         var aiProvider = new Mock<IAIProvider>(MockBehavior.Strict);
@@ -276,7 +276,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce()
+    public async Task TC_05_6_01_Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce()
     {
         var draft = SampleDraft(PlanStatus.Draft);
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
@@ -305,7 +305,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls()
+    public async Task TC_05_6_02_Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls()
     {
         var draft = SampleDraft(PlanStatus.Approved);
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
@@ -328,7 +328,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave()
+    public async Task TC_05_5_01_UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave()
     {
         var draft = SampleDraft(PlanStatus.Approved);
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);
@@ -351,7 +351,7 @@ public class GeneratePlanMoqTests
     }
 
     [Fact]
-    public async Task UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce()
+    public async Task TC_05_4_01_UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce()
     {
         var draft = SampleDraft(PlanStatus.Draft);
         var repository = new Mock<IPlanDraftRepository>(MockBehavior.Strict);

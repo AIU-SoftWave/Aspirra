@@ -31,13 +31,19 @@ RULES = {
     ],
     "GoalPlannerService.Tests": [
         (r"GeneratePlan_Empty", "05.1"), (r"GeneratePlan", "05.2"),
-        (r"UpdateDraft_ApprovedPlan", "05.5"), (r"UpdateDraft", "05.4"),
+        (r"UpdateDraft_(ApprovedPlan|WhenApproved)", "05.5"), (r"UpdateDraft", "05.4"),
         (r"Approve", "05.6"), (r"Discard|GetTasks|GetDraft", "05.3"),
+    ],
+    "SkillService.Tests": [
+        (r"Health|AddSkill|GetSkill|GetSkills|NewSkill|Activate", "10.1"),
     ],
     "HabitService.Tests": [
         (r"CreateHabit", "13.1"),
-        (r"CompleteHabit_(FirstTime|Consecutive|Missed|SameDay)", "13.3"),
+        (r"CompleteHabit_(FirstTime|FirstCompletion|Consecutive|Missed|SameDay)", "13.3"),
         (r"GetStreaks", "13.3"), (r"CompleteHabit", "13.2"), (r"LinkHabit", "13.4"),
+    ],
+    "NotificationService.Tests": [
+        (r"Health|SendReminders|SendDeadlineReminders|Retry|FailedReminder|GetNotification|GetDeadlines|ToDeadlines|NewNotification|MarkSent|MarkFailed|CanRetry", "18.1"),
     ],
 }
 

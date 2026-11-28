@@ -44,12 +44,21 @@ for t in tcmap:
     by_fr[t["fr"]].append(t)
 
 # ---- results ---------------------------------------------------------------
+tc_to_proj = {t["tc"]: t["project"] for t in tcmap}
 results = {}
+trx_counts = collections.defaultdict(lambda: collections.Counter())
 trx_files = sorted(pathlib.Path(sys.argv[1]).glob("*.trx")) if len(sys.argv) > 1 else []
 for r in (x for f in trx_files for x in ET.parse(f).getroot().iterfind(".//{*}UnitTestResult")):
-    m = re.search(r"\.(TC_\d+_\d+_\d+)_", r.get("testName", ""))
+    tname = r.get("testName", "")
+    outcome = r.get("outcome")
+    m = re.search(r"\.(TC_\d+_\d+_\d+)_", tname)
     if m:
-        results[m.group(1).replace("_", "-", 1).replace("_", ".", 1).replace("_", "-", 1)] = r.get("outcome")
+        tc_key = m.group(1).replace("_", "-", 1).replace("_", ".", 1).replace("_", "-", 1)
+        if results.get(tc_key) != "Failed":
+            results[tc_key] = outcome
+        proj = tc_to_proj.get(tc_key)
+        if proj:
+            trx_counts[proj][outcome] += 1
 # normalise keys: TC_01_1_01 -> TC-01.1-01
 def key(tc): return tc  # tc ids in tcmap are already TC-01.1-01
 # (the key transform above yields TC-01.1-01)
@@ -159,25 +168,36 @@ if len(sys.argv) > 2:
             o = cov.get(name, (0, 0)); cov[name] = (max(o[0], tot), max(o[1], vis)) if o[0] <= tot else o
 L = ["# 4. Testing Results", "",
      f"Generated: {datetime.date.today()} on branch `develop`.", "",
-     "## Pass / fail summary", "", "| Test project | Passed | Failed | Not run | Total |", "|---|---|---|---|---|"]
-tp = tf = tn = 0
+     "## Pass / fail summary", "", "| Test project | Mapped TCs | Executions Passed | Failed | Not run | Total Executions |", "|---|---|---|---|---|---|"]
+tp = tf = tn = ttc = 0
 for proj, c in sorted(per_proj.items()):
-    p, f_, n = c["Passed"], c["Failed"], sum(v for k, v in c.items() if k not in ("Passed", "Failed"))
+    tc_cnt = sum(c.values())
+    ttc += tc_cnt
+    rc = trx_counts.get(proj)
+    if rc and sum(rc.values()) > 0:
+        p, f_, n = rc["Passed"], rc["Failed"], sum(v for k, v in rc.items() if k not in ("Passed", "Failed"))
+    else:
+        p, f_, n = c["Passed"], c["Failed"], sum(v for k, v in c.items() if k not in ("Passed", "Failed"))
     tp += p; tf += f_; tn += n
-    L.append(f"| {proj} | {p} | {f_} | {n} | {p+f_+n} |")
-L.append(f"| **Total** | **{tp}** | **{tf}** | **{tn}** | **{tp+tf+tn}** |")
+    L.append(f"| {proj} | {tc_cnt} | {p} | {f_} | {n} | {p+f_+n} |")
+L.append(f"| **Total** | **{ttc}** | **{tp}** | **{tf}** | **{tn}** | **{tp+tf+tn}** |")
 L += ["", "## Coverage (line coverage per service, from coverlet/opencover)", "", "| Service | Lines covered | Lines total | Coverage |", "|---|---|---|---|"]
+cov_vis = cov_tot = 0
 for name, (tot, vis) in sorted(cov.items()):
     if name.endswith("Service") and tot:
+        cov_vis += vis; cov_tot += tot
         L.append(f"| {name} | {vis} | {tot} | {100*vis/tot:.1f}% |")
+if cov_tot:
+    L.append(f"| **Overall** | **{cov_vis}** | **{cov_tot}** | **{100*cov_vis/cov_tot:.1f}%** |")
+unimpl = sum(1 for svc in SERVICE.values() if not (ROOT / f"src/Services/{svc}/{svc}.csproj").exists())
 L += ["", "Quality-gate coverage (authoritative) is reported by SonarCloud: "
       "https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra", "",
-      "## Pipeline screenshot", "",
-      "![GitHub Actions run](images/pipeline-green.png)", "",
-      "> Add `images/pipeline-green.png` — a screenshot of the green `CI - Build, Test and Push to GHCR` run on GitHub Actions after the PR is opened.", "",
+      "## Pipeline & CI evidence", "",
+      "- GitHub Actions (`CI - Build, Test and Push to GHCR`): https://github.com/AIU-SoftWave/Aspirra/actions",
+      "- Local Jenkins (`aspirra-pm2`): Build #1 (`SUCCESS`, `4m 12s`) & Build #2 (`SUCCESS`, `19.0s`), 188/188 passed, 16 archived artifacts (see `docs/PM2/Part B — DevOps/README.md`).", "",
       "## Reproduce", "", "```bash",
-      'dotnet test Aspirra.slnx -c Release --settings coverlet.runsettings --collect:"XPlat Code Coverage" --results-directory artifacts/coverage',
+      'dotnet test Aspirra.slnx -c Release --settings coverlet.runsettings --collect:"XPlat Code Coverage" --results-directory artifacts/coverage --logger trx',
       "```", "",
-      "Services without source code yet (14 of 20) have no executable tests; their test cases are marked **Planned**."]
+      f"Services without source code yet ({unimpl} of {len(SERVICE)}) have no executable tests; their test cases are marked **Planned**."]
 (OUT / "04-testing-results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("generated; passed", tp, "failed", tf, "other", tn)

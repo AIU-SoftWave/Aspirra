@@ -7,6 +7,11 @@ Owner: `YomnaElmenawy`. Status/Actual Result are filled from the latest test run
 | ID | Requirement | Description | Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 | TC-05.1-01 | FR-05.1 | Generate plan | Empty description | Returns required field error | As expected | Passed |
+| TC-05.2-01 | FR-05.2 | Generate plan | With valid ai plan | Creates draft and saves once | As expected | Passed |
+| TC-05.2-02 | FR-05.2 | Generate plan | When ai throws | Returns ai unavailable and does not persist | As expected | Passed |
+| TC-05.2-03 | FR-05.2 | Generate plan | When ai returns empty milestones | Returns ai unavailable and does not persist | As expected | Passed |
+| TC-05.2-04 | FR-05.2 | Generate plan | When milestone title is blank | Returns plan invalid and does not persist | As expected | Passed |
+| TC-05.2-05 | FR-05.2 | Generate plan | When task duration non positive | Returns plan invalid and does not persist | As expected | Passed |
 | TC-05.2-01 | FR-05.2 | Generate plan | With description | Creates draft with milestones and tasks | As expected | Passed |
 | TC-05.2-02 | FR-05.2 | Generate plan | Ai unavailable | Returns ai unavailable error | As expected | Passed |
 | TC-05.2-03 | FR-05.2 | Generate plan | Invalid structure | Returns plan invalid error | As expected | Passed |
@@ -14,8 +19,12 @@ Owner: `YomnaElmenawy`. Status/Actual Result are filled from the latest test run
 | TC-05.3-02 | FR-05.3 | Get tasks | Valid input | Returns only approved plan tasks | As expected | Passed |
 | TC-05.3-03 | FR-05.3 | Get draft | Missing | Returns not found | As expected | Passed |
 | TC-05.3-04 | FR-05.3 | Discard | Missing | Returns not found | As expected | Passed |
+| TC-05.4-01 | FR-05.4 | Update draft | When draft | Updates milestones and saves once | As expected | Passed |
 | TC-05.4-01 | FR-05.4 | Update draft | Valid input | Edits milestones and tasks | As expected | Passed |
+| TC-05.5-01 | FR-05.5 | Update draft | When approved | Returns plan not editable and does not save | As expected | Passed |
 | TC-05.5-01 | FR-05.5 | Update draft | Approved plan | Returns not editable | As expected | Passed |
+| TC-05.6-01 | FR-05.6 | Approve | Draft with valid goal | Transitions to approved and saves once | As expected | Passed |
+| TC-05.6-02 | FR-05.6 | Approve | When already approved | Is idempotent without external or save calls | As expected | Passed |
 | TC-05.6-01 | FR-05.6 | Approve | With existing goal | Approves and saves once | As expected | Passed |
 | TC-05.6-02 | FR-05.6 | Approve | When goal does not exist | Returns goal not found and does not save | As expected | Passed |
 | TC-05.6-03 | FR-05.6 | Approve | When draft missing | Returns not found | As expected | Passed |

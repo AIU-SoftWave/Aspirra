@@ -55,11 +55,11 @@ Implementation: implemented, automated tests exist
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
 | FR-05.1 | The system shall allow a student to input a goal in natural language for AI processing. | All mapped test cases pass (TC-05.1-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.2 | The system shall generate a structured goal roadmap with milestones, tasks, and deadlines from natural language input. | All mapped test cases pass (TC-05.2-01, TC-05.2-02, TC-05.2-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
+| FR-05.2 | The system shall generate a structured goal roadmap with milestones, tasks, and deadlines from natural language input. | All mapped test cases pass (TC-05.2-01, TC-05.2-02, TC-05.2-03, TC-05.2-04, TC-05.2-05, TC-05.2-01, TC-05.2-02, TC-05.2-03); valid input succeeds and invalid input is rejected with the documented error. | 8 |
 | FR-05.3 | The system shall allow a student to review AI-generated milestones and tasks before saving. | All mapped test cases pass (TC-05.3-01, TC-05.3-02, TC-05.3-03, TC-05.3-04); valid input succeeds and invalid input is rejected with the documented error. | 4 |
-| FR-05.4 | The system shall allow a student to edit AI-generated milestones before saving. | All mapped test cases pass (TC-05.4-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.5 | The system shall allow a student to edit AI-generated tasks before saving. | All mapped test cases pass (TC-05.5-01); valid input succeeds and invalid input is rejected with the documented error. | 1 |
-| FR-05.6 | The system shall require student approval before applying AI-generated goals to their plan. | All mapped test cases pass (TC-05.6-01, TC-05.6-02, TC-05.6-03, TC-05.6-04, TC-05.6-05, TC-05.6-06); valid input succeeds and invalid input is rejected with the documented error. | 6 |
+| FR-05.4 | The system shall allow a student to edit AI-generated milestones before saving. | All mapped test cases pass (TC-05.4-01, TC-05.4-01); valid input succeeds and invalid input is rejected with the documented error. | 2 |
+| FR-05.5 | The system shall allow a student to edit AI-generated tasks before saving. | All mapped test cases pass (TC-05.5-01, TC-05.5-01); valid input succeeds and invalid input is rejected with the documented error. | 2 |
+| FR-05.6 | The system shall require student approval before applying AI-generated goals to their plan. | All mapped test cases pass (TC-05.6-01, TC-05.6-02, TC-05.6-01, TC-05.6-02, TC-05.6-03, TC-05.6-04, TC-05.6-05, TC-05.6-06); valid input succeeds and invalid input is rejected with the documented error. | 8 |
 
 ### StudyPlannerService — FR-06 Generate Study Plans
 Implementation: **not implemented yet** — test cases are planned drafts
@@ -111,11 +111,11 @@ Implementation: **not implemented yet** — test cases are planned drafts
 | FR-09.6 | The system shall regenerate the career roadmap after the target career is updated. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 
 ### SkillService — FR-10 Track Skills
-Implementation: **not implemented yet** — test cases are planned drafts
+Implementation: implemented, automated tests exist
 
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
-| FR-10.1 | The system shall allow a student to add technical and soft skills with current skill level. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
+| FR-10.1 | The system shall allow a student to add technical and soft skills with current skill level. | All mapped test cases pass (TC-10.1-01, TC-10.1-02, TC-10.1-03, TC-10.1-04, TC-10.1-05, TC-10.1-06, TC-10.1-07, TC-10.1-08, TC-10.1-09, TC-10.1-10, TC-10.1-11, TC-10.1-12, TC-10.1-13, TC-10.1-14, TC-10.1-15, TC-10.1-16, TC-10.1-17, TC-10.1-18, TC-10.1-19, TC-10.1-20, TC-10.1-21, TC-10.1-22); valid input succeeds and invalid input is rejected with the documented error. | 22 |
 | FR-10.2 | The system shall compare a student's skills against the required skills of their target career. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-10.3 | The system shall identify skill gaps based on career requirements. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-10.4 | The system shall allow a student to update skill levels as they progress. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
@@ -150,8 +150,8 @@ Implementation: implemented, automated tests exist
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
 | FR-13.1 | The system shall allow a student to create a habit with name, frequency, goal, and reminder settings. | All mapped test cases pass (TC-13.1-01, TC-13.1-02, TC-13.1-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
-| FR-13.2 | The system shall allow a student to mark a habit as completed for a scheduled day. | All mapped test cases pass (TC-13.2-01, TC-13.2-02, TC-13.2-03); valid input succeeds and invalid input is rejected with the documented error. | 3 |
-| FR-13.3 | The system shall track habit streaks based on consecutive completions. | All mapped test cases pass (TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05); valid input succeeds and invalid input is rejected with the documented error. | 5 |
+| FR-13.2 | The system shall allow a student to mark a habit as completed for a scheduled day. | All mapped test cases pass (TC-13.2-01, TC-13.2-02, TC-13.2-01, TC-13.2-02, TC-13.2-03); valid input succeeds and invalid input is rejected with the documented error. | 5 |
+| FR-13.3 | The system shall track habit streaks based on consecutive completions. | All mapped test cases pass (TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05, TC-13.3-06, TC-13.3-07, TC-13.3-08, TC-13.3-09, TC-13.3-01, TC-13.3-02, TC-13.3-03, TC-13.3-04, TC-13.3-05); valid input succeeds and invalid input is rejected with the documented error. | 14 |
 | FR-13.4 | The system shall allow a student to link habits to academic goals. | All mapped test cases pass (TC-13.4-01, TC-13.4-02); valid input succeeds and invalid input is rejected with the documented error. | 2 |
 
 ### AnalyticsService — FR-14 Analyze Study Workload
@@ -200,11 +200,11 @@ Implementation: **not implemented yet** — test cases are planned drafts
 | FR-17.6 | The system shall display career progress on the dashboard. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 
 ### NotificationService — FR-18 Send Notifications
-Implementation: **not implemented yet** — test cases are planned drafts
+Implementation: implemented, automated tests exist
 
 | FR | Requirement | Must be true to pass | Test cases |
 |---|---|---|---|
-| FR-18.1 | The system shall send reminders for upcoming assignments and exam deadlines. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
+| FR-18.1 | The system shall send reminders for upcoming assignments and exam deadlines. | All mapped test cases pass (TC-18.1-01, TC-18.1-02, TC-18.1-03, TC-18.1-04, TC-18.1-05, TC-18.1-06, TC-18.1-07, TC-18.1-08, TC-18.1-09, TC-18.1-10, TC-18.1-11, TC-18.1-12, TC-18.1-13, TC-18.1-14, TC-18.1-15, TC-18.1-16, TC-18.1-17, TC-18.1-18, TC-18.1-19, TC-18.1-20, TC-18.1-21, TC-18.1-22, TC-18.1-23, TC-18.1-24, TC-18.1-25, TC-18.1-26, TC-18.1-27, TC-18.1-28, TC-18.1-29, TC-18.1-30, TC-18.1-31); valid input succeeds and invalid input is rejected with the documented error. | 31 |
 | FR-18.2 | The system shall send reminders for scheduled study tasks. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-18.3 | The system shall send reminders for scheduled habits. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |
 | FR-18.4 | The system shall send early warning notifications when a student is at risk of missing deadlines. | Behaviour is verified by at least one passing test: valid input succeeds, invalid input is rejected with a clear error. (Planned: service not implemented yet.) | planned |

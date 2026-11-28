@@ -42,7 +42,7 @@ public class HttpAssessmentClientTests
         """;
 
     [Fact]
-    public async Task GetDeadlines_ReturnsAssignmentsAndExamsInsideTheWindow()
+    public async Task TC_18_1_13_GetDeadlines_ReturnsAssignmentsAndExamsInsideTheWindow()
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
@@ -60,7 +60,7 @@ public class HttpAssessmentClientTests
     }
 
     [Fact]
-    public async Task GetDeadlines_WhenServiceReturnsError_ReturnsEmpty()
+    public async Task TC_18_1_14_GetDeadlines_WhenServiceReturnsError_ReturnsEmpty()
     {
         var handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.InternalServerError));
 
@@ -70,7 +70,7 @@ public class HttpAssessmentClientTests
     }
 
     [Fact]
-    public async Task GetDeadlines_WhenServiceIsDown_ReturnsEmpty()
+    public async Task TC_18_1_15_GetDeadlines_WhenServiceIsDown_ReturnsEmpty()
     {
         var handler = new StubHandler(_ => throw new HttpRequestException("connection refused"));
 
@@ -80,7 +80,7 @@ public class HttpAssessmentClientTests
     }
 
     [Fact]
-    public void ToDeadlines_WithNullSummary_ReturnsEmpty()
+    public void TC_18_1_16_ToDeadlines_WithNullSummary_ReturnsEmpty()
     {
         Assert.Empty(HttpAssessmentClient.ToDeadlines(null, "student-1001", new DateOnly(2026, 11, 26), 1));
     }

@@ -576,6 +576,78 @@
   "base": "GetAssessments_FiltersByStudent"
  },
  {
+  "tc": "TC-05.2-01",
+  "fr": "FR-05.2",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_2_01_GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce",
+  "base": "GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce"
+ },
+ {
+  "tc": "TC-05.2-02",
+  "fr": "FR-05.2",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_2_02_GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist",
+  "base": "GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist"
+ },
+ {
+  "tc": "TC-05.2-03",
+  "fr": "FR-05.2",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_2_03_GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist",
+  "base": "GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist"
+ },
+ {
+  "tc": "TC-05.2-04",
+  "fr": "FR-05.2",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_2_04_GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist",
+  "base": "GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist"
+ },
+ {
+  "tc": "TC-05.2-05",
+  "fr": "FR-05.2",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_2_05_GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist",
+  "base": "GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist"
+ },
+ {
+  "tc": "TC-05.6-01",
+  "fr": "FR-05.6",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_6_01_Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce",
+  "base": "Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce"
+ },
+ {
+  "tc": "TC-05.6-02",
+  "fr": "FR-05.6",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_6_02_Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls",
+  "base": "Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls"
+ },
+ {
+  "tc": "TC-05.5-01",
+  "fr": "FR-05.5",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_5_01_UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave",
+  "base": "UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave"
+ },
+ {
+  "tc": "TC-05.4-01",
+  "fr": "FR-05.4",
+  "project": "GoalPlannerService.Tests",
+  "file": "GeneratePlanMoqTests.cs",
+  "method": "TC_05_4_01_UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce",
+  "base": "UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce"
+ },
+ {
   "tc": "TC-05.6-01",
   "fr": "FR-05.6",
   "project": "GoalPlannerService.Tests",
@@ -704,6 +776,270 @@
   "base": "Discard_Missing_ReturnsNotFound"
  },
  {
+  "tc": "TC-10.1-01",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_01_AddSkill_WithValidInput_SavesActiveSkillOnce",
+  "base": "AddSkill_WithValidInput_SavesActiveSkillOnce"
+ },
+ {
+  "tc": "TC-10.1-02",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_02_AddSkill_TrimsNameAndParsesTypeIgnoringCase",
+  "base": "AddSkill_TrimsNameAndParsesTypeIgnoringCase"
+ },
+ {
+  "tc": "TC-10.1-03",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_03_AddSkill_UsesStudentIdFromRequest_WhenArgumentIsEmpty",
+  "base": "AddSkill_UsesStudentIdFromRequest_WhenArgumentIsEmpty"
+ },
+ {
+  "tc": "TC-10.1-04",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_04_AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist",
+  "base": "AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist"
+ },
+ {
+  "tc": "TC-10.1-05",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_05_AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository",
+  "base": "AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository"
+ },
+ {
+  "tc": "TC-10.1-06",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_06_GetSkill_WhenMissing_ReturnsNotFound",
+  "base": "GetSkill_WhenMissing_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-10.1-07",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_07_GetSkill_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall",
+  "base": "GetSkill_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall"
+ },
+ {
+  "tc": "TC-10.1-08",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_08_GetSkill_WhenExists_ReturnsSkill",
+  "base": "GetSkill_WhenExists_ReturnsSkill"
+ },
+ {
+  "tc": "TC-10.1-09",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_09_GetSkills_ReturnsSkillsOfStudent",
+  "base": "GetSkills_ReturnsSkillsOfStudent"
+ },
+ {
+  "tc": "TC-10.1-10",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "AddSkillMoqTests.cs",
+  "method": "TC_10_1_10_GetSkills_WithoutStudentId_ReturnsEmptyWithoutRepositoryCall",
+  "base": "GetSkills_WithoutStudentId_ReturnsEmptyWithoutRepositoryCall"
+ },
+ {
+  "tc": "TC-10.1-11",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_11_Health_ReturnsHealthy",
+  "base": "Health_ReturnsHealthy"
+ },
+ {
+  "tc": "TC-10.1-12",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_12_AddSkill_ReturnsCreatedActiveSkillThatCanBeRetrieved",
+  "base": "AddSkill_ReturnsCreatedActiveSkillThatCanBeRetrieved"
+ },
+ {
+  "tc": "TC-10.1-13",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_13_AddSkill_SameNameTwice_ReturnsConflict",
+  "base": "AddSkill_SameNameTwice_ReturnsConflict"
+ },
+ {
+  "tc": "TC-10.1-14",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_14_AddSkill_MissingName_ReturnsBadRequest",
+  "base": "AddSkill_MissingName_ReturnsBadRequest"
+ },
+ {
+  "tc": "TC-10.1-15",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_15_AddSkill_InvalidLevel_ReturnsBadRequest",
+  "base": "AddSkill_InvalidLevel_ReturnsBadRequest"
+ },
+ {
+  "tc": "TC-10.1-16",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_16_GetSkill_WhenMissing_ReturnsNotFound",
+  "base": "GetSkill_WhenMissing_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-10.1-17",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillApiTests.cs",
+  "method": "TC_10_1_17_GetSkills_WithoutStudentId_ReturnsBadRequest",
+  "base": "GetSkills_WithoutStudentId_ReturnsBadRequest"
+ },
+ {
+  "tc": "TC-10.1-18",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillStateTransitionTests.cs",
+  "method": "TC_10_1_18_NewSkill_StartsInNewState",
+  "base": "NewSkill_StartsInNewState"
+ },
+ {
+  "tc": "TC-10.1-19",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillStateTransitionTests.cs",
+  "method": "TC_10_1_19_Activate_FromNew_BecomesActive",
+  "base": "Activate_FromNew_BecomesActive"
+ },
+ {
+  "tc": "TC-10.1-20",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillStateTransitionTests.cs",
+  "method": "TC_10_1_20_Activate_FromActive_ThrowsInvalidTransition",
+  "base": "Activate_FromActive_ThrowsInvalidTransition"
+ },
+ {
+  "tc": "TC-10.1-21",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillStateTransitionTests.cs",
+  "method": "TC_10_1_21_AddSkill_WhenDuplicate_SkillIsNeverActivatedOrSaved",
+  "base": "AddSkill_WhenDuplicate_SkillIsNeverActivatedOrSaved"
+ },
+ {
+  "tc": "TC-10.1-22",
+  "fr": "FR-10.1",
+  "project": "SkillService.Tests",
+  "file": "SkillStateTransitionTests.cs",
+  "method": "TC_10_1_22_AddSkill_WhenUnique_IsSavedInActiveState",
+  "base": "AddSkill_WhenUnique_IsSavedInActiveState"
+ },
+ {
+  "tc": "TC-13.3-01",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_01_CompleteHabit_FirstCompletion_AddsLogAndRecalculatesStreak",
+  "base": "CompleteHabit_FirstCompletion_AddsLogAndRecalculatesStreak"
+ },
+ {
+  "tc": "TC-13.3-02",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_02_CompleteHabit_SameDayDuplicate_DoesNotAddAnotherLogOrIncrementStreak",
+  "base": "CompleteHabit_SameDayDuplicate_DoesNotAddAnotherLogOrIncrementStreak"
+ },
+ {
+  "tc": "TC-13.2-01",
+  "fr": "FR-13.2",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_2_01_CompleteHabit_IncompleteLog_UpdatesExistingLogWithoutAddingAnother",
+  "base": "CompleteHabit_IncompleteLog_UpdatesExistingLogWithoutAddingAnother"
+ },
+ {
+  "tc": "TC-13.3-03",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_03_CompleteHabit_ConsecutiveDailyCompletions_CountsEachScheduledDay",
+  "base": "CompleteHabit_ConsecutiveDailyCompletions_CountsEachScheduledDay"
+ },
+ {
+  "tc": "TC-13.3-04",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_04_GetStreaks_MissedDailySchedule_ReturnsZero",
+  "base": "GetStreaks_MissedDailySchedule_ReturnsZero"
+ },
+ {
+  "tc": "TC-13.3-05",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_05_GetStreaks_DailyScheduleStillInProgress_PreservesPreviousStreak",
+  "base": "GetStreaks_DailyScheduleStillInProgress_PreservesPreviousStreak"
+ },
+ {
+  "tc": "TC-13.3-06",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_06_GetStreaks_ConsecutiveWeeklySchedules_CountsScheduledDays",
+  "base": "GetStreaks_ConsecutiveWeeklySchedules_CountsScheduledDays"
+ },
+ {
+  "tc": "TC-13.3-07",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_07_GetStreaks_WeeklyScheduleStillInProgress_DoesNotResetEarly",
+  "base": "GetStreaks_WeeklyScheduleStillInProgress_DoesNotResetEarly"
+ },
+ {
+  "tc": "TC-13.3-08",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_08_GetStreaks_MissedWeeklySchedule_ReturnsZeroAfterPeriodEnds",
+  "base": "GetStreaks_MissedWeeklySchedule_ReturnsZeroAfterPeriodEnds"
+ },
+ {
+  "tc": "TC-13.2-02",
+  "fr": "FR-13.2",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_2_02_CompleteHabit_MissingHabit_ReturnsNotFoundWithoutRepositoryWrites",
+  "base": "CompleteHabit_MissingHabit_ReturnsNotFoundWithoutRepositoryWrites"
+ },
+ {
+  "tc": "TC-13.3-09",
+  "fr": "FR-13.3",
+  "project": "HabitService.Tests",
+  "file": "CompleteHabitMoqTests.cs",
+  "method": "TC_13_3_09_GetStreaks_UsesStudentScopedHabitQuery",
+  "base": "GetStreaks_UsesStudentScopedHabitQuery"
+ },
+ {
   "tc": "TC-13.2-01",
   "fr": "FR-13.2",
   "project": "HabitService.Tests",
@@ -806,5 +1142,253 @@
   "file": "HabitServiceTests.cs",
   "method": "TC_13_4_02_LinkHabitToGoal_HabitNotFound_ReturnsNotFound",
   "base": "LinkHabitToGoal_HabitNotFound_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-18.1-01",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_01_SendReminders_WhenEmailSucceeds_SavesSentNotification",
+  "base": "SendReminders_WhenEmailSucceeds_SavesSentNotification"
+ },
+ {
+  "tc": "TC-18.1-02",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_02_SendReminders_WhenEmailFails_SavesFailedNotification",
+  "base": "SendReminders_WhenEmailFails_SavesFailedNotification"
+ },
+ {
+  "tc": "TC-18.1-03",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_03_SendReminders_WithCompletedDeadline_SendsNothing",
+  "base": "SendReminders_WithCompletedDeadline_SendsNothing"
+ },
+ {
+  "tc": "TC-18.1-04",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_04_SendReminders_WithNoDeadlines_DoesNotSave",
+  "base": "SendReminders_WithNoDeadlines_DoesNotSave"
+ },
+ {
+  "tc": "TC-18.1-05",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_05_SendReminders_WithTwoDeadlines_SendsTwoEmailsAndSavesOnce",
+  "base": "SendReminders_WithTwoDeadlines_SendsTwoEmailsAndSavesOnce"
+ },
+ {
+  "tc": "TC-18.1-06",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_06_SendReminders_WithInvalidInput_IsRejectedBeforeAnyCall",
+  "base": "SendReminders_WithInvalidInput_IsRejectedBeforeAnyCall"
+ },
+ {
+  "tc": "TC-18.1-07",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_07_Retry_FromFailed_SendsAndMarksSent",
+  "base": "Retry_FromFailed_SendsAndMarksSent"
+ },
+ {
+  "tc": "TC-18.1-08",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_08_Retry_WhenEmailFailsAgain_StaysFailedAndReturnsSendFailed",
+  "base": "Retry_WhenEmailFailsAgain_StaysFailedAndReturnsSendFailed"
+ },
+ {
+  "tc": "TC-18.1-09",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_09_Retry_WhenNotFailed_IsRejectedWithoutSending",
+  "base": "Retry_WhenNotFailed_IsRejectedWithoutSending"
+ },
+ {
+  "tc": "TC-18.1-10",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_10_Retry_WhenMissing_ReturnsNotFound",
+  "base": "Retry_WhenMissing_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-18.1-11",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_11_GetNotification_WhenExists_ReturnsIt",
+  "base": "GetNotification_WhenExists_ReturnsIt"
+ },
+ {
+  "tc": "TC-18.1-12",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "DeadlineRemindersMoqTests.cs",
+  "method": "TC_18_1_12_GetNotification_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall",
+  "base": "GetNotification_WithEmptyId_ReturnsNotFoundWithoutRepositoryCall"
+ },
+ {
+  "tc": "TC-18.1-13",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "HttpAssessmentClientTests.cs",
+  "method": "TC_18_1_13_GetDeadlines_ReturnsAssignmentsAndExamsInsideTheWindow",
+  "base": "GetDeadlines_ReturnsAssignmentsAndExamsInsideTheWindow"
+ },
+ {
+  "tc": "TC-18.1-14",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "HttpAssessmentClientTests.cs",
+  "method": "TC_18_1_14_GetDeadlines_WhenServiceReturnsError_ReturnsEmpty",
+  "base": "GetDeadlines_WhenServiceReturnsError_ReturnsEmpty"
+ },
+ {
+  "tc": "TC-18.1-15",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "HttpAssessmentClientTests.cs",
+  "method": "TC_18_1_15_GetDeadlines_WhenServiceIsDown_ReturnsEmpty",
+  "base": "GetDeadlines_WhenServiceIsDown_ReturnsEmpty"
+ },
+ {
+  "tc": "TC-18.1-16",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "HttpAssessmentClientTests.cs",
+  "method": "TC_18_1_16_ToDeadlines_WithNullSummary_ReturnsEmpty",
+  "base": "ToDeadlines_WithNullSummary_ReturnsEmpty"
+ },
+ {
+  "tc": "TC-18.1-17",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_17_Health_ReturnsHealthy",
+  "base": "Health_ReturnsHealthy"
+ },
+ {
+  "tc": "TC-18.1-18",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_18_SendDeadlineReminders_ReturnsSentNotificationThatCanBeRetrieved",
+  "base": "SendDeadlineReminders_ReturnsSentNotificationThatCanBeRetrieved"
+ },
+ {
+  "tc": "TC-18.1-19",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_19_FailedReminder_CanBeRetriedOnce_ThenRetryIsRejected",
+  "base": "FailedReminder_CanBeRetriedOnce_ThenRetryIsRejected"
+ },
+ {
+  "tc": "TC-18.1-20",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_20_Retry_WhenEmailFailsAgain_ReturnsBadGateway",
+  "base": "Retry_WhenEmailFailsAgain_ReturnsBadGateway"
+ },
+ {
+  "tc": "TC-18.1-21",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_21_Retry_WhenMissing_ReturnsNotFound",
+  "base": "Retry_WhenMissing_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-18.1-22",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_22_GetNotification_WhenMissing_ReturnsNotFound",
+  "base": "GetNotification_WhenMissing_ReturnsNotFound"
+ },
+ {
+  "tc": "TC-18.1-23",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationApiTests.cs",
+  "method": "TC_18_1_23_SendDeadlineReminders_WithoutEmail_ReturnsBadRequest",
+  "base": "SendDeadlineReminders_WithoutEmail_ReturnsBadRequest"
+ },
+ {
+  "tc": "TC-18.1-24",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_24_NewNotification_StartsPending",
+  "base": "NewNotification_StartsPending"
+ },
+ {
+  "tc": "TC-18.1-25",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_25_MarkSent_FromPending_BecomesSent",
+  "base": "MarkSent_FromPending_BecomesSent"
+ },
+ {
+  "tc": "TC-18.1-26",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_26_MarkFailed_FromPending_BecomesFailed",
+  "base": "MarkFailed_FromPending_BecomesFailed"
+ },
+ {
+  "tc": "TC-18.1-27",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_27_MarkSent_FromFailed_RetryBecomesSent",
+  "base": "MarkSent_FromFailed_RetryBecomesSent"
+ },
+ {
+  "tc": "TC-18.1-28",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_28_MarkFailed_FromFailed_RetryFailsAgainAndStaysFailed",
+  "base": "MarkFailed_FromFailed_RetryFailsAgainAndStaysFailed"
+ },
+ {
+  "tc": "TC-18.1-29",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_29_MarkSent_FromSent_ThrowsInvalidTransition",
+  "base": "MarkSent_FromSent_ThrowsInvalidTransition"
+ },
+ {
+  "tc": "TC-18.1-30",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_30_MarkFailed_FromSent_ThrowsInvalidTransition",
+  "base": "MarkFailed_FromSent_ThrowsInvalidTransition"
+ },
+ {
+  "tc": "TC-18.1-31",
+  "fr": "FR-18.1",
+  "project": "NotificationService.Tests",
+  "file": "NotificationStateTransitionTests.cs",
+  "method": "TC_18_1_31_CanRetry_WhenNotFailed_IsFalse",
+  "base": "CanRetry_WhenNotFailed_IsFalse"
  }
 ]
