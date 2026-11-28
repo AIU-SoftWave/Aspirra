@@ -5,7 +5,7 @@ One collaboration (communication) diagram per PM2 scenario. Show the same object
 ## Required files
 
 - `01-ahmed-complete-goal-collaboration.puml` — Ahmed — `#57` — done
-- `generate-goal-plan-collaboration.puml` — Yomna — `#59`
+- `generate-goal-plan-collaboration.puml` — Yomna — `#59` — done
 - `complete-habit-collaboration.puml` — Mostafa — `#60`
 - `add-skill-collaboration.puml` — Arwa — `#61` — done
 - `deadline-reminders-collaboration.puml` — Muhammed — `#62`
@@ -48,3 +48,17 @@ One collaboration (communication) diagram per PM2 scenario. Show the same object
 | `1.5 [no duplicate]: SaveChangesAsync()` | `Times.Once` | `AddSkill_WithValidInput_SavesActiveSkillOnce` |
 | Duplicate name → 409 | `AddAsync` / `SaveChangesAsync` `Times.Never` | `AddSkill_WhenDuplicateName_ReturnsDuplicateAndDoesNotPersist` |
 | Missing / invalid field → 400 | `GetByNameAsync` `Times.Never` | `AddSkill_WithMissingOrInvalidField_IsRejectedBeforeRepository` |
+
+## Message → verify → test (Generate Goal Plan)
+
+| Message | Moq `Verify` | Test |
+| --- | --- | --- |
+| `1.2: GenerateAsync("Prepare for CSE454 final exam")` | `aiProvider.Verify(a => a.GenerateAsync(...), Times.Once)` | `GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce` |
+| `1.6: AddAsync(draft)` | `repository.Verify(r => r.AddAsync(It.Is<PlanDraft>(d => d.Status == PlanStatus.Draft && d.GoalId == "goal-101")), Times.Once)` | `GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce` |
+| `1.7: SaveChangesAsync()` | `repository.Verify(r => r.SaveChangesAsync(), Times.Once)` | `GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce` |
+| AI exception / empty milestones → 503 `AI_UNAVAILABLE` | `AddAsync` / `SaveChangesAsync` `Times.Never` | `GeneratePlan_WhenAiThrows_ReturnsAiUnavailableAndDoesNotPersist`, `GeneratePlan_WhenAiReturnsEmptyMilestones_ReturnsAiUnavailableAndDoesNotPersist` |
+| Blank milestone title / `DurationHours <= 0` → 400 `PLAN_INVALID` | `AddAsync` / `SaveChangesAsync` `Times.Never` | `GeneratePlan_WhenMilestoneTitleIsBlank_ReturnsPlanInvalidAndDoesNotPersist`, `GeneratePlan_WhenTaskDurationNonPositive_ReturnsPlanInvalidAndDoesNotPersist` |
+| `2.2: GetByIdAsync("draft-101")` + `2.3: GoalExistsAsync("goal-101")` + `2.5: SaveChangesAsync()` | Each `Times.Once` | `Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce` |
+| Idempotent re-approve (`Approved -> Approved`) → 200 | `GoalExistsAsync` / `SaveChangesAsync` `Times.Never` | `Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls` |
+| `3.2: GetByIdAsync("draft-101")` on `Approved` → 409 `PLAN_NOT_EDITABLE` | `GetByIdAsync` `Times.Once`, `SaveChangesAsync` `Times.Never` | `UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave` |
+| Edit while in `Draft` → 200 | `GetByIdAsync` `Times.Once`, `SaveChangesAsync` `Times.Once` | `UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce` |
