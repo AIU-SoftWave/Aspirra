@@ -1,0 +1,27 @@
+@startuml
+title PlanDraft State Machine
+hide empty description
+skinparam shadowing false
+
+state Draft
+state Approved
+state Discarded
+
+[*] --> Draft : GeneratePlanAsync()\n[AI plan valid] / AddAsync, SaveChangesAsync
+
+Draft --> Draft : UpdateDraftAsync()\n[input valid] / SaveChangesAsync
+Draft --> Approved : ApproveAsync()\n[goal exists or null] / Approve(), SaveChangesAsync
+Draft --> Discarded : DiscardAsync()\n/ Remove(draft), SaveChangesAsync
+Discarded --> [*]
+
+Approved --> Approved : ApproveAsync()\n[idempotent: 200 OK, no save]
+Approved -[#red]-> Approved : <color:red>UpdateDraftAsync() [409 PLAN_NOT_EDITABLE, no save]</color>
+
+note right of Draft
+  AI error / empty milestones: 503 AI_UNAVAILABLE (no Draft created)
+  Invalid AI plan or input: 400 PLAN_INVALID (no save)
+  Missing draft: 404 NOT_FOUND
+  Missing goal on approve: 404 GOAL_NOT_FOUND (stays Draft)
+end note
+
+@enduml

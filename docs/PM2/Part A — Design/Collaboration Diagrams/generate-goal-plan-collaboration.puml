@@ -1,0 +1,57 @@
+@startuml
+allowmixing
+title Collaboration Diagram — Generate Goal Plan, Approve, and Edit Protection
+left to right direction
+skinparam shadowing false
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+
+actor "Student" as Student
+object "<u>controller : PlansController</u>" as Controller {
+  goalPlanner = service
+}
+object "<u>service : GoalPlannerService</u>" as Service {
+  aiProvider = aiProvider
+  repository = repository
+  goalClient = goalClient
+}
+object "<u>aiProvider : IAIProvider</u> «mock»" as AIProvider
+object "<u>repository : IPlanDraftRepository</u> «mock»" as Repository
+object "<u>goalClient : IGoalClient</u> «mock»" as GoalClient
+object "<u>draft : PlanDraft</u>" as Draft {
+  draftId = "draft-101"
+  studentId = "student-1"
+  goalId = "goal-101"
+  status = Draft -> Approved
+}
+object "<u>milestone : Milestone</u>" as Milestone {
+  milestoneId = "milestone-1"
+  title = "Review Architecture & UML"
+  deadline = 2026-12-10
+}
+object "<u>task : PlanTask</u>" as Task {
+  taskId = "task-1"
+  title = "Practice sequence and state diagrams"
+  durationHours = 3
+  deadline = 2026-12-08
+}
+
+Student -- Controller : 1: POST /api/plans/generate →\n1.9: 201 Created ←\n2: POST /api/plans/draft-101/approve →\n2.7: 200 OK ←\n3: PUT /api/plans/draft-101 →\n3.4: 409 Conflict ←
+Controller -- Service : 1.1: GeneratePlanAsync(request) →\n1.8: Success(draft) ←\n2.1: ApproveAsync("draft-101") →\n2.6: Success(draft) ←\n3.1: UpdateDraftAsync("draft-101", input) →\n3.3: Failure(409, PLAN_NOT_EDITABLE) ←
+Service -- AIProvider : 1.2: GenerateAsync(goalText) →\n1.2.1: aiPlan ←
+Service -- Repository : 1.6: AddAsync(draft) →\n1.7: SaveChangesAsync() →\n2.2: GetByIdAsync("draft-101") →\n2.2.1: draft ←\n2.5: SaveChangesAsync() →\n3.2: GetByIdAsync("draft-101") →\n3.2.1: draft (Approved) ←
+Service -- GoalClient : 2.3: GoalExistsAsync("goal-101") →\n2.3.1: true ←
+Service -- Draft : 1.3: <<create>> (Draft) →\n2.4: Approve() →
+Draft -- Milestone : 1.4: <<create>> →
+Milestone -- Task : 1.5: <<create>> →
+
+note bottom of Repository
+  Moq Verify: GenerateAsync once, AddAsync once,
+  GoalExistsAsync once (Draft->Approved),
+  SaveChangesAsync once per mutating flow,
+  Never on 503/400/idempotent/409 paths.
+end note
+
+@enduml

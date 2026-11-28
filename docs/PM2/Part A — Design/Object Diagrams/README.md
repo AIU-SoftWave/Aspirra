@@ -5,7 +5,7 @@ One object diagram per PM2 scenario. Show a snapshot of real objects, their link
 ## Required files
 
 - `01-ahmed-complete-goal-object.puml` — Ahmed — `#55` — done
-- `generate-goal-plan-object.puml` — Yomna — `#59`
+- `generate-goal-plan-object.puml` — Yomna — `#59` — done
 - `complete-habit-object.puml` — Mostafa — `#60`
 - `add-skill-object.puml` — Arwa — `#61` — done
 - `deadline-reminders-object.puml` — Muhammed — `#62`

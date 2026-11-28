@@ -5,7 +5,7 @@ One state diagram per PM2 scenario with meaningful lifecycle transitions. Invali
 ## Required files
 
 - `01-goal-state.puml` — Ahmed — `#58`
-- `plan-draft-state.puml` — Yomna — `#59`
+- `plan-draft-state.puml` — Yomna — `#59` — done
 - `habit-state.puml` — Mostafa — `#60`
 - `skill-state.puml` — Arwa — `#61` — done
 - `notification-state.puml` — Muhammed — `#62`
@@ -26,6 +26,23 @@ Invalid and rejected:
 - `Active → Restore`
 - `Completed → Restore`
 - missing goal (`404`)
+
+## PlanDraft rules
+
+Valid:
+
+- `[*] → Draft` (`GeneratePlanAsync` with valid AI plan)
+- `Draft → Draft` (`UpdateDraftAsync` with valid input)
+- `Draft → Approved` (`ApproveAsync` when linked goal exists or is null)
+- `Approved → Approved` (`ApproveAsync`, idempotent)
+- `Draft → Discarded` (`DiscardAsync`)
+
+Invalid and rejected:
+
+- `Approved → UpdateDraftAsync` (`409 PLAN_NOT_EDITABLE`)
+- AI error / empty milestones (`503 AI_UNAVAILABLE`)
+- invalid AI plan or draft input (`400 PLAN_INVALID`)
+- missing draft (`404 NOT_FOUND`) / missing linked goal (`404 GOAL_NOT_FOUND`)
 
 ## Rules
 
