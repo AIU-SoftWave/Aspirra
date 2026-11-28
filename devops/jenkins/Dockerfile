@@ -23,7 +23,19 @@ RUN curl -fsSL --proto '=https' --tlsv1.2 --retry 5 --retry-all-errors --retry-d
 # does not FailFast on missing libicu (fine for a build agent).
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 
-# Install the SonarScanner for .NET global tool.
-RUN dotnet tool install --global dotnet-sonarscanner
+# Install the SonarScanner for .NET tool in a shared path accessible to the jenkins user.
+RUN dotnet tool install --tool-path /opt/dotnet-tools dotnet-sonarscanner \
+    && chmod -R a+rX /opt/dotnet-tools
+ENV PATH="${PATH}:/opt/dotnet-tools"
 
 USER jenkins
+
+# Pre-install Pipeline, Git, JUnit, Timestamper, and Credentials Binding plugins
+# so Jenkinsfile runs out of the box without manual plugin setup.
+RUN jenkins-plugin-cli --plugins \
+    workflow-aggregator \
+    git \
+    junit \
+    timestamper \
+    credentials-binding \
+    plain-credentials
