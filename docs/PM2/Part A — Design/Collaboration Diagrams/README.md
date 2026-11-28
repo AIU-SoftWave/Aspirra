@@ -6,9 +6,9 @@ One collaboration (communication) diagram per PM2 scenario. Show the same object
 
 - `01-ahmed-complete-goal-collaboration.puml` — Ahmed — `#57` — done
 - `generate-goal-plan-collaboration.puml` — Yomna — `#59` — done
-- `complete-habit-collaboration.puml` — Mostafa — `#60`
+- `complete-habit-collaboration.puml` — Mostafa — `#60` — done
 - `add-skill-collaboration.puml` — Arwa — `#61` — done
-- `deadline-reminders-collaboration.puml` — Muhammed — `#62`
+- `deadline-reminders-collaboration.puml` — Muhammed — `#62` — done
 
 ## Rules
 
@@ -62,3 +62,15 @@ One collaboration (communication) diagram per PM2 scenario. Show the same object
 | Idempotent re-approve (`Approved -> Approved`) → 200 | `GoalExistsAsync` / `SaveChangesAsync` `Times.Never` | `Approve_WhenAlreadyApproved_IsIdempotentWithoutExternalOrSaveCalls` |
 | `3.2: GetByIdAsync("draft-101")` on `Approved` → 409 `PLAN_NOT_EDITABLE` | `GetByIdAsync` `Times.Once`, `SaveChangesAsync` `Times.Never` | `UpdateDraft_WhenApproved_ReturnsPlanNotEditableAndDoesNotSave` |
 | Edit while in `Draft` → 200 | `GetByIdAsync` `Times.Once`, `SaveChangesAsync` `Times.Once` | `UpdateDraft_WhenDraft_UpdatesMilestonesAndSavesOnce` |
+
+## Message → verify → test (Send Deadline Reminders)
+
+| Message | Moq `Verify` | Test |
+| --- | --- | --- |
+| `1.2: GetDeadlinesAsync("student-1001", 1)` | `Times.Once` | `SendReminders_WhenEmailSucceeds_SavesSentNotification` |
+| `1.3 [not completed]: AddAsync(reminder)` | `Times.Once` | `SendReminders_WhenEmailSucceeds_SavesSentNotification` |
+| `1.4: SendAsync("student1001@aiu.edu.eg", subject, body)` | `Times.Once` | `SendReminders_WhenEmailSucceeds_SavesSentNotification` |
+| `1.5 [email sent]: MarkSent(now)` | status `Sent`, `Attempts = 1` | `SendReminders_WhenEmailSucceeds_SavesSentNotification` |
+| `1.6: SaveChangesAsync()` | `Times.Once` | `SendReminders_WhenEmailSucceeds_SavesSentNotification` |
+| Email failed → `MarkFailed(now)` | `SaveChangesAsync` `Times.Once`, status `Failed` | `SendReminders_WhenEmailFails_SavesFailedNotification` |
+| Completed deadline → no reminder | `AddAsync` / `SendAsync` `Times.Never` | `SendReminders_WithCompletedDeadline_SendsNothing` |

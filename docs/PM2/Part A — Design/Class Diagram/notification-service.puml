@@ -1,5 +1,5 @@
 @startuml notification-service
-title PM2 Level 3: Code - Class Diagram (notification-service, planned minimal slice) - FR-18\nOwner: Muhammed Hany Hamdy
+title PM2 Level 3: Code - Class Diagram (notification-service) - FR-18\nOwner: Muhammed Hany Hamdy
 top to bottom direction
 skinparam shadowing false
 skinparam defaultFontName Segoe UI
@@ -30,13 +30,17 @@ legend right
 endlegend
 
 interface INotification <<provided>> {
-  +SendDeadlineRemindersAsync(studentId, days): Task<ServiceResult<List<Notification>>>
+  +SendDeadlineRemindersAsync(studentId, email, days): Task<ServiceResult<List<Notification>>>
+  +RetryAsync(notificationId): Task<ServiceResult<Notification>>
+  +GetNotificationAsync(notificationId): Task<ServiceResult<Notification>>
 }
 
 class NotificationsController <<component>> {
   -notificationService: INotification
   --
-  +SendDeadlineReminders(request)
+  +SendDeadlineReminders(request: SendDeadlineRemindersRequest): IActionResult
+  +Retry(notificationId): IActionResult
+  +GetNotification(notificationId): IActionResult
 }
 
 class NotificationService <<component>> {
@@ -45,6 +49,8 @@ class NotificationService <<component>> {
   -repository: INotificationRepository
   --
   +SendDeadlineRemindersAsync(...)
+  +RetryAsync(...) / GetNotificationAsync(...)
+  -TrySendAsync(notification): Task<bool>
 }
 
 interface IAssessment <<required - Assessment>> {
@@ -61,6 +67,16 @@ interface INotificationRepository <<required - Database>> {
   +SaveChangesAsync(): Task
 }
 
+class HttpAssessmentClient <<component>> {
+  -httpClient: HttpClient
+  --
+  +GetDeadlinesAsync(studentId, days)
+}
+
+class LoggingEmailGateway <<component>> {
+  +SendAsync(to, subject, body)
+}
+
 class NotificationRepository <<component>> {
   -context: NotificationDbContext
   --
@@ -75,17 +91,27 @@ class NotificationDbContext {
 class Notification {
   +NotificationId: string
   +StudentId: string
+  +AssessmentId: string
+  +Recipient: string
   +Type: string
+  +Subject: string
   +Message: string
   +Status: NotificationStatus
+  +Attempts: int
   +SentAt: DateTime?
+  +CanRetry: bool
+  --
+  +MarkSent(now): void
+  +MarkFailed(now): void
 }
 
 class Deadline {
   +AssessmentId: string
   +StudentId: string
   +Title: string
-  +DueDate: DateTime
+  +Kind: string
+  +DueDate: DateOnly
+  +IsCompleted: bool
 }
 
 enum NotificationStatus {
@@ -101,6 +127,9 @@ NotificationService --> IEmailGateway
 NotificationService --> INotificationRepository
 NotificationService --> Notification
 IAssessment ..> Deadline
+NotificationService ..> Deadline : reads
+HttpAssessmentClient ..|> IAssessment
+LoggingEmailGateway ..|> IEmailGateway
 INotificationRepository "1" -- "0..*" Notification : stores
 NotificationRepository ..|> INotificationRepository
 NotificationRepository --> NotificationDbContext
@@ -108,7 +137,8 @@ NotificationDbContext --> Notification
 Notification --> NotificationStatus
 
 note bottom of NotificationService
-  Planned PM2 slice: Pending -> Sent on success; Pending -> Failed on send error;
-  Failed -> Sent on retry. Reconcile with PM2-09 before closing PM2-01.
+  Pending -> Sent on success; Pending -> Failed on send error;
+  Failed -> Sent on retry (Failed -> Failed if it fails again).
+  Retry of Sent or Pending is rejected (400 INVALID_TRANSITION).
 end note
 @enduml

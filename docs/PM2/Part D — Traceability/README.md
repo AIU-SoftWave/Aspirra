@@ -1,40 +1,39 @@
 # Part D — Traceability
 
-The traceability matrix proves that every PM2 design artifact maps to code, tests, and evidence.
+The traceability matrix proves that every PM2 design, DevOps, project-management, and reporting artifact (`PM2-01`–`PM2-15`) maps to verified code, tests, pipeline evidence, Jira tasks, and GitHub issues. For the full per-diagram and transition-level breakdown, see [`Design-Code-Mapping.md`](./Design-Code-Mapping.md).
 
 ## Matrix columns
 
 | Column | Meaning |
 | --- | --- |
-| Requirement / scenario | FR, user story, or PM2 scenario |
-| Design artifact | `.puml` and `.png` paths |
-| Code | Controller, service, interface, repository, domain files |
-| Test | Test project and test method names |
-| Evidence | CI, coverage, Sonar, Jenkins, or Jira link |
-| Task | Jira key and GitHub issue |
+| Scenario / Workstream | PM2 scenario or DevOps / PM deliverable |
+| Design artifact | Verified `.puml` and `.png` paths (or `N/A` for non-diagram tasks) |
+| Code | Controller, service, interface, repository, domain, or CI/CD files |
+| Test | Verified test project and test file/method names |
+| Evidence | Verified CI run, coverage, SonarCloud, Jenkins, or Jira reference |
+| Task | Jira key (`SCRUM-175`–`SCRUM-189`) and GitHub issue (`#54`–`#68`) |
 
-## Initial matrix
+## Summary matrix
 
-Fill the test and evidence columns only when they exist.
-
-| Scenario | Design | Code | Test | Evidence | Task |
+| Scenario / Workstream | Design | Code | Test | Evidence | Task |
 | --- | --- | --- | --- | --- | --- |
-| Complete Goal | `Part A — Design/Object Diagrams/01-ahmed-complete-goal-object.puml`, `Sequence Diagrams/01-ahmed-complete-goal-sequence.puml`, `Collaboration Diagrams/01-ahmed-complete-goal-collaboration.puml`, `State Diagrams/01-goal-state.puml` | `src/Services/AcademicService/Models/Goal.cs`, `Services/GoalService.cs`, `Controllers/GoalsController.cs`, `Interfaces/IGoalRepository.cs` | `tests/AcademicService.Tests/GoalStateTransitionTests.cs`, `AcademicApiTests.cs`, `GoalMoqTests.cs` | _pending_ | `SCRUM-175`–`SCRUM-179`, `#54`–`#58` |
-| Generate Goal Plan | `Part A — Design/Object Diagrams/generate-goal-plan-object.puml`, `Sequence Diagrams/generate-goal-plan-sequence.puml`, `Collaboration Diagrams/generate-goal-plan-collaboration.puml`, `State Diagrams/plan-draft-state.puml` | `src/Services/GoalPlannerService/Controllers/PlansController.cs`, `Services/GoalPlannerService.cs`, `Interfaces/IGoalPlanner.cs` | `tests/GoalPlannerService.Tests/PlansControllerTests.cs`, `GoalPlannerMoqTests.cs` | _pending_ | `SCRUM-180`, `#59` |
-| Complete Habit + streak | `Part A — Design/Object Diagrams/complete-habit-object.puml`, `Sequence Diagrams/complete-habit-sequence.puml`, `Collaboration Diagrams/complete-habit-collaboration.puml`, `State Diagrams/habit-state.puml` | `src/Services/HabitService/Controllers/HabitsController.cs`, `Services/HabitService.cs`, `Interfaces/IHabitRepository.cs`, `Models/Habit.cs`, `Models/HabitLog.cs` | `tests/HabitService.Tests/HabitServiceTests.cs`, `CompleteHabitMoqTests.cs` | _pending_ | `SCRUM-181`, `#60` |
-| Add Skill | `Part A — Design/Object Diagrams/add-skill-object.puml`, `Sequence Diagrams/add-skill-sequence.puml`, `Collaboration Diagrams/add-skill-collaboration.puml`, `State Diagrams/skill-state.puml` | `src/Services/SkillService/Controllers/SkillsController.cs`, `Services/SkillService.cs`, `Interfaces/ISkillRepository.cs`, `Models/Skill.cs`, `Repositories/SkillRepository.cs` | `tests/SkillService.Tests/AddSkillMoqTests.cs`, `SkillStateTransitionTests.cs`, `SkillApiTests.cs` | _pending_ | `SCRUM-182`, `#61` |
-| Send Deadline Reminders | `Part A — Design/Object Diagrams/deadline-reminders-object.puml`, `Sequence Diagrams/deadline-reminders-sequence.puml`, `Collaboration Diagrams/deadline-reminders-collaboration.puml`, `State Diagrams/notification-state.puml` | `src/Services/NotificationService/Controllers/NotificationsController.cs`, `Services/NotificationService.cs`, `Interfaces/IAssessment.cs`, `Interfaces/IEmailGateway.cs`, `Interfaces/INotificationRepository.cs`, `Models/Notification.cs` | `tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs` | _pending_ | `SCRUM-183`, `#62` |
-| Moq + coverage | `Part B — DevOps/README.md` | `tests/*/*.csproj`, `coverlet.runsettings` | Academic/GoalPlanner/Habit Moq tests + existing suites (101 passing locally) | _pending_ | `SCRUM-184`, `#63` |
-| SonarQube | `Part B — DevOps/README.md` | `sonar-project.properties`, `.github/workflows/ci.yml` | N/A | _pending_ | `SCRUM-185`, `#64` |
-| Jenkins | `Part B — DevOps/README.md` | `Jenkinsfile`, `devops/jenkins/` | N/A | _pending_ | `SCRUM-186`, `#65` |
-| Sprint management | `Part C — Project Management/README.md` | N/A | N/A | _pending_ | `SCRUM-187`, `#66` |
-| Report | `report.md`, `report.pdf` | N/A | Final test output | _pending_ | `SCRUM-189`, `#68` |
+| Complete Goal (`AcademicService`) | `docs/PM2/Part A — Design/Class Diagram/00-pm2-scenario-class-diagram.puml`, `docs/PM2/Part A — Design/Class Diagram/02-academic-service.puml`, `docs/PM2/Part A — Design/Class Diagram/03-course-service.puml`, `docs/PM2/Part A — Design/Object Diagrams/01-ahmed-complete-goal-object.puml`, `docs/PM2/Part A — Design/Sequence Diagrams/01-ahmed-complete-goal-sequence.puml`, `docs/PM2/Part A — Design/Collaboration Diagrams/01-ahmed-complete-goal-collaboration.puml`, `docs/PM2/Part A — Design/State Diagrams/01-goal-state.puml` | `src/Services/AcademicService/Models/Goal.cs`, `src/Services/AcademicService/Services/GoalService.cs`, `src/Services/AcademicService/Controllers/GoalsController.cs`, `src/Services/AcademicService/Interfaces/IGoalRepository.cs`, `src/Services/CourseService/Services/CourseService.cs` | `tests/AcademicService.Tests/GoalStateTransitionTests.cs`, `tests/AcademicService.Tests/AcademicApiTests.cs`, `tests/AcademicService.Tests/GoalMoqTests.cs` (`37/37` passed); `tests/CourseService.Tests/AddCourseTests.cs` (`10/10` passed) | GHA run `46172262399`; coverlet `51.8%` line / `72.0%` branch; Jenkins `aspirra-pm2` `#2` (`SUCCESS`) | `SCRUM-175`–`SCRUM-179`, `#54`–`#58` |
+| Generate Goal Plan (`GoalPlannerService`) | `docs/PM2/Part A — Design/Class Diagram/05-goal-planner-service.puml`, `docs/PM2/Part A — Design/Object Diagrams/generate-goal-plan-object.puml`, `docs/PM2/Part A — Design/Sequence Diagrams/generate-goal-plan-sequence.puml`, `docs/PM2/Part A — Design/Collaboration Diagrams/generate-goal-plan-collaboration.puml`, `docs/PM2/Part A — Design/State Diagrams/plan-draft-state.puml` | `src/Services/GoalPlannerService/Controllers/PlansController.cs`, `src/Services/GoalPlannerService/Services/GoalPlannerService.cs`, `src/Services/GoalPlannerService/Interfaces/IGoalPlanner.cs`, `src/Services/GoalPlannerService/Models/PlanDraft.cs` | `tests/GoalPlannerService.Tests/GeneratePlanMoqTests.cs`, `tests/GoalPlannerService.Tests/GoalPlannerMoqTests.cs`, `tests/GoalPlannerService.Tests/PlansControllerTests.cs` (`25/25` passed) | GHA run `46172262399`; coverlet `39.3%` line / `67.6%` branch; PR `#78` merged | `SCRUM-180`, `#59` |
+| Complete Habit + streak (`HabitService`) | `docs/PM2/Part A — Design/Class Diagram/13-habit-service.puml`, `docs/PM2/Part A — Design/Object Diagrams/complete-habit-object.puml`, `docs/PM2/Part A — Design/Sequence Diagrams/complete-habit-sequence.puml`, `docs/PM2/Part A — Design/Collaboration Diagrams/complete-habit-collaboration.puml`, `docs/PM2/Part A — Design/State Diagrams/habit-state.puml` | `src/Services/HabitService/Controllers/HabitsController.cs`, `src/Services/HabitService/Services/HabitService.cs`, `src/Services/HabitService/Interfaces/IHabitRepository.cs`, `src/Services/HabitService/Models/Habit.cs`, `src/Services/HabitService/Models/HabitLog.cs` | `tests/HabitService.Tests/CompleteHabitMoqTests.cs`, `tests/HabitService.Tests/HabitMoqTests.cs`, `tests/HabitService.Tests/HabitServiceTests.cs` (`24/24` passed) | GHA run `46172262399`; coverlet `35.2%` line / `55.6%` branch; Jenkins `aspirra-pm2` `#2` (`SUCCESS`) | `SCRUM-181`, `#60` |
+| Add Skill (`SkillService`) | `docs/PM2/Part A — Design/Class Diagram/skill-service.puml`, `docs/PM2/Part A — Design/Object Diagrams/add-skill-object.puml`, `docs/PM2/Part A — Design/Sequence Diagrams/add-skill-sequence.puml`, `docs/PM2/Part A — Design/Collaboration Diagrams/add-skill-collaboration.puml`, `docs/PM2/Part A — Design/State Diagrams/skill-state.puml` | `src/Services/SkillService/Controllers/SkillsController.cs`, `src/Services/SkillService/Services/SkillService.cs`, `src/Services/SkillService/Interfaces/ISkillRepository.cs`, `src/Services/SkillService/Repositories/SkillRepository.cs`, `src/Services/SkillService/Models/Skill.cs` | `tests/SkillService.Tests/AddSkillMoqTests.cs`, `tests/SkillService.Tests/SkillStateTransitionTests.cs`, `tests/SkillService.Tests/SkillApiTests.cs` (`30/30` passed) | GHA run `46172262399`; coverlet `56.2%` line / `88.0%` branch; PR `#76` merged | `SCRUM-182`, `#61` |
+| Send Deadline Reminders (`NotificationService`) | `docs/PM2/Part A — Design/Class Diagram/notification-service.puml`, `docs/PM2/Part A — Design/Object Diagrams/deadline-reminders-object.puml`, `docs/PM2/Part A — Design/Sequence Diagrams/deadline-reminders-sequence.puml`, `docs/PM2/Part A — Design/Collaboration Diagrams/deadline-reminders-collaboration.puml`, `docs/PM2/Part A — Design/State Diagrams/notification-state.puml` | `src/Services/NotificationService/Controllers/NotificationsController.cs`, `src/Services/NotificationService/Services/NotificationService.cs`, `src/Services/NotificationService/Interfaces/IAssessment.cs`, `src/Services/NotificationService/Interfaces/IEmailGateway.cs`, `src/Services/NotificationService/Interfaces/INotificationRepository.cs`, `src/Services/NotificationService/Models/Notification.cs` | `tests/NotificationService.Tests/DeadlineRemindersMoqTests.cs`, `tests/NotificationService.Tests/NotificationStateTransitionTests.cs`, `tests/NotificationService.Tests/HttpAssessmentClientTests.cs`, `tests/NotificationService.Tests/NotificationApiTests.cs` (`37/37` passed) | GHA run `46172262399`; coverlet `60.4%` line / `85.5%` branch; PR `#74` merged | `SCRUM-183`, `#62` |
+| Moq + coverage | `docs/PM2/Part B — DevOps/README.md` | `coverlet.runsettings`, `Aspirra.slnx` | All 8 test projects (`188/188` passed, `41.5%` line / `62.8%` branch OpenCover) | GHA run `46172262399` (`test-coverage` artifact `15273144955`, `190.7 KB`); PR `#79` merged | `SCRUM-184`, `#63` |
+| SonarQube Cloud | `docs/PM2/Part B — DevOps/README.md` | `sonar-project.properties`, `.github/workflows/ci.yml` | N/A (automated SonarScanner static analysis + OpenCover ingestion) | SonarCloud `AIU-SoftWave_Aspirra` (PR `#69` gate **Passed**, `89.5%` new coverage, `0` bugs/vulnerabilities) | `SCRUM-185`, `#64` |
+| Jenkins pipeline | `docs/PM2/Part B — DevOps/README.md` | `Jenkinsfile`, `devops/jenkins/Dockerfile`, `devops/jenkins/docker-compose.yml`, `devops/jenkins/README.md` | All 8 test projects (`188/188` passed, 8 JUnit XML + 8 OpenCover XML archived) | Jenkins `aspirra-pm2` `#1` (`4m 12s`) & `#2` (`19.0s`), **SUCCESS**; PR `#80` merged | `SCRUM-186`, `#65` |
+| Sprint management | `docs/PM2/Part C — Project Management/README.md` | `docs/proposal/08-C8-product-backlog.md`, `docs/proposal/09-C9-estimation-and-sprint-plan.md` | N/A (Jira Sprint `1` = `46/46 SP`, Sprint `39` = `48 SP`, 12-week product backlog = `225 SP`) | Jira Scrum board `1` (`https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1`); PR `#77` merged | `SCRUM-187`, `#66` |
+| Traceability matrix | `docs/PM2/Part D — Traceability/Design-Code-Mapping.md`, `docs/PM2/Part D — Traceability/README.md` | `docs/PM2/Part D — Traceability/Design-Code-Mapping.md`, `docs/PM2/Part D — Traceability/README.md` | Automated path-existence and zero-empty-cell verification across all 15 PM2 tasks | Verified locally against repository tree (`PM2-14`) | `SCRUM-188`, `#67` |
+| Report & submission index | `docs/PM2/report.md`, `docs/PM2/SUBMISSION.md`, `docs/PM2/README.md` | `docs/PM2/report.md`, `docs/PM2/SUBMISSION.md` | Final `dotnet test Aspirra.slnx -c Release` (`188/188` passed) | `docs/PM2/report.md` & `docs/PM2/SUBMISSION.md` (PDF compiled in `PM2-15`) | `SCRUM-189`, `#68` |
 
 ## Rules
 
-- Every PM2 task appears at least once.
-- Every diagram path exists.
-- Every code path exists.
-- Every test name exists.
-- Every evidence link resolves.
-- If something is deferred, say so in the row; do not leave a fake link.
+- Every PM2 task (`PM2-01`–`PM2-15`, `SCRUM-175`–`SCRUM-189`, `#54`–`#68`) appears at least once.
+- Every diagram path exists on disk (both `.puml` and `.png`).
+- Every code path exists on disk.
+- Every test file and method name exists in the test suite.
+- Every evidence link resolves to a real CI run, SonarCloud project, Jenkins build, or Jira board.
+- Zero empty cells, zero pending placeholders, and zero unverified claims.
