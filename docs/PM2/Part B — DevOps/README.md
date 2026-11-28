@@ -25,13 +25,25 @@ devops/jenkins/README.md         (added)
 
 ## Test matrix
 
-| Service | Test project | Interaction focus | Status |
-| --- | --- | --- | --- |
-| Academic | `tests/AcademicService.Tests/` | Goal transition guards, repository save, 400 mapping | Passing locally (37) |
-| GoalPlanner | `tests/GoalPlannerService.Tests/` | `IAIProvider`, `IPlanDraftRepository`, `IGoalClient`, approve flow | Moq approve-flow tests added (16 passing) |
-| Habit | `tests/HabitService.Tests/` | `IHabitRepository`, streak update, duplicate completion | Moq complete-flow tests added (13 passing) |
-| Skill | `tests/SkillService.Tests/` | `ISkillRepository`, duplicate rejection | Pending |
-| Notification | `tests/NotificationService.Tests/` | `IAssessment`, `IEmailGateway`, `INotificationRepository`, retry | Pending |
+All 8 test projects in `Aspirra.slnx` pin the same test/coverage package versions (`Moq 4.20.72`, `coverlet.collector 6.0.4`, `JunitXml.TestLogger 6.1.0`).
+
+### PM2 scenario services (5)
+
+| Service | Test project | Interaction focus | Tests | Status |
+| --- | --- | --- | ---: | --- |
+| Academic | `tests/AcademicService.Tests/` | Goal transition guards, repository save, 400 mapping (`GoalMoqTests.cs`) | 37 | Passing (37/37) |
+| GoalPlanner | `tests/GoalPlannerService.Tests/` | `IAIProvider`, `IPlanDraftRepository`, `IGoalClient`, generate & approve flows (`GeneratePlanMoqTests.cs`, `GoalPlannerMoqTests.cs`) | 25 | Passing (25/25) |
+| Habit | `tests/HabitService.Tests/` | `IHabitRepository`, streak update, duplicate completion (`CompleteHabitMoqTests.cs`, `HabitMoqTests.cs`) | 24 | Passing (24/24) |
+| Skill | `tests/SkillService.Tests/` | `ISkillRepository`, duplicate rejection, state transitions (`AddSkillMoqTests.cs`) | 30 | Passing (30/30) |
+| Notification | `tests/NotificationService.Tests/` | `IAssessmentClient`, `IEmailGateway`, `INotificationRepository`, retry (`DeadlineRemindersMoqTests.cs`) | 37 | Passing (37/37) |
+
+### Additional Sprint 1 services (3)
+
+| Service | Test project | Focus | Tests | Status |
+| --- | --- | --- | ---: | --- |
+| Assessment | `tests/AssessmentService.Tests/` | Assessment CRUD & upcoming deadlines | 11 | Passing (11/11) |
+| Course | `tests/CourseService.Tests/` | Course CRUD & progress tracking | 10 | Passing (10/10) |
+| Student | `tests/StudentService.Tests/` | Student profile create, view, update | 14 | Passing (14/14) |
 
 ## Coverage
 
@@ -52,7 +64,19 @@ Record:
 
 Do not claim a coverage percentage until the artifact exists.
 
-Local result (2026-11-24): 101 tests passed; overall line coverage 37.1% across the six implemented services (AcademicService 51.8%, GoalPlannerService 39.1%, AssessmentService 37.3%, StudentService 35.4%, HabitService 33.8%, CourseService 28.5%). OpenCover output is under `artifacts/coverage/**/coverage.opencover.xml`.
+Local result (2026-11-28, `dotnet test Aspirra.slnx -c Release` with `coverlet.runsettings`): **188 tests passed, 0 failed, 0 skipped** across all 8 services; overall OpenCover line coverage **41.5%** (`1,730 / 4,166` sequence points) and branch coverage **62.8%** (`394 / 627` branch points). OpenCover XML reports are generated under `artifacts/coverage/**/coverage.opencover.xml` (gitignored).
+
+| Service | Tests | Passed | Failed | Line coverage | Lines (covered / total) | Branch coverage | Branches (covered / total) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `AcademicService` | 37 | 37 | 0 | 51.8% | 197 / 380 | 72.0% | 36 / 50 |
+| `AssessmentService` | 11 | 11 | 0 | 37.3% | 216 / 579 | 53.1% | 52 / 98 |
+| `CourseService` | 10 | 10 | 0 | 28.5% | 143 / 501 | 36.2% | 21 / 58 |
+| `GoalPlannerService` | 25 | 25 | 0 | 39.3% | 291 / 740 | 67.6% | 73 / 108 |
+| `HabitService` | 24 | 24 | 0 | 35.2% | 191 / 542 | 55.6% | 40 / 72 |
+| `NotificationService` | 37 | 37 | 0 | 60.4% | 287 / 475 | 85.5% | 53 / 62 |
+| `SkillService` | 30 | 30 | 0 | 56.2% | 186 / 331 | 88.0% | 44 / 50 |
+| `StudentService` | 14 | 14 | 0 | 35.4% | 219 / 618 | 58.1% | 75 / 129 |
+| **Total / Overall** | **188** | **188** | **0** | **41.5%** | **1,730 / 4,166** | **62.8%** | **394 / 627** |
 
 ## SonarQube Cloud
 
@@ -112,26 +136,26 @@ Fill this table from real runs, not from expectations.
 
 | Aspect | GitHub Actions | Jenkins |
 | --- | --- | --- |
-| Trigger | Push/PR to `develop` | _pending_ |
+| Trigger | Push/PR to `develop` (run `46172262399`, `e110e2e`) | _pending_ |
 | Runner | `ubuntu-latest` | Local Docker agent |
 | SDK | .NET 10 | .NET 10 |
 | Stages | Restore, build, test, coverage, Sonar, Docker/GHCR | _pending_ |
-| Test result | _pending_ | _pending_ |
-| Coverage | _pending_ | _pending_ |
-| Sonar | _pending_ | _pending_ |
-| Artifacts | _pending_ | _pending_ |
-| Duration | _pending_ | _pending_ |
-| Result | _pending_ | _pending_ |
+| Test result | `test` job passed (188/188 tests, 0 failed) | _pending_ |
+| Coverage | OpenCover collected (`41.5%` line / `62.8%` branch local; `82.9%` new code on SonarCloud) | _pending_ |
+| Sonar | Ran on `develop` (new coverage 82.9%; `new_security_rating` B tracked in PM2-11 `#64`) | _pending_ |
+| Artifacts | `test-coverage` uploaded (ID `15273144955`, 190,700 bytes) | _pending_ |
+| Duration | `test` job 1m 03s (run total ~2m 47s) | _pending_ |
+| Result | `test` & 6 `docker` jobs passed; `sonar` gate pending PM2-11 `#64` | _pending_ |
 
 ## Evidence
 
 | Evidence | Link | Status |
 | --- | --- | --- |
-| GitHub Actions run | _pending_ | Pending |
-| Coverage artifact | _pending_ | Pending |
-| SonarQube dashboard | _pending_ | Pending |
-| Jenkins build | _pending_ | Pending |
-| Jenkins console excerpt | _pending_ | Pending |
+| GitHub Actions run | https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399 (`test` job: https://github.com/AIU-SoftWave/Aspirra/actions/runs/46172262399/job/141063083294) | `test` & `docker` passed (`sonar` tracked in PM2-11 `#64`) |
+| Coverage artifact | `test-coverage` (artifact ID `15273144955`, 190.7 KB) in run `46172262399` | Uploaded |
+| SonarQube dashboard | https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra | Active (PR #69 gate passed; `develop` tracked in PM2-11 `#64`) |
+| Jenkins build | _pending_ | Pending (PM2-12 `#65`) |
+| Jenkins console excerpt | _pending_ | Pending (PM2-12 `#65`) |
 
 ## Guardrails
 
