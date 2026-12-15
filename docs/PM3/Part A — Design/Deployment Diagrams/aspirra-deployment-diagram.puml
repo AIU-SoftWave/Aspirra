@@ -117,8 +117,9 @@ node "AWS EC2 Host (t3.micro)\nSecurity Group: TCP 22, 80, 5011-5018" <<Cloud Ho
 node "Minikube Cluster (v1.39.0 / Kubernetes v1.37.0)\ndocker driver, containerd 2.3.4, 2 vCPU / 1900 MiB RAM" <<Kubernetes Cluster>> as k8s {
 
   node "namespace: monitoring" <<Namespace>> as ns_mon {
-    component "Grafana\nDashboards & Alerts" <<Deployment>> as grafana
-    component "Prometheus\nScrapes :8080 /metrics & /health" <<Deployment>> as prom
+    component "grafana\ngrafana/grafana:11.3.1\nNodePort :3000 -> :30300" <<Deployment>> as grafana
+    component "prometheus\nprom/prometheus:v2.55.1\nNodePort :9090 -> :30090\nAlert: AspirraServiceDown" <<Deployment>> as prom
+    component "blackbox-exporter\nprom/blackbox-exporter:v0.25.0\nClusterIP :9115 (http_2xx)" <<Deployment>> as bb
   }
 
   node "namespace: aspirra" <<Namespace>> as ns_aspirra {
@@ -214,8 +215,10 @@ dev --> k8s_in : kubectl apply & port-forward\nminikube image load (:v1.0)
 k8s_in --> svc_student
 
 ' Monitoring -> aspirra
-grafana --> prom : PromQL
-prom ..> k8s_mon : scrapes :8080
+grafana --> prom : PromQL (:9090)
+prom ..> bb : scrapes :9115
+bb ..> k8s_mon : probes :8080 /health
+prom ..> k8s_mon : cAdvisor / K8s API
 k8s_mon -[hidden]down- svc_notif
 
 ' Secret (left) & ConfigMap (right) top row inside aspirra
