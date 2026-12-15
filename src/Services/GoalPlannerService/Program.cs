@@ -28,7 +28,7 @@ builder.Services.AddScoped<IGoalPlanner, GoalPlannerService>();
 builder.Services.AddSingleton<IAIProvider, MockAIProvider>();
 
 var academicService = builder.Configuration["Services:AcademicService"]
-    ?? "http://academic-service:8080";
+    ?? new UriBuilder(Uri.UriSchemeHttp, "academic-service", 8080).Uri.ToString();
 
 builder.Services.AddHttpClient<IGoalClient, HttpGoalClient>(client =>
 {

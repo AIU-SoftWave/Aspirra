@@ -33,7 +33,7 @@ builder.Services.AddScoped<IEmailGateway, LoggingEmailGateway>();
 builder.Services.AddScoped<INotification, NotificationService>();
 
 var assessmentServiceUrl = builder.Configuration["Services:AssessmentService"]
-    ?? "http://assessment-service:8080";
+    ?? new UriBuilder(Uri.UriSchemeHttp, "assessment-service", 8080).Uri.ToString();
 
 builder.Services.AddHttpClient<IAssessment, HttpAssessmentClient>(client =>
 {

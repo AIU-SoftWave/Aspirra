@@ -22,7 +22,7 @@ builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<ICourse, CourseService>();
 
 var assessmentServiceUrl = builder.Configuration["Services:AssessmentService"]
-    ?? "http://assessment-service:8080";
+    ?? new UriBuilder(Uri.UriSchemeHttp, "assessment-service", 8080).Uri.ToString();
 
 builder.Services.AddHttpClient<IAssessmentClient, HttpAssessmentClient>(client =>
 {
