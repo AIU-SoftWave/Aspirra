@@ -253,7 +253,7 @@ Both CI/CD pipelines automate testing, SonarCloud analysis, multi-service GHCR i
 - **Jenkins (`Jenkinsfile`):** Adds `Manual Approval` (`input message: 'Approve deployment to AWS EC2?'`, 30-minute timeout) and `Deploy to AWS EC2` using `ec2-host`, `ec2-user`, and `ec2-ssh-key` credentials (skipping cleanly when absent on a local controller).
 - **Production Compose & Provisioning (`docker-compose.prod.yml`, `devops/aws/provision-ec2.sh`):** Defines `postgres:16` (`aspirra-db`) plus all `8` GHCR service containers on ports `5011`–`5018:8080`, paired with an idempotent `t3.micro` provisioning script opening TCP `22`, `80`, and `5011`–`5018` and installing Docker Engine & Compose v2 (`curl --proto '=https' --tlsv1.2`).
 
-> **Implementation vs. Live Execution Scope:** All workflows, `docker-compose.prod.yml`, and `devops/aws/provision-ec2.sh` are implemented and committed. Local AWS CLI check (`aws sts get-caller-identity`) returned `NoCredentials` because AWS credentials and GitHub `production` environment secrets have not yet been configured by an operator; live EC2 provisioning and live `deploy-ec2` run screenshots remain pending operator credentials.
+> **AWS Learner Lab EC2 & GitHub Environment Verified (`2026-12-15`):** Provisioned `i-0c3410463e26e0e6c` (`t3.micro`, AL2023 `ami-077b05da33b42e8ba`, Public IP `54.152.67.108`, Security Group `sg-0a8e5297954f44509`) in `us-east-1` with `Docker 25.0.14`, `Docker Compose v5.8.1`, and `2.0Gi` swap verified over SSH. Configured GitHub Environment `production` with Required Reviewer `AbooSalh` and Secrets `EC2_HOST`, `EC2_USER`, and `EC2_SSH_KEY`. Live `deploy-ec2` run triggers automatically upon pushing/merging `feature/pm3-design-devops` → `develop`.
 
 ---
 
@@ -302,6 +302,16 @@ Sprint records are sourced directly from Jira Scrum (`https://aspirra.atlassian.
 | `PM3-08` | `SCRUM-199` | `SCRUM-190` | `#92` | Ahmed | 3 | Idea |
 | `PM3-09` | `SCRUM-200` | `SCRUM-190` | `#91` | Muhammed | 3 | Idea |
 | `PM4-01`..`07` | `SCRUM-201`–`207` | `SCRUM-191` | `#94`–`#100` | Team (7 tasks) | 15 | Idea |
+
+#### Live Jira Board, Backlog & Sprint Insights (`https://aspirra.atlassian.net`)
+
+![Jira Sprint 3 Scrum Board](Part%20C%20%E2%80%94%20Project%20Management/screenshots/jira-sprint3-board.png)
+
+![Jira Backlog and Sprints 2-3](Part%20C%20%E2%80%94%20Project%20Management/screenshots/jira-backlog-sprints.png)
+
+![Jira Sprint 2 Insights & Burndown](Part%20C%20%E2%80%94%20Project%20Management/screenshots/jira-sprint2-insights-burndown.png)
+
+![Jira Sprint 3 Insights & Burndown](Part%20C%20%E2%80%94%20Project%20Management/screenshots/jira-sprint3-insights-burndown.png)
 
 ---
 

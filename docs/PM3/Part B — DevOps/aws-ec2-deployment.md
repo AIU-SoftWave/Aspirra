@@ -72,24 +72,22 @@ In `Jenkinsfile`, two stages follow `Archive` (gated to non-PR builds on `main` 
 - Creates or reuses security group `aspirra-ec2-sg` opening TCP `22`, `80`, and `5011`–`5018`.
 - Bootstraps a 2 GiB swapfile, Docker Engine, and Docker Compose v2 (`curl --proto '=https' --tlsv1.2` compliant with SonarCloud `docker:S6506`).
 
-### Local AWS CLI Verification Status
+### AWS Learner Lab EC2 Provisioning & GitHub Setup (Verified)
 
-Checked locally during PM3-06 implementation:
+Provisioned on AWS Learner Lab (`us-east-1`) using `./devops/aws/provision-ec2.sh` and verified via SSH:
 
-```text
-$ /usr/local/aws-cli/v2/2.44.0/dist/aws sts get-caller-identity
-aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
-```
+- **Instance ID:** `i-0c3410463e26e0e6c` (`t3.micro`, Amazon Linux 2023 `ami-077b05da33b42e8ba`)
+- **Public IP:** `54.152.67.108` (`SSH User: ec2-user`)
+- **Security Group:** `sg-0a8e5297954f44509` (TCP `22`, `80`, `5011`–`5018`)
+- **Host Runtime Verified via SSH:** `Docker version 25.0.14`, `Docker Compose version v5.8.1`, `2.0Gi` `/swapfile` active
+- **GitHub Environment `production`:** Created and verified with Required Reviewer **`AbooSalh`**
+- **GitHub Secrets Configured:** `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` (alongside `SONAR_TOKEN`)
 
-Because no AWS credentials are configured in the local environment yet, live EC2 provisioning and live pipeline execution remain pending operator setup.
+> **Pending Live Pipeline Trigger:** Because `feature/pm3-design-devops` has not yet been pushed/merged into `develop` (awaiting user push authorization), `.github/workflows/ci.yml` has not yet pushed the updated 8-service images or paused at the live `production` manual-approval gate.
 
 ## 6. Live Verification & Screenshot Checklist
 
-Once AWS CLI credentials and GitHub `production` environment secrets are configured:
-
-- [ ] Authenticate AWS CLI (`aws login` or `aws configure`) and run `./devops/aws/provision-ec2.sh`.
-- [ ] Create GitHub Environment `production` with **Required reviewers** enabled and add `EC2_HOST`, `EC2_USER`, and `EC2_SSH_KEY` secrets.
-- [ ] Merge PR to `develop` (or push to `develop`) to trigger `.github/workflows/ci.yml`.
-- [ ] Capture screenshot 1: GitHub Actions run paused at the **Review deployments** (`production`) manual approval gate.
-- [ ] Approve the deployment and capture screenshot 2: the approval confirmation / `deploy-ec2` job succeeding with `/health` checks passing on ports `5011`–`5018`.
-- [ ] Capture screenshot 3: live endpoint check (e.g., `curl http://<EC2_HOST>:5011/health` and `docker compose -f docker-compose.prod.yml ps` on EC2) and record the GitHub Actions run URL here.
+1. Push/merge `feature/pm3-design-devops` → `develop` to trigger `.github/workflows/ci.yml` (`test` → `sonar` + `docker` 8-service GHCR push → `deploy-ec2`).
+2. Capture screenshot 1: GitHub Actions run paused at the **Review deployments** (`production`) manual approval gate.
+3. Approve the deployment and capture screenshot 2: `deploy-ec2` job succeeding with `/health` checks passing on ports `5011`–`5018`.
+4. Capture screenshot 3: live endpoint check (`curl http://54.152.67.108:5011/health` and `docker compose -f docker-compose.prod.yml ps` on EC2) and record the GitHub Actions run URL here.

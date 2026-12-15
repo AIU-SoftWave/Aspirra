@@ -144,7 +144,7 @@ fi
 
 if command -v dnf >/dev/null 2>&1; then
     dnf update -y
-    dnf install -y docker curl
+    dnf install -y docker
     systemctl enable --now docker
     mkdir -p /usr/local/lib/docker/cli-plugins
     COMPOSE_VERSION="v2.32.4"
