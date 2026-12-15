@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aspirra-config
+  namespace: aspirra
+  labels:
+    app.kubernetes.io/part-of: aspirra
+data:
+  ASPNETCORE_ENVIRONMENT: "Development"
+  POSTGRES_DB: "aspirra"
+  Services__AcademicService: "http://academic-service:8080"
+  Services__AssessmentService: "http://assessment-service:8080"

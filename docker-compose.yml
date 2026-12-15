@@ -120,9 +120,44 @@ services:
     networks:
       - aspirra-network
 
-  # Remaining containers (study-planner, scheduling, adaptation, career, skill,
+  notification-service:
+    build:
+      context: ./src/Services/NotificationService
+      dockerfile: Dockerfile
+    container_name: aspirra-notification-service
+    ports:
+      - "5017:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+      assessment-service:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+      Services__AssessmentService: http://assessment-service:8080
+    networks:
+      - aspirra-network
+
+  skill-service:
+    build:
+      context: ./src/Services/SkillService
+      dockerfile: Dockerfile
+    container_name: aspirra-skill-service
+    ports:
+      - "5018:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    networks:
+      - aspirra-network
+
+  # Remaining containers (study-planner, scheduling, adaptation, career,
   # portfolio, job-preparation, analytics, prediction, ai-coach, dashboard,
-  # notification, study-group, administration) are added in their own sprints.
+  # study-group, administration) are added in their own sprints.
 
 volumes:
   aspirra_db_data:

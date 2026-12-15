@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: habit-service
+  namespace: aspirra
+  labels:
+    app: habit-service
+    app.kubernetes.io/part-of: aspirra
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: habit-service
+  template:
+    metadata:
+      labels:
+        app: habit-service
+        app.kubernetes.io/part-of: aspirra
+    spec:
+      containers:
+        - name: habit-service
+          image: aspirra/habit-service:v1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: aspirra-config
+                  key: ASPNETCORE_ENVIRONMENT
+            - name: ConnectionStrings__Default
+              valueFrom:
+                secretKeyRef:
+                  name: aspirra-secrets
+                  key: ConnectionStrings__Default
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 4
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: habit-service
+  namespace: aspirra
+  labels:
+    app: habit-service
+    app.kubernetes.io/part-of: aspirra
+spec:
+  type: ClusterIP
+  selector:
+    app: habit-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
