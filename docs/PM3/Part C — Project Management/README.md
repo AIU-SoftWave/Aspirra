@@ -62,9 +62,20 @@ PM3 project-management evidence for Aspirra (`#88`, `SCRUM-198`): updated Sprint
 - **Muhammed (`muhammedhanii`):** `3 + 3 + 2 = 8 SP` (`PM3-03, PM3-09, PM4-07`)
 - **Mostafa (`Mostafa-abozead`):** `5 + 2 = 7 SP` (`PM3-05, PM4-05`)
 
-> **Jira UI screenshots reminder:** `acli jira` cannot export rendered browser screenshots from Jira Cloud. Before final PM3 freeze (`2026-12-18`), capture screenshots of:
-> 1. Active Scrum Board (`https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1`) showing Sprint 3 (`id 72`) columns.
-> 2. Jira Reports → Burndown Chart (`https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1/reports`) for Sprints 1, 2, and 3, and save them alongside this document before building `docs/PM3/report.pdf`.
+### Live Jira Board, Backlog & Sprint Insights Screenshots
+
+Captured directly from `https://aspirra.atlassian.net` (`SCRUM` board `1`) on **2026-12-15**:
+
+#### Sprint 3 Active Scrum Board (`id 72`)
+![Jira Sprint 3 Scrum Board](screenshots/jira-sprint3-board.png)
+
+#### Backlog & Sprint 2 / Sprint 3 Overview (`16` Sprint 3 items, `48 SP`)
+![Jira Backlog and Sprints 2-3](screenshots/jira-backlog-sprints.png)
+
+#### Jira Sprint Insights & Burndown Drawers (Sprints 2 & 3)
+![Jira Sprint 2 Insights & Burndown](screenshots/jira-sprint2-insights-burndown.png)
+
+![Jira Sprint 3 Insights & Burndown](screenshots/jira-sprint3-insights-burndown.png)
 
 ---
 
