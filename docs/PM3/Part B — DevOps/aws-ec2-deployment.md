@@ -72,9 +72,9 @@ In `Jenkinsfile`, two stages follow `Archive` (gated to non-PR builds on `main` 
 - Creates or reuses security group `aspirra-ec2-sg` opening TCP `22`, `80`, and `5011`–`5018`.
 - Bootstraps a 2 GiB swapfile, Docker Engine, and Docker Compose v2 (`curl --proto '=https' --tlsv1.2` compliant with SonarCloud `docker:S6506`).
 
-### AWS Learner Lab EC2 Provisioning & GitHub Setup (Verified)
+### AWS Learner Lab EC2 Provisioning & Live Deployment (Verified)
 
-Provisioned on AWS Learner Lab (`us-east-1`) using `./devops/aws/provision-ec2.sh` and verified via SSH:
+Provisioned on AWS Learner Lab (`us-east-1`) using `./devops/aws/provision-ec2.sh` and deployed end-to-end via GitHub Actions:
 
 - **Instance ID:** `i-0c3410463e26e0e6c` (`t3.micro`, Amazon Linux 2023 `ami-077b05da33b42e8ba`)
 - **Public IP:** `54.152.67.108` (`SSH User: ec2-user`)
@@ -83,11 +83,34 @@ Provisioned on AWS Learner Lab (`us-east-1`) using `./devops/aws/provision-ec2.s
 - **GitHub Environment `production`:** Created and verified with Required Reviewer **`AbooSalh`**
 - **GitHub Secrets Configured:** `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` (alongside `SONAR_TOKEN`)
 
-> **Pending Live Pipeline Trigger:** Because `feature/pm3-design-devops` has not yet been pushed/merged into `develop` (awaiting user push authorization), `.github/workflows/ci.yml` has not yet pushed the updated 8-service images or paused at the live `production` manual-approval gate.
+## 6. Live Pipeline & EC2 Verification Evidence
 
-## 6. Live Verification & Screenshot Checklist
+- **GitHub Actions Run:** [`49596238336`](https://github.com/AIU-SoftWave/Aspirra/actions/runs/49596238336) (branch `develop`, commit `6fe4fbf28f3aa3b43a2204b413ed392a3d6e4798`)
+- **Pipeline Progression:**
+  1. `test` (`190/190` passed) → `sonar` (SonarCloud Quality Gate **Passed**) + `docker` (`8/8` images pushed to GHCR)
+  2. `Deploy to AWS EC2 (Manual Approval)` paused in **`waiting`** state on GitHub Environment `production` (Deployment ID `8574674471`)
+  3. Approved by `AbooSalh` (`"Approved live AWS EC2 deployment for CSE454 PM3 (#87)."`) → `deploy-ec2` completed with **`success`**
 
-1. Push/merge `feature/pm3-design-devops` → `develop` to trigger `.github/workflows/ci.yml` (`test` → `sonar` + `docker` 8-service GHCR push → `deploy-ec2`).
-2. Capture screenshot 1: GitHub Actions run paused at the **Review deployments** (`production`) manual approval gate.
-3. Approve the deployment and capture screenshot 2: `deploy-ec2` job succeeding with `/health` checks passing on ports `5011`–`5018`.
-4. Capture screenshot 3: live endpoint check (`curl http://54.152.67.108:5011/health` and `docker compose -f docker-compose.prod.yml ps` on EC2) and record the GitHub Actions run URL here.
+```text
+$ ssh -i ~/.ssh/aspirra-ec2-key.pem ec2-user@54.152.67.108 'cd ~/aspirra && docker compose -f docker-compose.prod.yml ps --format "table {{.Name}}\t{{.Status}}\t{{.Ports}}"'
+NAME                           STATUS                    PORTS
+aspirra-academic-service       Up 25 seconds (healthy)   0.0.0.0:5012->8080/tcp, [::]:5012->8080/tcp
+aspirra-assessment-service     Up 26 seconds (healthy)   0.0.0.0:5014->8080/tcp, [::]:5014->8080/tcp
+aspirra-course-service         Up 23 seconds (healthy)   0.0.0.0:5013->8080/tcp, [::]:5013->8080/tcp
+aspirra-db                     Up 33 seconds (healthy)   5432/tcp
+aspirra-goal-planner-service   Up 21 seconds (healthy)   0.0.0.0:5015->8080/tcp, [::]:5015->8080/tcp
+aspirra-habit-service          Up 27 seconds (healthy)   0.0.0.0:5016->8080/tcp, [::]:5016->8080/tcp
+aspirra-notification-service   Up 22 seconds (healthy)   0.0.0.0:5017->8080/tcp, [::]:5017->8080/tcp
+aspirra-skill-service          Up 27 seconds (healthy)   0.0.0.0:5018->8080/tcp, [::]:5018->8080/tcp
+aspirra-student-service        Up 28 seconds (healthy)   0.0.0.0:5011->8080/tcp, [::]:5011->8080/tcp
+
+$ for port in 5011 5012 5013 5014 5015 5016 5017 5018; do curl -fsS "http://54.152.67.108:${port}/health"; echo; done
+http://54.152.67.108:5011/health -> {"status":"healthy"}
+http://54.152.67.108:5012/health -> {"status":"healthy"}
+http://54.152.67.108:5013/health -> {"status":"healthy"}
+http://54.152.67.108:5014/health -> {"status":"healthy"}
+http://54.152.67.108:5015/health -> {"status":"healthy"}
+http://54.152.67.108:5016/health -> {"status":"healthy"}
+http://54.152.67.108:5017/health -> {"status":"healthy"}
+http://54.152.67.108:5018/health -> {"status":"healthy"}
+```

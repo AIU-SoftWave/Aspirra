@@ -56,7 +56,7 @@ Jira · GitHub Issues & Actions · Docker & Docker Compose v2 · Kubernetes & Mi
 
 ## 1. Executive Summary
 
-Project Milestone 3 (PM3) completes Aspirra's architecture synchronization, container orchestration, live observability, automated cloud deployment pipeline, sprint analytics, and end-to-end traceability ahead of the final PM4 release (`v1.0.0`). All nine PM3 tasks (`PM3-01`–`PM3-09`, GitHub `#84`–`#92`, Jira `SCRUM-192`–`SCRUM-200`) integrate onto `feature/pm3-design-devops` while preserving the 20-service modular architecture and `188/188` passing unit and Moq interaction tests.
+Project Milestone 3 (PM3) completes Aspirra's architecture synchronization, container orchestration, live observability, automated cloud deployment pipeline, sprint analytics, and end-to-end traceability ahead of the final PM4 release (`v1.0.0`). All nine PM3 tasks (`PM3-01`–`PM3-09`, GitHub `#84`–`#92`, Jira `SCRUM-192`–`SCRUM-200`) integrate cleanly while preserving the 20-service modular architecture and `190/190` passing unit, API, and Moq interaction tests.
 
 | PM3 Area | Key Result |
 | --- | --- |
@@ -181,7 +181,7 @@ The UML 2.x Deployment diagram ([`aspirra-deployment-diagram.puml`](Part%20A%20%
 
 ### A.5 Carried-Over PM2 Behavioral & Class Diagrams
 
-All `7` updated Class diagrams (`00-pm2-scenario-class-diagram`, `02-academic-service`, `03-course-service`, `05-goal-planner-service`, `13-habit-service`, `skill-service`, `notification-service`) and `20` behavioral diagrams (`5` scenarios × Object, Sequence, Collaboration, and State diagrams) from PM2 carry forward unchanged in [`docs/PM2/Part A — Design/`](../PM2/Part%20A%20%E2%80%94%20Design/README.md) and [`docs/PM2/report.md`](../PM2/report.md). Each scenario's state machine and `Moq.Verify` message order remains enforced by the `188/188` passing test suite.
+All `7` updated Class diagrams (`00-pm2-scenario-class-diagram`, `02-academic-service`, `03-course-service`, `05-goal-planner-service`, `13-habit-service`, `skill-service`, `notification-service`) and `20` behavioral diagrams (`5` scenarios × Object, Sequence, Collaboration, and State diagrams) from PM2 carry forward unchanged in [`docs/PM2/Part A — Design/`](../PM2/Part%20A%20%E2%80%94%20Design/README.md) and [`docs/PM2/report.md`](../PM2/report.md). Each scenario's state machine and `Moq.Verify` message order remains enforced by the `190/190` passing test suite.
 
 | Scenario (Owner) | Service | Behavioral & State Artifacts (`docs/PM2/Part A — Design/`) | Tests |
 | --- | --- | --- | ---: |
@@ -253,25 +253,25 @@ Both CI/CD pipelines automate testing, SonarCloud analysis, multi-service GHCR i
 - **Jenkins (`Jenkinsfile`):** Adds `Manual Approval` (`input message: 'Approve deployment to AWS EC2?'`, 30-minute timeout) and `Deploy to AWS EC2` using `ec2-host`, `ec2-user`, and `ec2-ssh-key` credentials (skipping cleanly when absent on a local controller).
 - **Production Compose & Provisioning (`docker-compose.prod.yml`, `devops/aws/provision-ec2.sh`):** Defines `postgres:16` (`aspirra-db`) plus all `8` GHCR service containers on ports `5011`–`5018:8080`, paired with an idempotent `t3.micro` provisioning script opening TCP `22`, `80`, and `5011`–`5018` and installing Docker Engine & Compose v2 (`curl --proto '=https' --tlsv1.2`).
 
-> **AWS Learner Lab EC2 & GitHub Environment Verified (`2026-12-15`):** Provisioned `i-0c3410463e26e0e6c` (`t3.micro`, AL2023 `ami-077b05da33b42e8ba`, Public IP `54.152.67.108`, Security Group `sg-0a8e5297954f44509`) in `us-east-1` with `Docker 25.0.14`, `Docker Compose v5.8.1`, and `2.0Gi` swap verified over SSH. Configured GitHub Environment `production` with Required Reviewer `AbooSalh` and Secrets `EC2_HOST`, `EC2_USER`, and `EC2_SSH_KEY`. Live `deploy-ec2` run triggers automatically upon pushing/merging `feature/pm3-design-devops` → `develop`.
+> **Live AWS EC2 Deployment & Manual Approval Verified (`2026-12-15`):** Provisioned `i-0c3410463e26e0e6c` (`t3.micro`, AL2023, Public IP `54.152.67.108`, SG `sg-0a8e5297954f44509`) in `us-east-1` (`Docker 25.0.14`, `Docker Compose v5.8.1`, `2.0Gi` swap) with GitHub Environment `production` (Required Reviewer `AbooSalh`) and Secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`. In GitHub Actions run [`49596238336`](https://github.com/AIU-SoftWave/Aspirra/actions/runs/49596238336), `test`, `sonar` (SonarCloud Quality Gate **Passed**), and all `8` `docker` GHCR pushes succeeded, `deploy-ec2` paused for manual approval (Deployment `8574674471`), `AbooSalh` approved, `deploy-ec2` succeeded, all `9/9` containers reported `Up (healthy)`, and all `8/8` endpoints (`http://54.152.67.108:5011..5018/health`) returned `{"status":"healthy"}`.
 
 ---
 
 ### B.4 Test Suite & CI/CD Baseline
 
-Running the full solution suite locally after all PM3 changes (`dotnet test Aspirra.slnx -c Release`) passed all **188 tests** across the 8 test projects (`0` failed, `0` skipped), matching the PM2 CI/CD & SonarCloud quality-gate baseline (`41.5%` line / `62.8%` branch OpenCover in GitHub Actions run `46172262399`; SonarCloud `AIU-SoftWave_Aspirra` Passed).
+Running the full solution suite locally (`dotnet test Aspirra.slnx -c Release`) passed all **190 tests** across the 8 test projects (`0` failed, `0` skipped), and GitHub Actions run [`49596238336`](https://github.com/AIU-SoftWave/Aspirra/actions/runs/49596238336) passed the SonarCloud `AIU-SoftWave_Aspirra` quality gate (`new_security_rating: A`, `new_coverage >= 80%`) and deployed all 8 GHCR services to AWS EC2.
 
 | Test Project | Tests | Passed | Failed | Primary Coverage Scope |
 | --- | ---: | ---: | ---: | --- |
 | `StudentService.Tests` | 14 | 14 | 0 | Profile CRUD, time-slot validation, duplicate guard |
 | `AcademicService.Tests` | 37 | 37 | 0 | Goal CRUD, `IGoalRepository` Moq, state machine (`Active`/`Completed`/`Archived`) |
-| `CourseService.Tests` | 10 | 10 | 0 | Course CRUD & progress computation |
+| `CourseService.Tests` | 11 | 11 | 0 | Course CRUD, progress computation & `/health` API smoke |
 | `AssessmentService.Tests` | 11 | 11 | 0 | Assignments, exams, upcoming deadlines |
-| `GoalPlannerService.Tests` | 25 | 25 | 0 | `IAIProvider` & `IGoalClient` Moq, draft edit/discard/approve |
+| `GoalPlannerService.Tests` | 26 | 26 | 0 | `IAIProvider` & `IGoalClient` Moq, draft edit/discard/approve & `/health` API |
 | `HabitService.Tests` | 24 | 24 | 0 | `IHabitRepository` Moq, streak increments, idempotent completion |
 | `SkillService.Tests` | 30 | 30 | 0 | `ISkillRepository` Moq, duplicate check, `New → Active` state guard |
 | `NotificationService.Tests` | 37 | 37 | 0 | `IAssessment` & `IEmailGateway` Moq, `Pending`/`Sent`/`Failed` retry |
-| **Total** | **188** | **188** | **0** | **All 8 implemented microservices (0 failed, 0 skipped)** |
+| **Total** | **190** | **190** | **0** | **All 8 implemented microservices (0 failed, 0 skipped)** |
 
 ---
 
@@ -353,12 +353,12 @@ The complete Design → Code / Tests / Kubernetes / Monitoring / CI/CD / Jira ma
 
 | ID | Jira | GitHub | Owner | SP | Design Artifact(s) | Code / Manifests / Pipelines | Verified Checks |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
-| `PM3-01` | `SCRUM-192` | `#84` | Yomna | 3 | `01-goal-to-schedule-activity.puml` / `.png` | 8 service controllers (`src/Services/*/Controllers/`) | `188/188` unit/Moq tests; PlantUML `1.2026.10` |
+| `PM3-01` | `SCRUM-192` | `#84` | Yomna | 3 | `01-goal-to-schedule-activity.puml` / `.png` | 8 service controllers (`src/Services/*/Controllers/`) | `190/190` unit/Moq/API tests; PlantUML `1.2026.10` |
 | `PM3-02` | `SCRUM-193` | `#85` | Yomna | 5 | `Aspirra-Container-Diagram`, `6` split views, `20` Component diagrams, `Interfaces.md` | `8` `.NET 10` services + `12` planned `Dockerfile`s, `Aspirra.slnx`, `k8s/`, `k8s/monitoring/` | `20` services, `20` schemas, `36` deps, `0` `C4_*` macros |
 | `PM3-03` | `SCRUM-194` | `#89` | Muhammed | 3 | `aspirra-deployment-diagram.puml` / `.png` | `k8s/*.yaml`, `k8s/services/*.yaml`, `k8s/monitoring/*.yaml`, `.github/workflows/ci.yml`, `docker-compose.prod.yml` | `2210 x 2992` px (`0` warnings), 1:1 manifest correspondence |
 | `PM3-04` | `SCRUM-195` | `#86` | Ahmed | 5 | `Part B — DevOps/kubernetes-minikube.md` | `k8s/namespace.yaml`, `configmap.yaml`, `secret.example.yaml`, `postgres.yaml`, `k8s/services/*.yaml`, `docker-compose.yml` | Dry-run passed; `9/9` pods Running; scale/update/rollback verified |
 | `PM3-05` | `SCRUM-196` | `#90` | Mostafa | 5 | `Part B — DevOps/prometheus-grafana.md` + 4 screenshots | `k8s/monitoring/{namespace,blackbox-exporter,prometheus-config,prometheus-deployment,grafana}.yaml` | `13/13` targets `up`; `9`-panel dashboard; `AspirraServiceDown` live-tested |
-| `PM3-06` | `SCRUM-197` | `#87` | Ahmed | 3 | `Part B — DevOps/aws-ec2-deployment.md` | `.github/workflows/ci.yml` (`deploy-ec2`), `Jenkinsfile`, `docker-compose.prod.yml`, `devops/aws/provision-ec2.sh` | Gate & scripts implemented; live AWS run pending credentials |
+| `PM3-06` | `SCRUM-197` | `#87` | Ahmed | 3 | `Part B — DevOps/aws-ec2-deployment.md` | `.github/workflows/ci.yml` (`deploy-ec2`), `Jenkinsfile`, `docker-compose.prod.yml`, `devops/aws/provision-ec2.sh` | Run `49596238336` passed; manual approval + `8/8` EC2 `/health` 200 |
 | `PM3-07` | `SCRUM-198` | `#88` | Arwa | 3 | `Part C — Project Management/README.md` + 4 PNG charts | `generate_charts.py`, `docs/proposal/{08-C8,09-C9,10-C10}*.md` | Reconciled vs. Jira board `1` (`S1`: 46 SP, `S2`: 48 SP, `S3`: 48 SP) |
 | `PM3-08` | `SCRUM-199` | `#92` | Ahmed | 3 | `docs/PM3/README.md`, `report.md`, `report.pdf` | Consolidates Parts A–D + `docs/PM1/` + `docs/PM2/` artifacts | `audit_pdf.py`, `pdffonts`, page-by-page render inspection |
 | `PM3-09` | `SCRUM-200` | `#91` | Muhammed | 3 | `Part D — Traceability/README.md` | Full repo (`src/Services/`, `tests/`, `k8s/`, `devops/`, `.github/`, `Jenkinsfile`, `Aspirra.slnx`) | `301` verified paths (`0` broken, `0` empty cells) |
@@ -373,7 +373,7 @@ The complete Design → Code / Tests / Kubernetes / Monitoring / CI/CD / Jira ma
 ### D.3 Matrix Verification Results (`2026-12-15`)
 
 - **Path & cell audit (`Part D — Traceability/README.md`):** `301` explicit repository paths and `7` wildcard patterns verified on disk (`0` broken paths, `0` empty globs, `0` empty table cells).
-- **Test suite (`dotnet test Aspirra.slnx -c Release`):** `188 passed, 0 failed, 0 skipped` across all `8` test projects.
+- **Test suite (`dotnet test Aspirra.slnx -c Release`):** `190 passed, 0 failed, 0 skipped` across all `8` test projects.
 
 ---
 
@@ -381,11 +381,11 @@ The complete Design → Code / Tests / Kubernetes / Monitoring / CI/CD / Jira ma
 
 | Check | Outcome | Notes |
 | --- | --- | --- |
-| `dotnet test Aspirra.slnx -c Release` | **Passed (`188/188`)** | Verified locally across all 8 test projects (`0` failed, `0` skipped) |
+| `dotnet test Aspirra.slnx -c Release` | **Passed (`190/190`)** | Verified locally across all 8 test projects (`0` failed, `0` skipped) |
 | PlantUML UML 2.x rendering (`1.2026.10`) | **Passed** | Activity (`4607x4088`), Deployment (`2210x2992`), Container + 6 splits, 20 Components (`0` `C4_*` macros) |
 | Minikube `v1.39.0` (`Kubernetes v1.37.0`) | **Passed** | `9/9` pods Running, `8/8` `/health` `200`, scale `1→3→1`, update `:v1.0→:v1.1`, rollback `:v1.1→:v1.0` |
 | Prometheus & Grafana (`monitoring`) | **Passed** | `13/13` targets `up`, `9`-panel dashboard, `AspirraServiceDown` live-fired & auto-cleared |
-| AWS EC2 deployment (`PM3-06`) | **Code Ready / Live Pending** | `.github/workflows/ci.yml`, `Jenkinsfile`, `docker-compose.prod.yml`, `provision-ec2.sh` implemented; live run awaiting AWS credentials & GitHub `production` secrets |
+| AWS EC2 deployment (`PM3-06`) | **Passed** | Run `49596238336`: `sonar` Passed, `production` manual approval → `9/9` containers healthy, `8/8` `54.152.67.108:5011..5018/health` `200` |
 | Jira Sprint 3 (`id 72`) & Charts (`PM3-07`) | **Snapshot `2026-12-15`** | `48 SP` committed (`19 SP` In Progress, `0 SP` Done at snapshot; PM3 freeze `2026-12-18`, PM4 due `2026-12-19`) |
 | Traceability path audit (`PM3-09`) | **Passed (`301/301`)** | `0` broken paths, `0` empty table cells |
 | PDF & Visual Audit (`PM3-08`) | **Passed** | A4 portrait (`docs/PM3/report.pdf`), `audit_pdf.py` clean, `pdffonts` fallback-free, all pages visually inspected |
