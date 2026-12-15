@@ -152,6 +152,10 @@ jobs:
             context: ./src/Services/GoalPlannerService
           - service: habit-service
             context: ./src/Services/HabitService
+          - service: notification-service
+            context: ./src/Services/NotificationService
+          - service: skill-service
+            context: ./src/Services/SkillService
 
     steps:
       - name: Checkout repository
@@ -177,3 +181,77 @@ jobs:
           tags: |
             ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:latest
             ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ github.sha }}
+
+  deploy-ec2:
+    name: Deploy to AWS EC2 (Manual Approval)
+    needs: [test, sonar, docker]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy and verify on AWS EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          GHCR_ACTOR: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          missing=""
+          [ -z "$EC2_HOST" ] && missing="${missing} EC2_HOST"
+          [ -z "$EC2_USER" ] && missing="${missing} EC2_USER"
+          [ -z "$EC2_SSH_KEY" ] && missing="${missing} EC2_SSH_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required GitHub Secrets for EC2 deployment:${missing}. Configure EC2_HOST, EC2_USER, and EC2_SSH_KEY in Settings -> Environments -> production."
+            exit 1
+          fi
+
+          SSH_KEY_FILE="$(mktemp)"
+          trap 'rm -f "$SSH_KEY_FILE"' EXIT
+          printf '%s\n' "$EC2_SSH_KEY" > "$SSH_KEY_FILE"
+          chmod 600 "$SSH_KEY_FILE"
+
+          ssh -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            "${EC2_USER}@${EC2_HOST}" 'mkdir -p ~/aspirra'
+
+          scp -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            docker-compose.prod.yml "${EC2_USER}@${EC2_HOST}:~/aspirra/docker-compose.prod.yml"
+
+          # Pass GHCR token via stdin so credentials never appear in logs or command arguments.
+          printf '%s' "$GHCR_TOKEN" | ssh -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            "${EC2_USER}@${EC2_HOST}" "docker login ghcr.io -u '${GHCR_ACTOR}' --password-stdin >/dev/null 2>&1 || true"
+
+          ssh -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+            "${EC2_USER}@${EC2_HOST}" bash -s <<'EOF'
+          set -euo pipefail
+          cd ~/aspirra
+          docker compose -f docker-compose.prod.yml pull
+          docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+          for port in 5011 5012 5013 5014 5015 5016 5017 5018; do
+            ok=0
+            for attempt in $(seq 1 20); do
+              if curl -fsS --max-time 3 "http://127.0.0.1:${port}/health" >/dev/null; then
+                ok=1
+                break
+              fi
+              sleep 3
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "Health check failed on port ${port}" >&2
+              docker compose -f docker-compose.prod.yml ps >&2
+              exit 1
+            fi
+            echo "Service on port ${port} is healthy"
+          done
+          EOF

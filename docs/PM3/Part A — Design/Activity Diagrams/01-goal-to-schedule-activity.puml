@@ -1,0 +1,191 @@
+@startuml 01-goal-to-schedule-activity
+title Activity Diagram — Main Goal-to-Schedule Business Flow
+footer Aspirra (CSE454 PM3-01 #84) | Native UML 2.x Activity Diagram mapped to src/Services/
+
+<style>
+activityDiagram {
+  BackgroundColor #FFFFFF
+  FontName "Noto Sans"
+  FontSize 13
+  RoundCorner 8
+  activity {
+    BackgroundColor #F8FAFC
+    LineColor #334155
+    FontColor #0F172A
+    Padding 8
+  }
+  diamond {
+    BackgroundColor #EFF6FF
+    LineColor #1D4ED8
+    FontColor #0F172A
+  }
+  swimlane {
+    LineColor #94A3B8
+    TitleBackgroundColor #F1F5F9
+    TitleFontColor #0F172A
+    TitleFontStyle bold
+    TitleFontSize 14
+  }
+  arrow {
+    LineColor #334155
+    FontColor #1E293B
+    FontSize 11
+  }
+  .error {
+    BackgroundColor #FEF2F2
+    LineColor #B91C1C
+    FontColor #7F1D1D
+  }
+  .success {
+    BackgroundColor #ECFDF5
+    LineColor #047857
+    FontColor #064E3B
+  }
+  .fallback {
+    BackgroundColor #FFFBEB
+    LineColor #B45309
+    FontColor #78350F
+  }
+}
+</style>
+skinparam shadowing false
+
+|Student|
+start
+:1. Verify or create profile\n& weekly availability;
+
+|Student & Academic\nServices|
+:ProfilesController.GetProfile / CreateProfile\n(GET/POST /api/profiles/{studentId})\nStudentProfileService.GetProfileAsync /\nCreateProfileAsync;
+if (Profile valid?) then ([invalid: 400 / 409])
+  :Return 400 REQUIRED_FIELD /\nINVALID_TIME_SLOT or\n409 DUPLICATE_PROFILE; <<error>>
+  stop
+else ([200 OK / 201 Created])
+endif
+
+|Student|
+repeat
+  :2. Submit academic goal\n(Title, Description,\nTargetDate, Priority);
+  |Student & Academic\nServices|
+  :GoalsController.CreateGoal\n(POST /api/goals)\nGoalService.CreateGoalAsync;
+  if (Goal valid?\n[Title, Priority,\nTargetDate > today]) then ([invalid: 400])
+    :Throw GoalValidationException\n400 REQUIRED_FIELD /\nINVALID_DATE; <<error>>
+  else ([valid])
+    :Persist Goal (Status = Active)\nIGoalRepository.AddAsync\n-> 201 Created; <<success>>
+    break
+  endif
+repeat while (Fix & retry goal?) is ([yes])
+->[Goal Active];
+
+|Student|
+:3. Request AI study plan\n(POST /api/plans/generate);
+
+|GoalPlannerService|
+repeat
+  :PlansController.Generate\nGoalPlannerService.GeneratePlanAsync;
+  if (GoalText present?) then ([blank: 400])
+    :Return 400 REQUIRED_FIELD\n(no AI call, no save); <<error>>
+    stop
+  else ([present])
+  endif
+  |IAIProvider|
+  :4. GenerateAsync(goalText)\nProduce AiPlan\n(Milestones & Tasks);
+  |GoalPlannerService|
+  if (AI succeeded &\nMilestones > 0?) then ([throws or empty: 503])
+    :Return 503 AI_UNAVAILABLE\n(no PlanDraft persisted); <<error>>
+    if (Choose fallback?) then ([manual mode])
+      :Skip AI PlanDraft\n(manual fallback); <<fallback>>
+      break
+    else ([retry AI])
+    endif
+  elseif (IsValidAiPlan?\n[title, deadline,\nDurationHours > 0]) then ([invalid: 400])
+    :Return 400 PLAN_INVALID\n(no PlanDraft persisted); <<error>>
+  else ([valid AiPlan])
+    :5. Create PlanDraft (Draft)\nIPlanDraftRepository.AddAsync +\nSaveChangesAsync -> 201 Created; <<success>>
+    break
+  endif
+repeat while (Retry AI generation?) is ([yes])
+
+|Student|
+if (PlanDraft created?) then ([yes: AI draft])
+  repeat
+    :6. Student Review Gate\nInspect Draft Milestones & Tasks\n(Approval required before activation);
+    if (Approve plan?) then ([Approve])
+      |GoalPlannerService|
+      :7. PlansController.Approve\n(POST /api/plans/{draftId}/approve)\nGoalPlannerService.ApproveAsync;
+      if (Status == Approved?) then ([already Approved])
+        :Return 200 OK\n(idempotent; no save); <<success>>
+      else ([Status == Draft])
+        |Student & Academic\nServices|
+        :IGoalClient.GoalExistsAsync\n(GET /api/goals/{goalId});
+        if (Goal found?) then ([404 GOAL_NOT_FOUND])
+          |GoalPlannerService|
+          :Return 404 GOAL_NOT_FOUND\n(plan remains Draft); <<error>>
+          stop
+        else ([200 OK])
+          |GoalPlannerService|
+          :draft.Approve() (Draft -> Approved)\nSaveChangesAsync -> 200 OK; <<success>>
+        endif
+      endif
+      break
+    elseif (Edit or Reject?) then ([Request Edit])
+      |Student|
+      :Submit edited milestones / tasks\n(PUT /api/plans/{draftId});
+      |GoalPlannerService|
+      :PlansController.Update\nGoalPlannerService.UpdateDraftAsync;
+      if (Draft exists &\nDraft & valid?) then ([valid])
+        :Replace Milestones & Tasks\nSaveChangesAsync -> 200 OK;
+      else ([404 / 409 / 400])
+        :Return error\n(draft unchanged); <<error>>
+      endif
+    else ([Reject / Discard])
+      |GoalPlannerService|
+      :PlansController.Discard\n(POST /api/plans/{draftId}/discard)\nDiscardAsync -> Remove + Save (204); <<error>>
+      stop
+    endif
+    |Student|
+  repeat while (Continue reviewing?) is ([after edit])
+else ([no: manual])
+  :Proceed manually\n(skip AI PlanDraft); <<fallback>>
+endif
+
+|Milestone Services\n(Course / Assessment / Habit / Skill)|
+fork
+  :8a. Course progress\nCoursesController.AddCourse /\nGetCourseProgress\n(POST /api/courses,\nGET .../progress)\n-> HttpAssessmentClient;
+  :8b. Assignments & exams\nAssignmentsController\n(POST /api/assignments,\nPATCH .../status)\nExamsController\n(POST /api/exams, .../reminder);
+fork again
+  :9. Habit linking & streak\nHabitsController.CreateHabit\n(POST /api/habits)\nHabitsController.LinkToGoal\n(POST .../link-goal);
+  :Complete habit & streak\nHabitsController.CompleteHabit\n(POST /api/habits/{id}/complete)\n-> HabitLog (same-day idempotent);
+fork again
+  :10. Skill milestone\nSkillsController.AddSkill\n(POST /api/skills)\nSkillService.AddSkillAsync\nValidate Type & Level (1..5)\nDuplicate check -> skill.Activate()\n(New -> Active);
+end fork
+
+|NotificationService|
+:11. Dispatch deadline reminders\nNotificationsController.SendDeadlineReminders\n(POST /api/notifications/deadline-reminders)\n-> HttpAssessmentClient (GET /api/assessments);
+if (Open deadlines\nwithin 1..30 days?) then ([none])
+  :Return 200 OK\n(empty list, no save);
+else ([deadlines found])
+  :Create Notification (Pending)\nSend via IEmailGateway.SendAsync;
+  if (Email send\nsucceeded?) then ([yes])
+    :notification.MarkSent()\n(Pending -> Sent)\nSaveChangesAsync -> 200 OK; <<success>>
+  else ([gateway error])
+    :notification.MarkFailed()\n(Pending -> Failed)\nSaveChangesAsync; <<error>>
+    if (Retry failed?) then ([POST .../retry])
+      :NotificationsController.Retry\n-> RetryAsync -> Sent (200 OK)\nor Failed (502 SEND_FAILED);
+    else ([skip])
+    endif
+  endif
+endif
+
+|Student|
+:12. Complete academic goal\n(POST /api/goals/{goalId}/complete);
+|Student & Academic\nServices|
+:GoalsController.CompleteGoal\nGoalService.CompleteGoalAsync;
+if (Goal found &\nStatus != Archived?) then ([404 / 400 INVALID_TRANSITION])
+  :Return 404 NOT_FOUND or\n400 INVALID_TRANSITION; <<error>>
+  stop
+else ([Active or Completed (idempotent)])
+  :goal.Complete() (Status = Completed,\nset CompletionDate)\nUpdateAsync -> 200 OK; <<success>>
+  stop
+endif
+
+@enduml

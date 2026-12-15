@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: aspirra
+  labels:
+    app: notification-service
+    app.kubernetes.io/part-of: aspirra
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+        app.kubernetes.io/part-of: aspirra
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: notification-service
+          image: aspirra/notification-service:v1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: aspirra-config
+                  key: ASPNETCORE_ENVIRONMENT
+            - name: ConnectionStrings__Default
+              valueFrom:
+                secretKeyRef:
+                  name: aspirra-secrets
+                  key: ConnectionStrings__Default
+            - name: Services__AssessmentService
+              valueFrom:
+                configMapKeyRef:
+                  name: aspirra-config
+                  key: Services__AssessmentService
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 4
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+              ephemeral-storage: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+              ephemeral-storage: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+  namespace: aspirra
+  labels:
+    app: notification-service
+    app.kubernetes.io/part-of: aspirra
+spec:
+  type: ClusterIP
+  selector:
+    app: notification-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

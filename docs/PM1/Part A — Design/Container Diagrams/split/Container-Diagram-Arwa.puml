@@ -39,7 +39,7 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 1: Container Diagram — Owner: Arwa Mohey Hamdy (ArwaMohey)\nFR-09 Career, FR-10 Skill, FR-11 Portfolio, FR-12 Job Preparation
+title Level 1: Container Diagram — Owner: Arwa Mohey Hamdy (ArwaMohey) — PM3\nFR-09 Career, FR-10 Skill, FR-11 Portfolio, FR-12 Job Preparation
 
 actor "Student" as student
 
@@ -48,7 +48,7 @@ interface "ISkill" as ext_iskill
 interface "IPortfolio" as ext_iportf
 interface "IJobPrep" as ext_ijobprep
 
-component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
+component "<<system>>\nAspirra (Modular Monolith · K8s / Docker)" as aspirra {
   portin " " as p_career
   portin " " as p_skill
   portin " " as p_portf
@@ -59,16 +59,17 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   portout " " as p_db_skill
   portout " " as p_db_portf
   portout " " as p_db_jobprep
+  portout " " as p_health
 
   package "Owner: Arwa Mohey Hamdy" {
-    component "Career Service\n(FR-09)" as careerSvc <<service>>
-    component "Skill Service\n(FR-10)" as skillSvc <<service>>
-    component "Portfolio Service\n(FR-11)" as portfolioSvc <<service>>
-    component "Job Preparation Service\n(FR-12)" as jobPrepSvc <<service>>
+    component "Career Service\n(FR-09) [Planned]" as careerSvc <<service>>
+    component "Skill Service\n(FR-10) [.NET 10 · /health]" as skillSvc <<service>> #ECFDF5
+    component "Portfolio Service\n(FR-11) [Planned]" as portfolioSvc <<service>>
+    component "Job Preparation Service\n(FR-12) [Planned]" as jobPrepSvc <<service>>
   }
 
   package "Peer Services (Providers)" {
-    component "Student Service\n(FR-01)" as studentSvc <<dependency>>
+    component "Student Service\n(FR-01) [.NET 10]" as studentSvc <<dependency>> #ECFDF5
   }
 
   p_career -- careerSvc
@@ -86,10 +87,13 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   skillSvc -- p_db_skill
   portfolioSvc -- p_db_portf
   jobPrepSvc -- p_db_jobprep
+
+  skillSvc -- p_health
 }
 
 component "AI Provider\n(External LLM API)" as aiProvider <<external>>
 database "Aspirra Database\n(PostgreSQL 16)\nSchemas: career, skill,\nportfolio, job_preparation" as sharedDb <<database>>
+component "Prometheus & Grafana\n(Metrics, /health & Alerts)" as observability <<external>>
 
 ext_icareer -- p_career
 ext_iskill -- p_skill
@@ -106,11 +110,12 @@ p_db_career -(0- sharedDb : ICareerDB
 p_db_skill -(0- sharedDb : ISkillDB
 p_db_portf -(0- sharedDb : IPortfolioDB
 p_db_jobprep -(0- sharedDb : IJobPrepDB
+p_health -0)- observability : IHealthCheck / /metrics
 
 legend bottom
   |= Symbol |= UML Meaning |
   | Square on boundary | Boundary port (portin / portout) |
   | Ball-and-socket -(0- | Assembly connector (requiring -> providing) |
-  | <<service>> / <<dependency>> | Owned service / peer service provider |
+  | <<service>> / <<dependency>> | Owned service / peer service (green = implemented .NET 10) |
 endlegend
 @enduml

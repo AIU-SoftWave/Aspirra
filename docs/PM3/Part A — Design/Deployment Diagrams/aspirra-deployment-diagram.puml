@@ -1,0 +1,281 @@
+@startuml
+top to bottom direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 10
+skinparam nodesep 16
+skinparam ranksep 26
+skinparam padding 4
+
+skinparam port {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A8A
+}
+
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  BackgroundColor<<Kubernetes Cluster>> #F8FAFC
+  BorderColor<<Kubernetes Cluster>> #1E3A8A
+  BackgroundColor<<Namespace>> #FFFFFF
+  BorderColor<<Namespace>> #64748B
+  BackgroundColor<<Deployment>> #EFF6FF
+  BorderColor<<Deployment>> #1D4ED8
+  BackgroundColor<<Cloud Host>> #F8FAFC
+  BorderColor<<Cloud Host>> #0F766E
+  BackgroundColor<<Execution Environment>> #F0FDFA
+  BorderColor<<Execution Environment>> #0F766E
+  BackgroundColor<<CI/CD Runner>> #F1F5F9
+  BorderColor<<CI/CD Runner>> #475569
+  BackgroundColor<<Container Registry>> #F1F5F9
+  BorderColor<<Container Registry>> #475569
+}
+
+skinparam component {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+  BackgroundColor<<Service>> #DBEAFE
+  BorderColor<<Service>> #1E3A8A
+  BackgroundColor<<Deployment>> #EFF6FF
+  BorderColor<<Deployment>> #1D4ED8
+  BackgroundColor<<Container>> #FFFFFF
+  BorderColor<<Container>> #0F766E
+}
+
+skinparam artifact {
+  BackgroundColor #FEFCE8
+  BorderColor #A16207
+  BackgroundColor<<ConfigMap>> #F0FDF4
+  BorderColor<<ConfigMap>> #15803D
+  BackgroundColor<<Secret>> #FEF2F2
+  BorderColor<<Secret>> #B91C1C
+  BackgroundColor<<PVC>> #F1F5F9
+  BorderColor<<PVC>> #334155
+  BackgroundColor<<Workflow>> #FFFFFF
+  BorderColor<<Workflow>> #475569
+  BackgroundColor<<Container Image>> #EFF6FF
+  BorderColor<<Container Image>> #2563EB
+  BackgroundColor<<Volume>> #F1F5F9
+  BorderColor<<Volume>> #0F766E
+}
+
+skinparam database {
+  BackgroundColor #F1F5F9
+  BorderColor #334155
+}
+
+skinparam actor {
+  BackgroundColor #DBEAFE
+  BorderColor #1E3A8A
+}
+
+title Aspirra — UML 2.x Deployment Diagram (Minikube Kubernetes Cluster, CI/CD & AWS EC2)
+
+' ============================================================================
+' DEVELOPER / OPERATOR
+' ============================================================================
+actor "Developer / Operator" as dev
+
+' ============================================================================
+' LEFT: CI/CD PIPELINE, GHCR & AWS EC2 PRODUCTION HOST
+' ============================================================================
+node "GitHub Actions (ubuntu-latest)" <<CI/CD Runner>> as gha {
+  artifact ".github/workflows/ci.yml\nRestore, Build & Test Aspirra.slnx\nSonarCloud (AIU-SoftWave_Aspirra)\nDocker Buildx Matrix" <<Workflow>> as ci_wf
+}
+
+node "GitHub Container Registry (ghcr.io)" <<Container Registry>> as ghcr {
+  artifact "ghcr.io/aiu-softwave/aspirra/*\n:latest & :<sha>" <<Container Image>> as ghcr_imgs
+}
+
+node "AWS EC2 Host (t3.micro)\nSecurity Group: TCP 22, 80, 5011-5018" <<Cloud Host>> as ec2 {
+  node "Docker Engine & Compose v2\ndocker-compose.prod.yml (aspirra-network)" <<Execution Environment>> as ec2_docker {
+    ' Row 1 (4 containers)
+    component "student-service\n5011:8080" <<Container>> as ec2_student
+    component "goal-planner-service\n5015:8080" <<Container>> as ec2_goal
+    component "course-service\n5013:8080" <<Container>> as ec2_course
+    component "notification-service\n5017:8080" <<Container>> as ec2_notif
+    ' Row 2 (4 containers)
+    component "habit-service\n5016:8080" <<Container>> as ec2_habit
+    component "academic-service\n5012:8080" <<Container>> as ec2_academic
+    component "assessment-service\n5014:8080" <<Container>> as ec2_assess
+    component "skill-service\n5018:8080" <<Container>> as ec2_skill
+    ' DB & Volume
+    database "aspirra-db\npostgres:16 (:5432)" as ec2_db
+    artifact "aspirra_db_data" <<Volume>> as ec2_vol
+  }
+}
+
+' ============================================================================
+' RIGHT: MINIKUBE KUBERNETES CLUSTER
+' ============================================================================
+node "Minikube Cluster (v1.39.0 / Kubernetes v1.37.0)\ndocker driver, containerd 2.3.4, 2 vCPU / 1900 MiB RAM" <<Kubernetes Cluster>> as k8s {
+
+  node "namespace: monitoring" <<Namespace>> as ns_mon {
+    component "grafana\ngrafana/grafana:11.3.1\nNodePort :3000 -> :30300" <<Deployment>> as grafana
+    component "prometheus\nprom/prometheus:v2.55.1\nNodePort :9090 -> :30090\nAlert: AspirraServiceDown" <<Deployment>> as prom
+    component "blackbox-exporter\nprom/blackbox-exporter:v0.25.0\nClusterIP :9115 (http_2xx)" <<Deployment>> as bb
+  }
+
+  node "namespace: aspirra" <<Namespace>> as ns_aspirra {
+    port "port-forward :8080" as k8s_in
+    port "metrics :8080" as k8s_mon
+
+    ' Shared ConfigMap & Secret (Secret on left above student-service, ConfigMap on right above goal/course/notif)
+    artifact "aspirra-secrets (Opaque)\nPOSTGRES_USER | POSTGRES_PASSWORD\nConnectionStrings__Default" <<Secret>> as sec
+    artifact "aspirra-config\nASPNETCORE_ENVIRONMENT=Development\nPOSTGRES_DB=aspirra\nServices__AcademicService=http://academic-service:8080\nServices__AssessmentService=http://assessment-service:8080" <<ConfigMap>> as cfg
+
+    ' Row 1 Services (4 services: standalone + cross-service consumers)
+    component "student-service\nClusterIP :8080" <<Service>> as svc_student
+    node "student-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_student {
+      artifact "aspirra/student-service:v1.0" <<Container Image>> as img_student
+    }
+
+    component "goal-planner-service\nClusterIP :8080" <<Service>> as svc_goal
+    node "goal-planner-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_goal {
+      artifact "aspirra/goal-planner-service:v1.0" <<Container Image>> as img_goal
+    }
+
+    component "course-service\nClusterIP :8080" <<Service>> as svc_course
+    node "course-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_course {
+      artifact "aspirra/course-service:v1.0" <<Container Image>> as img_course
+    }
+
+    component "notification-service\nClusterIP :8080" <<Service>> as svc_notif
+    node "notification-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_notif {
+      artifact "aspirra/notification-service:v1.0" <<Container Image>> as img_notif
+    }
+
+    ' Row 2 Services (4 services: providers + standalone)
+    component "habit-service\nClusterIP :8080" <<Service>> as svc_habit
+    node "habit-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_habit {
+      artifact "aspirra/habit-service:v1.0" <<Container Image>> as img_habit
+    }
+
+    component "academic-service\nClusterIP :8080" <<Service>> as svc_academic
+    node "academic-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_academic {
+      artifact "aspirra/academic-service:v1.0" <<Container Image>> as img_academic
+    }
+
+    component "assessment-service\nClusterIP :8080" <<Service>> as svc_assess
+    node "assessment-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_assess {
+      artifact "aspirra/assessment-service:v1.0" <<Container Image>> as img_assess
+    }
+
+    component "skill-service\nClusterIP :8080" <<Service>> as svc_skill
+    node "skill-service\nreplicas: 1 | GET /health :8080 (10s/20s)\n50m/64Mi - 250m/256Mi" <<Deployment>> as dep_skill {
+      artifact "aspirra/skill-service:v1.0" <<Container Image>> as img_skill
+    }
+
+    ' Row 3: PostgreSQL Database Tier
+    component "aspirra-db\nClusterIP :5432" <<Service>> as svc_db
+    node "aspirra-db\nreplicas: 1 | strategy: Recreate\npostgres:16 (:5432) | exec pg_isready (5s/15s)\n100m/128Mi - 500m/384Mi" <<Deployment>> as dep_db {
+      database "aspirra\nPostgreSQL 16 (8 schemas:\nstudent, academic, course,\nassessment, goal_planner,\nhabit, notification, skill)" as pg_db
+    }
+    artifact "aspirra-db-pvc\nReadWriteOnce, 1Gi\n/var/lib/postgresql/data" <<PVC>> as pvc
+  }
+}
+
+' ============================================================================
+' RELATIONSHIPS & CLEAN GRID ORDERING
+' ============================================================================
+' CI/CD -> GHCR -> AWS EC2
+dev --> ci_wf : git push (main / develop)
+ci_wf --> ghcr_imgs : docker push
+ghcr_imgs --> ec2_docker : manual approval + SSH\ndocker compose pull & up -d
+
+ec2_student -[hidden]right- ec2_goal
+ec2_goal -[hidden]right- ec2_course
+ec2_course -[hidden]right- ec2_notif
+
+ec2_habit -[hidden]right- ec2_academic
+ec2_academic -[hidden]right- ec2_assess
+ec2_assess -[hidden]right- ec2_skill
+
+ec2_student -[hidden]down- ec2_habit
+ec2_notif -[hidden]down- ec2_skill
+
+ec2_goal ..> ec2_academic : HTTP :8080
+ec2_course ..> ec2_assess : HTTP :8080
+ec2_notif ..> ec2_assess : HTTP :8080
+
+ec2_habit --> ec2_db : TCP 5432
+ec2_academic --> ec2_db : TCP 5432
+ec2_assess --> ec2_db : TCP 5432
+ec2_skill --> ec2_db : TCP 5432
+ec2_db -right- ec2_vol : mounts
+
+' Developer -> Minikube
+dev --> k8s_in : kubectl apply & port-forward\nminikube image load (:v1.0)
+k8s_in --> svc_student
+
+' Monitoring -> aspirra
+grafana --> prom : PromQL (:9090)
+prom ..> bb : scrapes :9115
+bb ..> k8s_mon : probes :8080 /health
+prom ..> k8s_mon : cAdvisor / K8s API
+k8s_mon -[hidden]down- svc_notif
+
+' Secret (left) & ConfigMap (right) top row inside aspirra
+sec -[hidden]right- cfg
+sec -[hidden]down- svc_student
+cfg -[hidden]down- svc_course
+
+' Services Row 1 (4 services)
+svc_student -[hidden]right- svc_goal
+svc_goal -[hidden]right- svc_course
+svc_course -[hidden]right- svc_notif
+
+svc_student --> dep_student : :8080
+svc_goal --> dep_goal : :8080
+svc_course --> dep_course : :8080
+svc_notif --> dep_notif : :8080
+
+' Row 1 -> Row 2 alignment (4 services in Row 2)
+dep_student -[hidden]down- svc_habit
+dep_goal ..> svc_academic : Services__AcademicService\nhttp://academic-service:8080
+dep_course ..> svc_assess : Services__AssessmentService\nhttp://assessment-service:8080
+dep_notif ..> svc_assess : Services__AssessmentService\nhttp://assessment-service:8080
+dep_notif -[hidden]down- svc_skill
+
+svc_habit -[hidden]right- svc_academic
+svc_academic -[hidden]right- svc_assess
+svc_assess -[hidden]right- svc_skill
+
+svc_habit --> dep_habit : :8080
+svc_academic --> dep_academic : :8080
+svc_assess --> dep_assess : :8080
+svc_skill --> dep_skill : :8080
+
+' ConfigMap & Secret bindings
+cfg ..> dep_goal : env
+cfg ..> dep_course : env
+cfg ..> dep_notif : env
+sec ..> dep_student : ConnectionStrings__Default
+
+' Database connections (Row 2 -> Row 3)
+dep_habit --> svc_db : TCP 5432
+dep_academic --> svc_db : TCP 5432
+dep_assess --> svc_db : TCP 5432
+dep_skill --> svc_db : TCP 5432
+svc_db --> dep_db : targetPort 5432
+dep_db -right- pvc : mounts
+
+' ConfigMap & Secret -> DB
+sec ..> dep_db : POSTGRES_USER\n& PASSWORD
+cfg ..> dep_db : POSTGRES_DB
+
+legend bottom
+  |= Stereotype |= Role in Architecture |
+  | <<CI/CD Runner>> / <<Container Registry>> | GitHub Actions (.github/workflows/ci.yml) builds, tests, scans & pushes to GHCR |
+  | <<Cloud Host>> / <<Execution Environment>> | AWS EC2 t3.micro running Docker Compose v2 (docker-compose.prod.yml, ports 5011-5018) |
+  | <<Kubernetes Cluster>> / <<Namespace>> | Minikube v1.39.0 (K8s v1.37.0) isolating aspirra and monitoring namespaces |
+  | <<Deployment>> / <<Service>> | Pod controller (readiness/liveness probes + resource limits) fronted by ClusterIP DNS |
+  | <<ConfigMap>> / <<Secret>> / <<PVC>> | Non-sensitive config (aspirra-config), Opaque credentials (aspirra-secrets), 1Gi RWO storage |
+endlegend
+@enduml

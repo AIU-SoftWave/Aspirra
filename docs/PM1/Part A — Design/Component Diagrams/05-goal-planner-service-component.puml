@@ -32,25 +32,33 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Goal Planner Service (FR-05) | Owner: Yomna Mohamed Fekry
+title Level 2: Component Diagram - Goal Planner Service (FR-05) | Owner: Yomna Mohamed Fekry (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "IGoalPlanner" as p_igplan
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nGoal Planner Service" as goalPlannerContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nGoal Planner Service (.NET 10)" as goalPlannerContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_goal
   portout " " as port_ai
   portout " " as port_db
 
   component "PlansController\n(/api/plans)" as ctrl
+  component "HealthController\n(/health)" as healthCtrl
   component "GoalPlannerService" as svc
   component "HttpGoalClient" as goalClient
   component "MockAIProvider\n(AI Adapter)" as aiAdapter
   component "PlanDraftRepository" as repo
   component "GoalPlannerDbContext" as dbctx
 
+  ctrl -[hidden]right- healthCtrl
   port_in -- ctrl
+  port_health -- healthCtrl
   ctrl -(0- svc : IGoalPlanner
   svc -(0- goalClient : IGoalClient
   svc -(0- aiAdapter : IAIProvider
@@ -62,12 +70,15 @@ component "<<container>>\nGoal Planner Service" as goalPlannerContainer {
   dbctx -- port_db
 }
 
-component "Academic Service" as academicSvc <<service>>
+component "Academic Service\n[.NET 10]" as academicSvc <<service>>
 component "AI Provider\n(External LLM API)" as aiProvider <<external>>
 database "Aspirra DB\n(goal_planner schema:\nPlanDrafts, Milestones, PlanTasks)" as db <<database>>
 
 student --( p_igplan
 p_igplan -- port_in
+
+k8sProm --( p_ihealth
+p_ihealth -- port_health
 
 port_goal -(0- academicSvc : IGoal
 port_ai -(0- aiProvider : IAIProvider

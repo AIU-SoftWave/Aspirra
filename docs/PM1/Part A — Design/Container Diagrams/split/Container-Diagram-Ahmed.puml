@@ -15,6 +15,7 @@ skinparam actor {
   BackgroundColor #DBEAFE
   BorderColor #1E3A8A
 }
+skinparam packageStyle rectangle
 skinparam package {
   BackgroundColor #F8FAFC
   BorderColor #94A3B8
@@ -25,6 +26,8 @@ skinparam component {
   BorderColor #1D4ED8
   BackgroundColor<<service>> #FFFFFF
   BorderColor<<service>> #2563EB
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
 }
 skinparam interface {
   BackgroundColor #FFFFFF
@@ -35,7 +38,7 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 1: Container Diagram — Owner: Ahmed Mohamed Ahmed (AbooSalh)\nFR-01 Student, FR-02 Academic, FR-03 Course, FR-04 Assessment
+title Level 1: Container Diagram — Owner: Ahmed Mohamed Ahmed (AbooSalh) — PM3\nFR-01 Student, FR-02 Academic, FR-03 Course, FR-04 Assessment
 
 actor "Student" as student
 
@@ -44,7 +47,7 @@ interface "IGoal" as ext_igoal
 interface "ICourse" as ext_icourse
 interface "IAssessment" as ext_iassess
 
-component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
+component "<<system>> Aspirra (Modular Monolith · K8s / Docker)" as aspirra {
   portin " " as p_student
   portin " " as p_goal
   portin " " as p_course
@@ -54,12 +57,13 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   portout " " as p_db_academic
   portout " " as p_db_course
   portout " " as p_db_assess
+  portout " " as p_health
 
-  package "Owner: Ahmed Mohamed Ahmed" {
-    component "Student Service\n(FR-01)" as studentSvc <<service>>
-    component "Academic Service\n(FR-02)" as academicSvc <<service>>
-    component "Course Service\n(FR-03)" as courseSvc <<service>>
-    component "Assessment Service\n(FR-04)" as assessmentSvc <<service>>
+  package "Owner: Ahmed Mohamed Ahmed" as owner_ahmed {
+    component "Student Service\n(FR-01) [.NET 10 · /health]" as studentSvc <<service>> #ECFDF5
+    component "Academic Service\n(FR-02) [.NET 10 · /health]" as academicSvc <<service>> #ECFDF5
+    component "Course Service\n(FR-03) [.NET 10 · /health]" as courseSvc <<service>> #ECFDF5
+    component "Assessment Service\n(FR-04) [.NET 10 · /health]" as assessmentSvc <<service>> #ECFDF5
   }
 
   p_student -- studentSvc
@@ -73,9 +77,12 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   academicSvc -- p_db_academic
   courseSvc -- p_db_course
   assessmentSvc -- p_db_assess
+
+  owner_ahmed -- p_health
 }
 
 database "Aspirra Database\n(PostgreSQL 16)\nSchemas: student, academic,\ncourse, assessment" as sharedDb <<database>>
+component "Prometheus & Grafana\n(Metrics, /health & Alerts)" as observability <<external>>
 
 ext_istudent -- p_student
 ext_igoal -- p_goal
@@ -91,9 +98,11 @@ p_db_student -(0- sharedDb : IStudentDB
 p_db_academic -(0- sharedDb : IAcademicDB
 p_db_course -(0- sharedDb : ICourseDB
 p_db_assess -(0- sharedDb : IAssessmentDB
+p_health -0)- observability : IHealthCheck / /metrics
 
 legend bottom
   |= Symbol |= UML Meaning |
+  | <<service>> (green tint) | Implemented .NET 10 service (EF Core + /health) |
   | Square on boundary | Boundary port (portin / portout) |
   | Lollipop O / Socket ( | Provided / required interface |
   | Ball-and-socket -(0- | Assembly connector (requiring -> providing) |

@@ -39,7 +39,7 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 1: Container Diagram — Owner: Mostafa Khamis Abozead (Mostafa-abozead)\nFR-13 Habit, FR-14 Analytics, FR-15 Prediction, FR-16 AI Coach
+title Level 1: Container Diagram — Owner: Mostafa Khamis Abozead (Mostafa-abozead) — PM3\nFR-13 Habit, FR-14 Analytics, FR-15 Prediction, FR-16 AI Coach
 
 actor "Student" as student
 
@@ -48,7 +48,7 @@ interface "IAnalytics" as ext_ianalytics
 interface "IPrediction" as ext_ipred
 interface "ICoach" as ext_icoach
 
-component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
+component "<<system>>\nAspirra (Modular Monolith · K8s / Docker)" as aspirra {
   portin " " as p_habit
   portin " " as p_analytics
   portin " " as p_pred
@@ -59,18 +59,19 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   portout " " as p_db_analytics
   portout " " as p_db_pred
   portout " " as p_db_coach
+  portout " " as p_health
 
   package "Owner: Mostafa Khamis Abozead" {
-    component "Habit Service\n(FR-13)" as habitSvc <<service>>
-    component "Analytics Service\n(FR-14)" as analyticsSvc <<service>>
-    component "Prediction Service\n(FR-15)" as predictionSvc <<service>>
-    component "AI Coach Service\n(FR-16)" as aiCoachSvc <<service>>
+    component "Habit Service\n(FR-13) [.NET 10 · /health]" as habitSvc <<service>> #ECFDF5
+    component "Analytics Service\n(FR-14) [Planned]" as analyticsSvc <<service>>
+    component "Prediction Service\n(FR-15) [Planned]" as predictionSvc <<service>>
+    component "AI Coach Service\n(FR-16) [Planned]" as aiCoachSvc <<service>>
   }
 
   package "Peer Services (Providers)" {
-    component "Student Service\n(FR-01)" as studentSvc <<dependency>>
-    component "Academic Service\n(FR-02)" as academicSvc <<dependency>>
-    component "Scheduling Service\n(FR-07)" as schedulingSvc <<dependency>>
+    component "Student Service\n(FR-01) [.NET 10]" as studentSvc <<dependency>> #ECFDF5
+    component "Academic Service\n(FR-02) [.NET 10]" as academicSvc <<dependency>> #ECFDF5
+    component "Scheduling Service\n(FR-07) [Planned]" as schedulingSvc <<dependency>>
   }
 
   p_habit -- habitSvc
@@ -91,10 +92,13 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   analyticsSvc -- p_db_analytics
   predictionSvc -- p_db_pred
   aiCoachSvc -- p_db_coach
+
+  habitSvc -- p_health
 }
 
 component "AI Provider\n(External LLM API)" as aiProvider <<external>>
 database "Aspirra Database\n(PostgreSQL 16)\nSchemas: habit, analytics,\nprediction, ai_coach" as sharedDb <<database>>
+component "Prometheus & Grafana\n(Metrics, /health & Alerts)" as observability <<external>>
 
 ext_ihabit -- p_habit
 ext_ianalytics -- p_analytics
@@ -111,11 +115,12 @@ p_db_habit -(0- sharedDb : IHabitDB
 p_db_analytics -(0- sharedDb : IAnalyticsDB
 p_db_pred -(0- sharedDb : IPredictionDB
 p_db_coach -(0- sharedDb : IAICoachDB
+p_health -0)- observability : IHealthCheck / /metrics
 
 legend bottom
   |= Symbol |= UML Meaning |
   | Square on boundary | Boundary port (portin / portout) |
   | Ball-and-socket -(0- | Assembly connector (requiring -> providing) |
-  | <<service>> / <<dependency>> | Owned service / peer service provider |
+  | <<service>> / <<dependency>> | Owned service / peer service (green = implemented .NET 10) |
 endlegend
 @enduml
