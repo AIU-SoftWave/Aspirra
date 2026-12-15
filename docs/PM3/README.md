@@ -18,7 +18,7 @@ This directory contains the CSE454 Project Milestone 3 (PM3) deliverable set for
 | Jira sprint | Sprint 3 (`id 72`, `2026-11-29` → `2026-12-19`, Active) |
 | GitHub parent | `#93` |
 | GitHub sub-issues | `#84`–`#92` (`9 / 9` deliverables implemented on `feature/pm3-design-devops` + `feature/92-pm3-08-report-pdf`) |
-| Test verification | `dotnet test Aspirra.slnx -c Release`: **188 passed, 0 failed, 0 skipped** across 8 test projects |
+| Test verification | `dotnet test Aspirra.slnx -c Release`: **190 passed, 0 failed, 0 skipped** across 8 test projects |
 | Traceability audit | `301` verified repository paths, `0` broken paths, `0` empty matrix cells |
 | Live AWS EC2 note | CI/CD pipelines, `docker-compose.prod.yml`, and `provision-ec2.sh` implemented; live EC2 run pending AWS credentials & GitHub `production` secrets |
 
@@ -74,7 +74,7 @@ This directory contains the CSE454 Project Milestone 3 (PM3) deliverable set for
 
 | Check | Result |
 | --- | --- |
-| Unit & Moq tests (`dotnet test Aspirra.slnx -c Release`) | **188 passed, 0 failed, 0 skipped** (`Student`: 14, `Academic`: 37, `Course`: 10, `Assessment`: 11, `GoalPlanner`: 25, `Habit`: 24, `Skill`: 30, `Notification`: 37) |
+| Unit & Moq tests (`dotnet test Aspirra.slnx -c Release`) | **190 passed, 0 failed, 0 skipped** (`Student`: 14, `Academic`: 37, `Course`: 11, `Assessment`: 11, `GoalPlanner`: 26, `Habit`: 24, `Skill`: 30, `Notification`: 37) |
 | Architecture invariants (`PM3-02`) | `20` services, `20` isolated PostgreSQL schemas, `36` cross-service/external dependencies (`31` internal + `4` `IAIProvider` + `1` `IEmailGateway`), `0` `C4_*` macros |
 | Kubernetes & Minikube (`PM3-04`) | `kubectl apply --dry-run=client -f k8s/ -R` passed; `9/9` pods `1/1 Running`; `8/8` `GET /health` `200`; `academic-service` scale `1→3→1`, update `:v1.0→:v1.1`, rollback `:v1.1→:v1.0` passed |
 | Prometheus & Grafana (`PM3-05`) | `13/13` scrape targets `health=up`; Grafana `11.3.1` `9`-panel dashboard healthy (`537 MiB`); `AspirraServiceDown` live-fired on `skill-service` `replicas=0` and auto-cleared on restore |

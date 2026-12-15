@@ -46,7 +46,7 @@ Students rarely struggle from lack of ability—they struggle because deadlines 
 
 ### Architecture Style
 
-Aspirra is designed around **20 logical service boundaries** (each mapping 1:1 to a high-level functional requirement `FR-01`–`FR-20`), with **isolated PostgreSQL 16 schemas per service** and explicit provided/required interfaces (`Interfaces.md`). Across Sprints 1–3, **8 services are implemented end-to-end in `.NET 10`**, containerized, unit/integration-tested (`188/188` passing tests), deployed via Docker Compose and Kubernetes (Minikube), monitored with Prometheus and Grafana, and wired through CI/CD to AWS EC2; the remaining **12 services** carry complete UML 2.x Component, Class, ERD, and Dockerfile stubs.
+Aspirra is designed around **20 logical service boundaries** (each mapping 1:1 to a high-level functional requirement `FR-01`–`FR-20`), with **isolated PostgreSQL 16 schemas per service** and explicit provided/required interfaces (`Interfaces.md`). Across Sprints 1–3, **8 services are implemented end-to-end in `.NET 10`**, containerized, unit/integration-tested (`190/190` passing tests), deployed via Docker Compose and Kubernetes (Minikube), monitored with Prometheus and Grafana, and wired through CI/CD to AWS EC2; the remaining **12 services** carry complete UML 2.x Component, Class, ERD, and Dockerfile stubs.
 
 ---
 
@@ -125,7 +125,7 @@ Maps the Minikube cluster (`aspirra` and `monitoring` namespaces, `aspirra-db` w
 | --- | --- | --- |
 | **Backend Services** | `.NET 10`, ASP.NET Core Web API (C#) | 8 implemented REST microservices + OpenAPI (`/openapi/v1.json`) & Scalar (`/scalar/v1`) |
 | **Database & ORM** | `PostgreSQL 16`, Entity Framework Core 10 (`Npgsql`) | Schema-per-service data isolation (`student`, `academic`, `course`, `assessment`, `goal_planner`, `habit`, `notification`, `skill`) with auto-migrations |
-| **Testing & Mocking** | `xUnit`, `Moq 4.20.72`, `coverlet.collector 6.0.4`, `JunitXml.TestLogger 6.1.0` | **188/188 passing tests** across 8 test projects + OpenCover XML & JUnit XML reports |
+| **Testing & Mocking** | `xUnit`, `Moq 4.20.72`, `coverlet.collector 6.0.4`, `JunitXml.TestLogger 6.1.0` | **190/190 passing tests** across 8 test projects + OpenCover XML & JUnit XML reports |
 | **Code Quality** | `SonarCloud` (`dotnet-sonarscanner` `12.1.0`) | Automated quality gate (`AIU-SoftWave_Aspirra`, org `aboosalh`, `sonar.qualitygate.wait=true`) |
 | **Containers** | `Docker` (multi-stage `.NET 10` images) & `Docker Compose` | Local dev (`docker-compose.yml`) and production GHCR stack (`docker-compose.prod.yml`) |
 | **CI/CD** | `GitHub Actions` + `GHCR`, `Jenkins` | Automated build/test/Sonar/Buildx push + manual approval gate (`environment: production` / Jenkins `input`) |
@@ -182,7 +182,7 @@ Aspirra/
 │       ├── SkillService/                   # Implemented (.NET 10, port 5018, schema: skill)
 │       └── <12 Planned Services>/          # Dockerfile stubs (StudyPlanner, Scheduling, Adaptation, Career, Portfolio,
 │                                           # JobPreparation, Analytics, Prediction, AICoach, Dashboard, StudyGroup, Administration)
-├── tests/                                  # 8 xUnit + Moq + Coverlet test projects (188/188 passing tests)
+├── tests/                                  # 8 xUnit + Moq + Coverlet test projects (190/190 passing tests)
 ├── .env.example                            # Environment variable template
 ├── .gitignore                              # Ignores bin/, obj/, artifacts/, .env, k8s/secret.yaml
 ├── AGENTS.md                               # Project conventions, ownership, Jira, and CI/CD guardrails
@@ -341,7 +341,7 @@ kubectl rollout history deployment/academic-service -n aspirra
 
 ### Tests, Coverage & EF Core Migrations
 
-Run the full automated test suite (**188/188 tests** across all 8 test projects) with OpenCover coverage:
+Run the full automated test suite (**190/190 tests** across all 8 test projects) with OpenCover coverage:
 
 ```bash
 dotnet test Aspirra.slnx -c Release \
@@ -367,7 +367,7 @@ Aspirra automates continuous integration, static analysis, container publishing,
 
 ```mermaid
 flowchart LR
-    A["Push / PR to develop or main"] --> B["1. Restore, Build & Test (188/188 + OpenCover)"]
+    A["Push / PR to develop or main"] --> B["1. Restore, Build & Test (190/190 + OpenCover)"]
     B --> C["2. SonarCloud Quality Gate (AIU-SoftWave_Aspirra)"]
     B --> D["3. Docker Buildx & Push 8 Images to GHCR"]
     C --> E{"4. Manual Approval Gate (environment: production)"}
@@ -380,7 +380,7 @@ flowchart LR
 
 | Stage / Job | Trigger / Condition | Actions & Verification |
 | --- | --- | --- |
-| **1. `test`** | Every `push` and `pull_request` on `develop` / `main` | `dotnet restore Aspirra.slnx` → `dotnet build -c Release` → `dotnet test` (`188/188` passed across 8 test projects) with `coverlet.runsettings` OpenCover output → uploads `test-coverage` artifact |
+| **1. `test`** | Every `push` and `pull_request` on `develop` / `main` | `dotnet restore Aspirra.slnx` → `dotnet build -c Release` → `dotnet test` (`190/190` passed across 8 test projects) with `coverlet.runsettings` OpenCover output → uploads `test-coverage` artifact |
 | **2. `sonar`** | `needs: test` (when `SONAR_TOKEN` is set) | Downloads coverage → installs JDK 21 & `dotnet-sonarscanner` → runs SonarCloud analysis (`/k:"AIU-SoftWave_Aspirra"`, `/o:"aboosalh"`, `/d:sonar.qualitygate.wait=true`) |
 | **3. `docker`** | `needs: test` (8-service matrix) | Uses Docker Buildx to build all 8 `.NET 10` services and pushes `:latest` and `:<sha>` tags to `ghcr.io/aiu-softwave/aspirra/<service>` on non-PR pushes |
 | **4. `deploy-ec2`** | `needs: [test, sonar, docker]`, `push` to `main`/`develop`, `environment: production` (**Manual Approval**) | Pauses for Required Reviewer approval → copies `docker-compose.prod.yml` to AWS EC2 (`~/aspirra/`) via SSH/SCP → pulls GHCR images and starts containers → verifies HTTP `200` on `/health` for ports `5011`–`5018` |
@@ -409,7 +409,7 @@ Tracked in Jira Scrum ([Board `1`](https://aspirra.atlassian.net/jira/software/p
 | Sprint | Jira ID | Focus | Dates | State | Items | Planned (SP) | Completed (SP) | Velocity | Commitment Error |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | ---: |
 | **Sprint 1 — Foundation** | `1` / `6` | Core academic foundation, 6 `.NET 10` services, Docker Compose, CI | `2026-10-22` → `2026-11-04` *(closed `2026-10-28`)* | Closed | 16 stories (`SCRUM-101`–`144`) | `46` | `46` | `46 SP/sprint` (`92.0%` of 50 SP) | `0.0%` |
-| **Sprint 2 — Design & DevOps** | `39` | PM2 UML design sets, `SkillService` & `NotificationService`, Moq coverage (`188/188`), SonarCloud, Jenkins | `2026-11-12` → `2026-11-28` | Active *(close-out `2026-11-28`)* | 15 tasks (`SCRUM-175`–`189`) | `48` | `48` | `48 SP/sprint` (`96.0%` of 50 SP) | `0.0%` |
+| **Sprint 2 — Design & DevOps** | `39` | PM2 UML design sets, `SkillService` & `NotificationService`, Moq coverage (`190/190`), SonarCloud, Jenkins | `2026-11-12` → `2026-11-28` | Active *(close-out `2026-11-28`)* | 15 tasks (`SCRUM-175`–`189`) | `48` | `48` | `48 SP/sprint` (`96.0%` of 50 SP) | `0.0%` |
 | **Sprint 3 — Design, DevOps & Final Delivery** | `72` | PM3 design & DevOps (`33 SP`) + PM4 final delivery (`15 SP`: `v1.0.0`, README, demo video) | `2026-11-29` → `2026-12-19` *(snapshot `2026-12-15`)* | Active | 16 tasks (`SCRUM-192`–`207`) | `48` | `0` *(19 SP In Progress)* | Target: `48 SP` | `-100.0%` mid-sprint *(target `0.0%`)* |
 | **Total (Sprints 1–3)** | `1/6`, `39`, `72` | **Product increment + PM2 + PM3/PM4 delivery** | **`2026-10-22` → `2026-12-19`** | — | **47 items** | **`142`** | **`94`** *(48 active)* | **`47.0 SP/sprint` avg (S1–S2)** | **`-2.1%` vs. C9 cumulative (`145 SP`)** |
 
