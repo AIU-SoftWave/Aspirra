@@ -55,7 +55,11 @@ using (var scope = app.Services.CreateScope())
     {
         try
         {
-            if (!dbContext.Database.IsRelational()) { break; }
+            if (!dbContext.Database.IsRelational())
+            {
+                app.Logger.LogInformation("Skipping EF Core migrations for non-relational provider.");
+                break;
+            }
             await dbContext.Database.MigrateAsync();
             break;
         }

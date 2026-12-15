@@ -56,7 +56,11 @@ static async Task EnsureDatabaseAsync(WebApplication app)
         {
             using var scope = app.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<CourseDbContext>();
-            if (!db.Database.IsRelational()) { return; }
+            if (!db.Database.IsRelational())
+            {
+                app.Logger.LogInformation("Skipping EF Core migrations for non-relational provider.");
+                return;
+            }
             await db.Database.MigrateAsync();
             return;
         }
