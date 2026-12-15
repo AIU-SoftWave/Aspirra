@@ -55,6 +55,7 @@ using (var scope = app.Services.CreateScope())
     {
         try
         {
+            if (!dbContext.Database.IsRelational()) { break; }
             await dbContext.Database.MigrateAsync();
             break;
         }

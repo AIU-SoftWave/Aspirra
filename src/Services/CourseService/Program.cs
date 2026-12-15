@@ -56,6 +56,7 @@ static async Task EnsureDatabaseAsync(WebApplication app)
         {
             using var scope = app.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<CourseDbContext>();
+            if (!db.Database.IsRelational()) { return; }
             await db.Database.MigrateAsync();
             return;
         }
