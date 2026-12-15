@@ -22,7 +22,7 @@ builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<ICourse, CourseService>();
 
 var assessmentServiceUrl = builder.Configuration["Services:AssessmentService"]
-    ?? "http://assessment-service:8080";
+    ?? new UriBuilder(Uri.UriSchemeHttp, "assessment-service", 8080).Uri.ToString();
 
 builder.Services.AddHttpClient<IAssessmentClient, HttpAssessmentClient>(client =>
 {
@@ -56,6 +56,11 @@ static async Task EnsureDatabaseAsync(WebApplication app)
         {
             using var scope = app.Services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<CourseDbContext>();
+            if (!db.Database.IsRelational())
+            {
+                app.Logger.LogInformation("Skipping EF Core migrations for non-relational provider.");
+                return;
+            }
             await db.Database.MigrateAsync();
             return;
         }
