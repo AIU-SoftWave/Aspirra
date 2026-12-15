@@ -18,6 +18,8 @@ skinparam actor {
 skinparam component {
   BackgroundColor #EFF6FF
   BorderColor #1D4ED8
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
 }
 skinparam interface {
   BackgroundColor #FFFFFF
@@ -28,21 +30,29 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Assessment Service (FR-04) | Owner: Ahmed Mohamed Ahmed
+title Level 2: Component Diagram - Assessment Service (FR-04) | Owner: Ahmed Mohamed Ahmed (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "IAssessment" as p_iassess
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nAssessment Service" as assessmentContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nAssessment Service (.NET 10)" as assessmentContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_db
 
   component "Assessment API Controllers\n(Assignments, Exams, Assessments, Courses)" as ctrl
+  component "HealthController\n(/health)" as healthCtrl
   component "AssessmentService" as svc
   component "EfAssessmentRepository" as repo
   component "AssessmentDbContext" as dbctx
 
+  ctrl -[hidden]right- healthCtrl
   port_in -- ctrl
+  port_health -- healthCtrl
   ctrl -(0- svc : IAssessment
   svc -(0- repo : IAssessmentRepository
   repo --> dbctx : uses
@@ -53,6 +63,9 @@ database "Aspirra DB\n(assessment schema:\nAssignments, Exams)" as db <<database
 
 student --( p_iassess
 p_iassess -- port_in
+
+k8sProm --( p_ihealth
+p_ihealth -- port_health
 
 port_db -(0- db : IAssessmentDB
 

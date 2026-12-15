@@ -5,8 +5,8 @@ skinparam shadowing false
 skinparam defaultFontName Segoe UI
 skinparam backgroundColor #FFFFFF
 skinparam ArrowColor #334155
-skinparam nodesep 35
-skinparam ranksep 45
+skinparam nodesep 45
+skinparam ranksep 48
 skinparam port {
   BackgroundColor #FFFFFF
   BorderColor #1E3A8A
@@ -20,6 +20,8 @@ skinparam component {
   BorderColor #1D4ED8
   BackgroundColor<<service>> #FFFFFF
   BorderColor<<service>> #2563EB
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
 }
 skinparam interface {
   BackgroundColor #FFFFFF
@@ -30,35 +32,49 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Skill Service (FR-10) | Owner: Arwa Mohey Hamdy
+title Level 2: Component Diagram - Skill Service (FR-10) | Owner: Arwa Mohey Hamdy (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "ISkill" as p_iskill
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nSkill Service" as skillContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nSkill Service (.NET 10)" as skillContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_career
   portout " " as port_db
 
+  component "SkillsController\n(/api/skills)" as ctrl
+  component "HealthController\n(/health)" as healthCtrl
   component "SkillService" as svc
-  component "GapAnalyzer" as analyzer
   component "SkillRepository" as repo
+  component "SkillDbContext" as dbctx
 
-  port_in -- svc
-  svc -(0- analyzer : IGapAnalyzer
+  ctrl -[hidden]right- healthCtrl
+  port_in -- ctrl
+  port_health -- healthCtrl
+  ctrl -(0- svc : ISkill
   svc -(0- repo : ISkillRepository
+  repo --> dbctx : uses
 
   svc -- port_career
-  repo -- port_db
+  dbctx -- port_db
 }
 
-component "Career Service" as careerSvc <<service>>
-database "Aspirra DB\n(skill schema:\nSkills, SkillGaps)" as db <<database>>
+component "Career Service\n[Planned]" as careerSvc <<service>>
+database "Aspirra DB\n(skill schema:\nSkills)" as db <<database>>
+careerSvc -[hidden]right- db
 
 student --( p_iskill
 p_iskill -- port_in
 
-port_career -(0- careerSvc : ICareer
+k8sProm --( p_ihealth
+p_ihealth -- port_health
+
+port_career -(0- careerSvc : ICareer (planned)
 port_db -(0- db : ISkillDB
 
 legend bottom

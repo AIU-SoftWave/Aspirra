@@ -5,8 +5,8 @@ skinparam shadowing false
 skinparam defaultFontName Segoe UI
 skinparam backgroundColor #FFFFFF
 skinparam ArrowColor #334155
-skinparam nodesep 14
-skinparam ranksep 65
+skinparam nodesep 18
+skinparam ranksep 68
 skinparam port {
   BackgroundColor #FFFFFF
   BorderColor #1E3A8A
@@ -37,7 +37,7 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 1: Container Diagram - Aspirra (Student Success & Career Planner)
+title Level 1: Container Diagram - Aspirra (Student Success & Career Planner — PM3)
 
 actor "Student" as student
 actor "Administrator" as admin
@@ -64,7 +64,7 @@ interface "INotification" as ext_inotif
 interface "IStudyGroup" as ext_igroup
 interface "IAdministration" as ext_iadmin
 
-component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
+component "<<system>>\nAspirra (Modular Monolith · K8s / Docker)" as aspirra {
   ' Provided boundary ports
   portin " " as p_student
   portin " " as p_goal
@@ -87,44 +87,45 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   portin " " as p_group
   portin " " as p_admin
 
-  ' Required external / persistence boundary ports
+  ' Required external / persistence & observability boundary ports
   portout " " as p_ai
   portout " " as p_email
   portout " " as p_db
+  portout " " as p_health
 
   package "Owner: Ahmed Mohamed Ahmed" as g_ahmed {
-    component "Student Service\n(FR-01)" as studentSvc <<service>>
-    component "Academic Service\n(FR-02)" as academicSvc <<service>>
-    component "Course Service\n(FR-03)" as courseSvc <<service>>
-    component "Assessment Service\n(FR-04)" as assessmentSvc <<service>>
+    component "Student Service\n(FR-01) [.NET 10 · /health]" as studentSvc <<service>> #ECFDF5
+    component "Academic Service\n(FR-02) [.NET 10 · /health]" as academicSvc <<service>> #ECFDF5
+    component "Course Service\n(FR-03) [.NET 10 · /health]" as courseSvc <<service>> #ECFDF5
+    component "Assessment Service\n(FR-04) [.NET 10 · /health]" as assessmentSvc <<service>> #ECFDF5
   }
 
   package "Owner: Yomna Mohamed Fekry" as g_yomna {
-    component "Goal Planner Service\n(FR-05)" as goalPlannerSvc <<service>>
-    component "Study Planner Service\n(FR-06)" as studyPlannerSvc <<service>>
-    component "Scheduling Service\n(FR-07)" as schedulingSvc <<service>>
-    component "Adaptation Service\n(FR-08)" as adaptationSvc <<service>>
+    component "Goal Planner Service\n(FR-05) [.NET 10 · /health]" as goalPlannerSvc <<service>> #ECFDF5
+    component "Study Planner Service\n(FR-06) [Planned]" as studyPlannerSvc <<service>>
+    component "Scheduling Service\n(FR-07) [Planned]" as schedulingSvc <<service>>
+    component "Adaptation Service\n(FR-08) [Planned]" as adaptationSvc <<service>>
   }
 
   package "Owner: Arwa Mohey Hamdy" as g_arwa {
-    component "Career Service\n(FR-09)" as careerSvc <<service>>
-    component "Skill Service\n(FR-10)" as skillSvc <<service>>
-    component "Portfolio Service\n(FR-11)" as portfolioSvc <<service>>
-    component "Job Preparation Service\n(FR-12)" as jobPrepSvc <<service>>
+    component "Career Service\n(FR-09) [Planned]" as careerSvc <<service>>
+    component "Skill Service\n(FR-10) [.NET 10 · /health]" as skillSvc <<service>> #ECFDF5
+    component "Portfolio Service\n(FR-11) [Planned]" as portfolioSvc <<service>>
+    component "Job Preparation Service\n(FR-12) [Planned]" as jobPrepSvc <<service>>
   }
 
   package "Owner: Mostafa Khamis Abozead" as g_mostafa {
-    component "Habit Service\n(FR-13)" as habitSvc <<service>>
-    component "Analytics Service\n(FR-14)" as analyticsSvc <<service>>
-    component "Prediction Service\n(FR-15)" as predictionSvc <<service>>
-    component "AI Coach Service\n(FR-16)" as aiCoachSvc <<service>>
+    component "Habit Service\n(FR-13) [.NET 10 · /health]" as habitSvc <<service>> #ECFDF5
+    component "Analytics Service\n(FR-14) [Planned]" as analyticsSvc <<service>>
+    component "Prediction Service\n(FR-15) [Planned]" as predictionSvc <<service>>
+    component "AI Coach Service\n(FR-16) [Planned]" as aiCoachSvc <<service>>
   }
 
   package "Owner: Muhammed Hany Hamdy" as g_muhammed {
-    component "Dashboard Service\n(FR-17)" as dashboardSvc <<service>>
-    component "Notification Service\n(FR-18)" as notificationSvc <<service>>
-    component "Study Group Service\n(FR-19)" as studyGroupSvc <<service>>
-    component "Administration Service\n(FR-20)" as adminSvc <<service>>
+    component "Dashboard Service\n(FR-17) [Planned]" as dashboardSvc <<service>>
+    component "Notification Service\n(FR-18) [.NET 10 · /health]" as notificationSvc <<service>> #ECFDF5
+    component "Study Group Service\n(FR-19) [Planned]" as studyGroupSvc <<service>>
+    component "Administration Service\n(FR-20) [Planned]" as adminSvc <<service>>
   }
 
   ' Delegation from provided boundary ports to owning service containers
@@ -193,12 +194,20 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   g_arwa -- p_db
   g_mostafa -- p_db
   g_muhammed -- p_db
+
+  ' Health & metrics probe delegation to observability port
+  g_ahmed -- p_health
+  goalPlannerSvc -- p_health
+  skillSvc -- p_health
+  habitSvc -- p_health
+  notificationSvc -- p_health
 }
 
-' External Systems & Shared Database
+' External Systems, Observability & Shared Database
 component "AI Provider\n(External LLM API)" as aiProvider <<external>>
 component "Email Gateway\n(External Email Service)" as emailGateway <<external>>
 database "Aspirra Database\n(PostgreSQL 16)\n20 isolated schemas\n(no cross-service DB reads)" as sharedDb <<database>>
+component "Prometheus & Grafana\n(Metrics, /health & Alerts)" as observability <<external>>
 
 ' Wire provided lollipops to boundary ports
 ext_istudent -- p_student
@@ -227,18 +236,21 @@ student --( ext_istudent
 student --( ext_idash
 admin --( ext_iadmin
 
-' Required external & database assembly connectors
+' Required external, database & observability assembly connectors
 p_ai -(0- aiProvider : IAIProvider
 p_email -(0- emailGateway : IEmailGateway
 p_db -(0- sharedDb : IPersistence (per-service schemas)
+p_health -0)- observability : IHealthCheck / /metrics
+aiProvider -[hidden]right- observability
 
 legend bottom
   |= Symbol |= UML Meaning |
-  | <<service>> component | ASP.NET Core service container (one per FR-01..FR-20) |
-  | Square on boundary | Port (provided portin on left, required portout on right) |
+  | <<service>> (green tint) | Implemented .NET 10 service container (8 services, EF Core + /health) |
+  | <<service>> (white) | Planned ASP.NET Core service container (12 services, FR-06..FR-20) |
+  | Square on boundary | Port (provided portin on left, required/probe portout on right) |
   | Circle (lollipop) | Provided interface exposed by a service/system |
   | Half-circle (socket) | Required interface consumed by an actor or service |
   | Ball-and-socket -(0- | Assembly connector: requiring side (socket) -> providing side (lollipop) |
-  | <<external>> / <<database>> | External third-party system / PostgreSQL 16 (isolated per-service schemas) |
+  | <<external>> / <<database>> | External system or PM3 observability / PostgreSQL 16 (20 isolated schemas) |
 endlegend
 @enduml

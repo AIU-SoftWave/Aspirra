@@ -20,6 +20,8 @@ skinparam component {
   BorderColor #1D4ED8
   BackgroundColor<<service>> #FFFFFF
   BorderColor<<service>> #2563EB
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
 }
 skinparam interface {
   BackgroundColor #FFFFFF
@@ -30,23 +32,31 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Course Service (FR-03) | Owner: Ahmed Mohamed Ahmed
+title Level 2: Component Diagram - Course Service (FR-03) | Owner: Ahmed Mohamed Ahmed (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "ICourse" as p_icourse
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nCourse Service" as courseContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nCourse Service (.NET 10)" as courseContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_assess
   portout " " as port_db
 
   component "CoursesController\n(/api/courses)" as ctrl
+  component "Health Endpoint\n(/health)" as healthCtrl
   component "CourseService" as svc
   component "CourseRepository" as repo
   component "HttpAssessmentClient" as client
   component "CourseDbContext" as dbctx
 
+  ctrl -[hidden]right- healthCtrl
   port_in -- ctrl
+  port_health -- healthCtrl
   ctrl -(0- svc : ICourse
   svc -(0- repo : ICourseRepository
   svc -(0- client : IAssessmentClient
@@ -55,11 +65,14 @@ component "<<container>>\nCourse Service" as courseContainer {
   dbctx -- port_db
 }
 
-component "Assessment Service" as assessSvc <<service>>
+component "Assessment Service\n[.NET 10]" as assessSvc <<service>>
 database "Aspirra DB\n(course schema:\nCourses, CourseEnrollments)" as db <<database>>
 
 student --( p_icourse
 p_icourse -- port_in
+
+k8sProm --( p_ihealth
+p_ihealth -- port_health
 
 port_assess -(0- assessSvc : IAssessment
 port_db -(0- db : ICourseDB

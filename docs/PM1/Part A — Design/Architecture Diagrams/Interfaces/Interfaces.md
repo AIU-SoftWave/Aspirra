@@ -180,7 +180,10 @@ Sources of truth: `docs/proposal/04-B4-functional-requirements.md` (FR-01–FR-2
 
 ## Notes
 
-- Every service container exposes one provided interface; other containers consume it only through the required-interface operations listed above.
+- Every service container exposes one domain provided interface; other containers consume it only through the required-interface operations listed above.
 - Each service owns its data and schema. Interfaces exchange identifiers and DTOs; no service reads another service's database directly.
-- Implemented interfaces for Sprint 1 are traceable to code: `src/Services/StudentService/Interfaces/IStudentProfile.cs`, `src/Services/AcademicService/Interfaces/IGoal.cs`, `src/Services/CourseService/Interfaces/ICourse.cs`, `src/Services/AssessmentService/Interfaces/IAssessment.cs`, `src/Services/GoalPlannerService/Interfaces/IGoalPlanner.cs`, `src/Services/HabitService/Interfaces/IHabit.cs`.
-- The external required interfaces map to configuration placeholders in `.env.example` (`AI_PROVIDER_API_KEY`) and the Notification Service's email settings (`EMAIL_GATEWAY_API_KEY`).
+- Implemented interfaces (8 services across PM1/PM2/PM3) are traceable to code:
+  - Provided domain interfaces: `src/Services/StudentService/Interfaces/IStudentProfile.cs`, `src/Services/AcademicService/Interfaces/IGoal.cs`, `src/Services/CourseService/Interfaces/ICourse.cs`, `src/Services/AssessmentService/Interfaces/IAssessment.cs`, `src/Services/GoalPlannerService/Interfaces/IGoalPlanner.cs`, `src/Services/SkillService/Interfaces/ISkill.cs`, `src/Services/HabitService/Interfaces/IHabit.cs`, `src/Services/NotificationService/Interfaces/INotification.cs`.
+  - Implemented cross-service & external adapters: `src/Services/CourseService/Services/HttpAssessmentClient.cs` (`IAssessmentClient` → `AssessmentService`), `src/Services/GoalPlannerService/Clients/HttpGoalClient.cs` (`IGoalClient` → `AcademicService`), `src/Services/GoalPlannerService/Services/MockAIProvider.cs` (`IAIProvider`), `src/Services/NotificationService/Clients/HttpAssessmentClient.cs` (`IAssessment` → `AssessmentService`), `src/Services/NotificationService/Gateways/LoggingEmailGateway.cs` (`IEmailGateway`).
+  - Operational health interface (`IHealthCheck` / `GET /health`): exposed by all 8 implemented services (`Controllers/HealthController.cs` in 7 services; `app.MapGet("/health", ...)` in `CourseService/Program.cs`) for Kubernetes liveness/readiness probes and Prometheus monitoring.
+- The external required interfaces map to configuration placeholders in `.env.example` (`AI_PROVIDER_API_KEY`) and Notification Service's email gateway settings (`EMAIL_GATEWAY_API_KEY`).

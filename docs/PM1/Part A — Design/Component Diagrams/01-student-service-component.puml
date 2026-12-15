@@ -18,6 +18,8 @@ skinparam actor {
 skinparam component {
   BackgroundColor #EFF6FF
   BorderColor #1D4ED8
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
 }
 skinparam interface {
   BackgroundColor #FFFFFF
@@ -28,21 +30,29 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Student Service (FR-01) | Owner: Ahmed Mohamed Ahmed
+title Level 2: Component Diagram - Student Service (FR-01) | Owner: Ahmed Mohamed Ahmed (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "IStudentProfile" as p_istudent
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nStudent Service" as studentContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nStudent Service (.NET 10)" as studentContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_db
 
   component "ProfilesController\n(/api/profiles)" as ctrl
+  component "HealthController\n(/health)" as healthCtrl
   component "StudentProfileService" as svc
   component "ProfileRepository" as repo
   component "StudentDbContext" as dbctx
 
+  ctrl -[hidden]right- healthCtrl
   port_in -- ctrl
+  port_health -- healthCtrl
   ctrl -(0- svc : IStudentProfile
   svc -(0- repo : IProfileRepository
   repo --> dbctx : uses
@@ -53,6 +63,9 @@ database "Aspirra DB\n(student schema:\nProfiles, TimeSlots)" as db <<database>>
 
 student --( p_istudent
 p_istudent -- port_in
+
+k8sProm --( p_ihealth
+p_ihealth -- port_health
 
 port_db -(0- db : IStudentDB
 
