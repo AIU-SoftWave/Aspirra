@@ -11,7 +11,7 @@ Every student has big goals, but turning them into daily action is the hard part
 > **SonarCloud:** [AIU-SoftWave_Aspirra](https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra)  
 > **Demo Video:** `[Demo Video — Pending Final Upload (see docs/PM4/demo-video-script.md)]`
 
----
+## Contents
 
 ## Contents
 
@@ -30,7 +30,7 @@ Every student has big goals, but turning them into daily action is the hard part
 - [Deliverables, Traceability & Useful Links](#deliverables-traceability--useful-links)
 - [License](#license)
 
----
+University students often manage courses, assignments, exams, academic goals, personal habits, skill development, and career preparation using separate tools. This can make it difficult to prioritize tasks, create realistic schedules, track progress, and adapt when deadlines or workloads change.
 
 ## Project Overview & Core Flow
 
@@ -205,7 +205,7 @@ Aspirra/
 - `.NET 10 SDK` (for running tests or EF migrations locally)
 - `Minikube` + `kubectl` (for Option B)
 
----
+## Development Workflow
 
 ### Option A: Docker Compose
 
