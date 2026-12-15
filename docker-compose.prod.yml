@@ -1,0 +1,202 @@
+services:
+  aspirra-db:
+    image: postgres:16
+    container_name: aspirra-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aspirra_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aspirra_password}
+      POSTGRES_DB: ${POSTGRES_DB:-aspirra}
+    volumes:
+      - aspirra_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - aspirra-network
+
+  student-service:
+    image: ghcr.io/aiu-softwave/aspirra/student-service:latest
+    container_name: aspirra-student-service
+    restart: unless-stopped
+    ports:
+      - "5011:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  academic-service:
+    image: ghcr.io/aiu-softwave/aspirra/academic-service:latest
+    container_name: aspirra-academic-service
+    restart: unless-stopped
+    ports:
+      - "5012:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  course-service:
+    image: ghcr.io/aiu-softwave/aspirra/course-service:latest
+    container_name: aspirra-course-service
+    restart: unless-stopped
+    ports:
+      - "5013:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+      assessment-service:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+      Services__AssessmentService: http://assessment-service:8080
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  assessment-service:
+    image: ghcr.io/aiu-softwave/aspirra/assessment-service:latest
+    container_name: aspirra-assessment-service
+    restart: unless-stopped
+    ports:
+      - "5014:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  goal-planner-service:
+    image: ghcr.io/aiu-softwave/aspirra/goal-planner-service:latest
+    container_name: aspirra-goal-planner-service
+    restart: unless-stopped
+    ports:
+      - "5015:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+      academic-service:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+      Services__AcademicService: http://academic-service:8080
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  habit-service:
+    image: ghcr.io/aiu-softwave/aspirra/habit-service:latest
+    container_name: aspirra-habit-service
+    restart: unless-stopped
+    ports:
+      - "5016:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  notification-service:
+    image: ghcr.io/aiu-softwave/aspirra/notification-service:latest
+    container_name: aspirra-notification-service
+    restart: unless-stopped
+    ports:
+      - "5017:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+      assessment-service:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+      Services__AssessmentService: http://assessment-service:8080
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+  skill-service:
+    image: ghcr.io/aiu-softwave/aspirra/skill-service:latest
+    container_name: aspirra-skill-service
+    restart: unless-stopped
+    ports:
+      - "5018:8080"
+    depends_on:
+      aspirra-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Default: Host=aspirra-db;Port=5432;Database=${POSTGRES_DB:-aspirra};Username=${POSTGRES_USER:-aspirra_user};Password=${POSTGRES_PASSWORD:-aspirra_password}
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - aspirra-network
+
+volumes:
+  aspirra_db_data:
+
+networks:
+  aspirra-network:
+    driver: bridge
