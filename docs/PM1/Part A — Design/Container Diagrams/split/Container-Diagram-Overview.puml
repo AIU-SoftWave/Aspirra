@@ -37,10 +37,11 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 1: Container Diagram — Aspirra Overview (All 20 Services by Owner)
+title Level 1: Container Diagram — Aspirra Overview (All 20 Services by Owner — PM3)
 
 actor "Student" as student
 actor "Administrator" as admin
+actor "Administrator\n(Ops)" as admin_ops
 
 interface "IStudentProfile" as ext_istudent
 interface "IGoal" as ext_igoal
@@ -63,7 +64,7 @@ interface "INotification" as ext_inotif
 interface "IStudyGroup" as ext_igroup
 interface "IAdministration" as ext_iadmin
 
-component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
+component "<<system>>\nAspirra (Modular Monolith · K8s / Docker)" as aspirra {
   portin " " as p_student
   portin " " as p_goal
   portin " " as p_course
@@ -88,40 +89,41 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   portout " " as p_ai
   portout " " as p_email
   portout " " as p_db
+  portout " " as p_health
 
   package "Owner: Ahmed Mohamed Ahmed" as g_ahmed {
-    component "Student Service\n(FR-01)" as studentSvc <<service>>
-    component "Academic Service\n(FR-02)" as academicSvc <<service>>
-    component "Course Service\n(FR-03)" as courseSvc <<service>>
-    component "Assessment Service\n(FR-04)" as assessmentSvc <<service>>
+    component "Student Service\n(FR-01) [.NET 10 · /health]" as studentSvc <<service>> #ECFDF5
+    component "Academic Service\n(FR-02) [.NET 10 · /health]" as academicSvc <<service>> #ECFDF5
+    component "Course Service\n(FR-03) [.NET 10 · /health]" as courseSvc <<service>> #ECFDF5
+    component "Assessment Service\n(FR-04) [.NET 10 · /health]" as assessmentSvc <<service>> #ECFDF5
   }
 
   package "Owner: Yomna Mohamed Fekry" as g_yomna {
-    component "Goal Planner Service\n(FR-05)" as goalPlannerSvc <<service>>
-    component "Study Planner Service\n(FR-06)" as studyPlannerSvc <<service>>
-    component "Scheduling Service\n(FR-07)" as schedulingSvc <<service>>
-    component "Adaptation Service\n(FR-08)" as adaptationSvc <<service>>
+    component "Goal Planner Service\n(FR-05) [.NET 10 · /health]" as goalPlannerSvc <<service>> #ECFDF5
+    component "Study Planner Service\n(FR-06) [Planned]" as studyPlannerSvc <<service>>
+    component "Scheduling Service\n(FR-07) [Planned]" as schedulingSvc <<service>>
+    component "Adaptation Service\n(FR-08) [Planned]" as adaptationSvc <<service>>
   }
 
   package "Owner: Arwa Mohey Hamdy" as g_arwa {
-    component "Career Service\n(FR-09)" as careerSvc <<service>>
-    component "Skill Service\n(FR-10)" as skillSvc <<service>>
-    component "Portfolio Service\n(FR-11)" as portfolioSvc <<service>>
-    component "Job Preparation Service\n(FR-12)" as jobPrepSvc <<service>>
+    component "Career Service\n(FR-09) [Planned]" as careerSvc <<service>>
+    component "Skill Service\n(FR-10) [.NET 10 · /health]" as skillSvc <<service>> #ECFDF5
+    component "Portfolio Service\n(FR-11) [Planned]" as portfolioSvc <<service>>
+    component "Job Preparation Service\n(FR-12) [Planned]" as jobPrepSvc <<service>>
   }
 
   package "Owner: Mostafa Khamis Abozead" as g_mostafa {
-    component "Habit Service\n(FR-13)" as habitSvc <<service>>
-    component "Analytics Service\n(FR-14)" as analyticsSvc <<service>>
-    component "Prediction Service\n(FR-15)" as predictionSvc <<service>>
-    component "AI Coach Service\n(FR-16)" as aiCoachSvc <<service>>
+    component "Habit Service\n(FR-13) [.NET 10 · /health]" as habitSvc <<service>> #ECFDF5
+    component "Analytics Service\n(FR-14) [Planned]" as analyticsSvc <<service>>
+    component "Prediction Service\n(FR-15) [Planned]" as predictionSvc <<service>>
+    component "AI Coach Service\n(FR-16) [Planned]" as aiCoachSvc <<service>>
   }
 
   package "Owner: Muhammed Hany Hamdy" as g_muhammed {
-    component "Dashboard Service\n(FR-17)" as dashboardSvc <<service>>
-    component "Notification Service\n(FR-18)" as notificationSvc <<service>>
-    component "Study Group Service\n(FR-19)" as studyGroupSvc <<service>>
-    component "Administration Service\n(FR-20)" as adminSvc <<service>>
+    component "Dashboard Service\n(FR-17) [Planned]" as dashboardSvc <<service>>
+    component "Notification Service\n(FR-18) [.NET 10 · /health]" as notificationSvc <<service>> #ECFDF5
+    component "Study Group Service\n(FR-19) [Planned]" as studyGroupSvc <<service>>
+    component "Administration Service\n(FR-20) [Planned]" as adminSvc <<service>>
   }
 
   p_student -- studentSvc
@@ -155,11 +157,20 @@ component "<<system>>\nAspirra (Modular Monolith)" as aspirra {
   g_arwa -- p_db
   g_mostafa -- p_db
   g_muhammed -- p_db
+
+  g_ahmed -- p_health
+  goalPlannerSvc -- p_health
+  skillSvc -- p_health
+  habitSvc -- p_health
+  notificationSvc -- p_health
 }
 
 component "AI Provider\n(External LLM API)" as aiProvider <<external>>
 component "Email Gateway\n(External Email Service)" as emailGateway <<external>>
 database "Aspirra Database\n(PostgreSQL 16)\n20 isolated schemas" as sharedDb <<database>>
+component "Prometheus\n(Metrics & /health Scraper)" as prometheus <<external>>
+component "Grafana\n(Dashboards & Alerts)" as grafana <<external>>
+interface "IGrafana" as ext_igrafana
 
 ext_istudent -- p_student
 ext_igoal -- p_goal
@@ -189,9 +200,13 @@ admin --( ext_iadmin
 p_ai -(0- aiProvider : IAIProvider
 p_email -(0- emailGateway : IEmailGateway
 p_db -(0- sharedDb : IPersistence
+p_health -0)- prometheus : IHealthCheck / /metrics
+prometheus -0)- grafana : IPromQL
+grafana -- ext_igrafana
+ext_igrafana )-- admin_ops
 
 legend bottom
-  Overview view omitting internal cross-service connectors for readability.
+  Overview view omitting internal cross-service connectors for readability (green = 8 implemented .NET 10 services with /health).
   See Aspirra-Container-Diagram and per-owner split diagrams for full ball-and-socket dependencies.
 endlegend
 @enduml

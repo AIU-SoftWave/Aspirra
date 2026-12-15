@@ -32,13 +32,18 @@ skinparam database {
   BorderColor #334155
 }
 
-title Level 2: Component Diagram - Notification Service (FR-18) | Owner: Muhammed Hany Hamdy
+title Level 2: Component Diagram - Notification Service (FR-18) | Owner: Muhammed Hany Hamdy (PM3)
 
 actor "Student" as student
+component "Kubernetes / Prometheus\n(Probes & Metrics)" as k8sProm <<external>>
 interface "INotification" as p_inotif
+interface "IHealthCheck" as p_ihealth
 
-component "<<container>>\nNotification Service" as notificationContainer {
+student -[hidden]right- k8sProm
+
+component "<<container>>\nNotification Service (.NET 10)" as notificationContainer {
   portin " " as port_in
+  portin " " as port_health
   portout " " as port_assess
   portout " " as port_sched
   portout " " as port_habit
@@ -46,36 +51,49 @@ component "<<container>>\nNotification Service" as notificationContainer {
   portout " " as port_email
   portout " " as port_db
 
+  component "NotificationsController\n(/api/notifications)" as ctrl
+  component "HealthController\n(/health)" as healthCtrl
   component "NotificationService" as svc
-  component "NotificationDispatcher" as dispatcher
+  component "HttpAssessmentClient" as assessClient
+  component "LoggingEmailGateway\n(Email Adapter)" as emailAdapter
   component "NotificationRepository" as repo
+  component "NotificationDbContext" as dbctx
 
-  port_in -- svc
-  svc -(0- dispatcher : INotificationDispatcher
+  port_in -- ctrl
+  port_health -- healthCtrl
+  ctrl -(0- svc : INotification
+  svc -(0- assessClient : IAssessment
+  svc -(0- emailAdapter : IEmailGateway
   svc -(0- repo : INotificationRepository
+  repo --> dbctx : uses
 
-  svc -- port_assess
   svc -- port_sched
   svc -- port_habit
   svc -- port_pred
-  dispatcher -- port_email
-  repo -- port_db
+  emailAdapter -- port_email
+  assessClient -- port_assess
+  dbctx -- port_db
 }
 
-component "Assessment Service" as assessmentSvc <<service>>
-component "Scheduling Service" as schedulingSvc <<service>>
-component "Habit Service" as habitSvc <<service>>
-component "Prediction Service" as predictionSvc <<service>>
+component "Scheduling Service\n[Planned]" as schedulingSvc <<service>>
+component "Habit Service\n[.NET 10]" as habitSvc <<service>>
+component "Prediction Service\n[Planned]" as predictionSvc <<service>>
 component "Email Gateway\n(External Email Service)" as emailGateway <<external>>
+component "Assessment Service\n[.NET 10]" as assessmentSvc <<service>>
 database "Aspirra DB\n(notification schema:\nNotifications)" as db <<database>>
+emailGateway -[hidden]right- assessmentSvc
+assessmentSvc -[hidden]right- db
 
 student --( p_inotif
 p_inotif -- port_in
 
+k8sProm --( p_ihealth
+p_ihealth -- port_health
+
 port_assess -(0- assessmentSvc : IAssessment
-port_sched -(0- schedulingSvc : IScheduling
-port_habit -(0- habitSvc : IHabit
-port_pred -(0- predictionSvc : IPrediction
+port_sched -(0- schedulingSvc : IScheduling (planned)
+port_habit -(0- habitSvc : IHabit (planned)
+port_pred -(0- predictionSvc : IPrediction (planned)
 port_email -(0- emailGateway : IEmailGateway
 port_db -(0- db : INotificationDB
 
