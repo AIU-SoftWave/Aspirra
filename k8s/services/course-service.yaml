@@ -17,6 +17,7 @@ spec:
         app: course-service
         app.kubernetes.io/part-of: aspirra
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: course-service
           image: aspirra/course-service:v1.0
@@ -60,9 +61,11 @@ spec:
             requests:
               cpu: 50m
               memory: 64Mi
+              ephemeral-storage: 64Mi
             limits:
               cpu: 250m
               memory: 256Mi
+              ephemeral-storage: 256Mi
 ---
 apiVersion: v1
 kind: Service

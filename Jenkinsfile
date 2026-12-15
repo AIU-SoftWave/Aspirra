@@ -89,6 +89,7 @@ pipeline {
         }
 
         stage('Manual Approval') {
+            agent none
             when {
                 expression {
                     return !env.CHANGE_ID && (!env.BRANCH_NAME || env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'develop')
@@ -158,10 +159,10 @@ pipeline {
                             '''.stripIndent()
                         }
                     } catch (e) {
-                        if (!credentialsBound) {
-                            echo "Skipping EC2 deployment: required Jenkins credentials ('ec2-host', 'ec2-user', 'ec2-ssh-key') are not configured (${e.message})."
-                        } else {
+                        if (credentialsBound) {
                             throw e
+                        } else {
+                            echo "Skipping EC2 deployment: required Jenkins credentials ('ec2-host', 'ec2-user', 'ec2-ssh-key') are not configured (${e.message})."
                         }
                     }
                 }
