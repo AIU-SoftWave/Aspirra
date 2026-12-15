@@ -336,6 +336,7 @@ spec:
         app: grafana
         app.kubernetes.io/part-of: aspirra
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: grafana
           image: grafana/grafana:11.3.1
@@ -379,9 +380,11 @@ spec:
             requests:
               cpu: 50m
               memory: 128Mi
+              ephemeral-storage: 128Mi
             limits:
               cpu: 300m
               memory: 256Mi
+              ephemeral-storage: 512Mi
       volumes:
         - name: datasources
           configMap:

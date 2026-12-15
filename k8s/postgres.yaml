@@ -34,6 +34,7 @@ spec:
         app: aspirra-db
         app.kubernetes.io/part-of: aspirra
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: postgres
           image: postgres:16
@@ -86,9 +87,11 @@ spec:
             requests:
               cpu: 100m
               memory: 128Mi
+              ephemeral-storage: 128Mi
             limits:
               cpu: 500m
               memory: 384Mi
+              ephemeral-storage: 512Mi
       volumes:
         - name: postgres-storage
           persistentVolumeClaim:
