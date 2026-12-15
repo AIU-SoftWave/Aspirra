@@ -87,6 +87,86 @@ pipeline {
                 archiveArtifacts allowEmptyArchive: true, artifacts: 'artifacts/coverage/**, artifacts/junit/**'
             }
         }
+
+        stage('Manual Approval') {
+            when {
+                expression {
+                    return !env.CHANGE_ID && (!env.BRANCH_NAME || env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'develop')
+                }
+            }
+            options {
+                timeout(time: 30, unit: 'MINUTES')
+            }
+            steps {
+                input message: 'Approve deployment to AWS EC2?', ok: 'Deploy'
+            }
+        }
+
+        stage('Deploy to AWS EC2') {
+            when {
+                expression {
+                    return !env.CHANGE_ID && (!env.BRANCH_NAME || env.BRANCH_NAME == 'main' || env.BRANCH_NAME == 'develop')
+                }
+            }
+            steps {
+                script {
+                    def credentialsBound = false
+                    try {
+                        withCredentials([
+                            string(credentialsId: 'ec2-host', variable: 'EC2_HOST'),
+                            string(credentialsId: 'ec2-user', variable: 'EC2_USER'),
+                            string(credentialsId: 'ec2-ssh-key', variable: 'EC2_SSH_KEY')
+                        ]) {
+                            credentialsBound = true
+                            sh '''#!/usr/bin/env bash
+                                set -euo pipefail
+                                SSH_KEY_FILE="$(mktemp)"
+                                trap 'rm -f "$SSH_KEY_FILE"' EXIT
+                                printf '%s\n' "$EC2_SSH_KEY" > "$SSH_KEY_FILE"
+                                chmod 600 "$SSH_KEY_FILE"
+
+                                ssh -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+                                    "${EC2_USER}@${EC2_HOST}" 'mkdir -p ~/aspirra'
+
+                                scp -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+                                    docker-compose.prod.yml "${EC2_USER}@${EC2_HOST}:~/aspirra/docker-compose.prod.yml"
+
+                                ssh -i "$SSH_KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+                                    "${EC2_USER}@${EC2_HOST}" bash -s <<'EOF'
+                                set -euo pipefail
+                                cd ~/aspirra
+                                docker compose -f docker-compose.prod.yml pull
+                                docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+                                for port in 5011 5012 5013 5014 5015 5016 5017 5018; do
+                                    ok=0
+                                    for attempt in $(seq 1 20); do
+                                        if curl -fsS --max-time 3 "http://127.0.0.1:${port}/health" >/dev/null; then
+                                            ok=1
+                                            break
+                                        fi
+                                        sleep 3
+                                    done
+                                    if [ "$ok" -ne 1 ]; then
+                                        echo "Health check failed on port ${port}" >&2
+                                        docker compose -f docker-compose.prod.yml ps >&2
+                                        exit 1
+                                    fi
+                                    echo "Service on port ${port} is healthy"
+                                done
+                                EOF
+                            '''.stripIndent()
+                        }
+                    } catch (e) {
+                        if (!credentialsBound) {
+                            echo "Skipping EC2 deployment: required Jenkins credentials ('ec2-host', 'ec2-user', 'ec2-ssh-key') are not configured (${e.message})."
+                        } else {
+                            throw e
+                        }
+                    }
+                }
+            }
+        }
     }
 
     post {
