@@ -17,6 +17,7 @@ project.lock.json
 .env
 .env.*
 !.env.example
+k8s/secret.yaml
 
 # IDE
 .idea/
