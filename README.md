@@ -9,9 +9,7 @@ Every student has big goals, but turning them into daily action is the hard part
 > **Repository:** [AIU-SoftWave/Aspirra](https://github.com/AIU-SoftWave/Aspirra)  
 > **Jira Board:** [Aspirra Project — SCRUM Board](https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1)  
 > **SonarCloud:** [AIU-SoftWave_Aspirra](https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra)  
-> **Demo Video:** `[Demo Video — Pending Final Upload (see docs/PM4/demo-video-script.md)]`
-
-## Contents
+> **Demo Video:** [Aspirra PM4 Final Demo](https://drive.google.com/file/d/1p4w3MSatJhG5-JhFRH67CFnzhN1RosYx/view?usp=sharing)
 
 ## Contents
 
@@ -456,7 +454,7 @@ Tracked in Jira Scrum ([Board `1`](https://aspirra.atlassian.net/jira/software/p
   - [Jira Sprint Reports & Burndown](https://aspirra.atlassian.net/jira/software/projects/SCRUM/boards/1/reports)
   - [SonarCloud Quality Dashboard (`AIU-SoftWave_Aspirra`)](https://sonarcloud.io/project/overview?id=AIU-SoftWave_Aspirra)
 - **Demo Video:**
-  - `[Demo Video — Pending Final Upload (see docs/PM4/demo-video-script.md)]`
+  - [Aspirra PM4 Final Demo](https://drive.google.com/file/d/1p4w3MSatJhG5-JhFRH67CFnzhN1RosYx/view?usp=sharing)
 - **Milestone Reports & Documentation:**
   - **Proposal:** [`docs/proposal/proposal.md`](docs/proposal/proposal.md) · [`docs/proposal/proposal.pdf`](docs/proposal/proposal.pdf)
   - **PM1 (Architecture, Component/Class/ERD, Sprint 1):** [`docs/PM1/report.md`](docs/PM1/report.md) · [`docs/PM1/report.pdf`](docs/PM1/report.pdf)
