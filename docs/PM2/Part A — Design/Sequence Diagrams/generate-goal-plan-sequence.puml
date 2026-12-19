@@ -1,0 +1,97 @@
+@startuml
+title Sequence Diagram — Generate Goal Plan, Approve, and Edit Protection
+skinparam shadowing false
+
+actor "Student" as Student
+participant "controller : PlansController" as Controller
+participant "service : GoalPlannerService" as Service
+participant "aiProvider : IAIProvider" as AIProvider
+participant "repository : IPlanDraftRepository" as Repository
+participant "goalClient : IGoalClient" as GoalClient
+participant "draft : PlanDraft" as Draft
+participant "milestone : Milestone" as Milestone
+participant "task : PlanTask" as Task
+
+== 1. Generate Goal Plan (POST /api/plans/generate) ==
+Student -> Controller : 1: POST /api/plans/generate {studentId="student-1", goalId="goal-101", goalText}
+activate Controller
+Controller -> Service : 1.1: GeneratePlanAsync(request)
+activate Service
+Service -> AIProvider : 1.2: GenerateAsync("Prepare for CSE454 final exam")
+activate AIProvider
+
+alt AI throws exception or returns empty milestones [GeneratePlan_WhenAiThrows / EmptyMilestones]
+  AIProvider --> Service : 1.2.1: throw / empty AiPlan
+  deactivate AIProvider
+  Service --> Controller : Failure(503, "AI_UNAVAILABLE")
+  Controller --> Student : 503 Service Unavailable (no AddAsync / SaveChangesAsync)
+else AI returns invalid plan (blank milestone title or DurationHours <= 0) [GeneratePlan_InvalidPlan]
+  AIProvider --> Service : 1.2.1: invalid AiPlan
+  Service --> Controller : Failure(400, "PLAN_INVALID")
+  Controller --> Student : 400 Bad Request (no AddAsync / SaveChangesAsync)
+else valid AI plan [GeneratePlan_WithValidAiPlan_CreatesDraftAndSavesOnce]
+  AIProvider --> Service : 1.2.1: aiPlan
+  Service -> Draft ** : 1.3: <<create>> (draftId="draft-101", status=Draft)
+  Draft -> Milestone ** : 1.4: <<create>> (milestoneId="milestone-1", deadline=2026-12-10)
+  Milestone -> Task ** : 1.5: <<create>> (taskId="task-1", durationHours=3, deadline=2026-12-08)
+  Service -> Repository : 1.6: AddAsync(draft)
+  activate Repository
+  Repository --> Service : added
+  deactivate Repository
+  Service -> Repository : 1.7: SaveChangesAsync()
+  activate Repository
+  Repository --> Service : saved
+  deactivate Repository
+  Service --> Controller : 1.8: Success(draft)
+  Controller --> Student : 1.9: 201 Created {draft}
+end
+deactivate Service
+deactivate Controller
+
+== 2. Approve Plan Draft (POST /api/plans/draft-101/approve) ==
+Student -> Controller : 2: POST /api/plans/draft-101/approve
+activate Controller
+Controller -> Service : 2.1: ApproveAsync("draft-101")
+activate Service
+Service -> Repository : 2.2: GetByIdAsync("draft-101")
+activate Repository
+Repository --> Service : 2.2.1: draft
+deactivate Repository
+
+alt draft.Status == Approved [Approve_WhenAlreadyApproved_IsIdempotent]
+  Service --> Controller : 2.6: Success(draft) (idempotent; no GoalExistsAsync / SaveChangesAsync)
+  Controller --> Student : 2.7: 200 OK {draft}
+else draft.Status == Draft [Approve_DraftWithValidGoal_TransitionsToApprovedAndSavesOnce]
+  Service -> GoalClient : 2.3: GoalExistsAsync("goal-101")
+  activate GoalClient
+  GoalClient --> Service : 2.3.1: true
+  deactivate GoalClient
+  Service -> Draft : 2.4: Approve()
+  activate Draft
+  Draft --> Service : status = Approved
+  deactivate Draft
+  Service -> Repository : 2.5: SaveChangesAsync()
+  activate Repository
+  Repository --> Service : saved
+  deactivate Repository
+  Service --> Controller : 2.6: Success(draft)
+  Controller --> Student : 2.7: 200 OK {draft}
+end
+deactivate Service
+deactivate Controller
+
+== 3. Reject Edit After Approval (PUT /api/plans/draft-101) ==
+Student -> Controller : 3: PUT /api/plans/draft-101 {input}
+activate Controller
+Controller -> Service : 3.1: UpdateDraftAsync("draft-101", input)
+activate Service
+Service -> Repository : 3.2: GetByIdAsync("draft-101")
+activate Repository
+Repository --> Service : 3.2.1: draft (status = Approved)
+deactivate Repository
+Service --> Controller : 3.3: Failure(409, "PLAN_NOT_EDITABLE") (no SaveChangesAsync)
+deactivate Service
+Controller --> Student : 3.4: 409 Conflict {code: "PLAN_NOT_EDITABLE"}
+deactivate Controller
+
+@enduml

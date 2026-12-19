@@ -1,0 +1,144 @@
+@startuml Container-Diagram-Muhammed
+left to right direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #334155
+skinparam nodesep 22
+skinparam ranksep 65
+skinparam port {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A8A
+}
+skinparam actor {
+  BackgroundColor #DBEAFE
+  BorderColor #1E3A8A
+}
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+  FontColor #1E293B
+}
+skinparam component {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+  BackgroundColor<<service>> #FFFFFF
+  BorderColor<<service>> #2563EB
+  BackgroundColor<<dependency>> #F8FAFC
+  BorderColor<<dependency>> #64748B
+  BackgroundColor<<external>> #F1F5F9
+  BorderColor<<external>> #475569
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A8A
+}
+skinparam database {
+  BackgroundColor #F1F5F9
+  BorderColor #334155
+}
+
+title Level 1: Container Diagram — Owner: Muhammed Hany Hamdy (muhammedhanii) — PM3\nFR-17 Dashboard, FR-18 Notification, FR-19 Study Group, FR-20 Administration
+
+actor "Student" as student
+actor "Administrator" as admin
+
+interface "IDashboard" as ext_idash
+interface "INotification" as ext_inotif
+interface "IStudyGroup" as ext_igroup
+interface "IAdministration" as ext_iadmin
+
+component "<<system>>\nAspirra (Modular Monolith · K8s / Docker)" as aspirra {
+  portin " " as p_dash
+  portin " " as p_notif
+  portin " " as p_group
+  portin " " as p_admin
+
+  portout " " as p_email
+  portout " " as p_db_dash
+  portout " " as p_db_notif
+  portout " " as p_db_group
+  portout " " as p_db_admin
+  portout " " as p_health
+
+  package "Owner: Muhammed Hany Hamdy" {
+    component "Dashboard Service\n(FR-17) [Planned]" as dashboardSvc <<service>>
+    component "Notification Service\n(FR-18) [.NET 10 · /health]" as notificationSvc <<service>> #ECFDF5
+    component "Study Group Service\n(FR-19) [Planned]" as studyGroupSvc <<service>>
+    component "Administration Service\n(FR-20) [Planned]" as adminSvc <<service>>
+  }
+
+  package "Peer Services (Providers)" {
+    component "Student Service\n(FR-01) [.NET 10]" as studentSvc <<dependency>> #ECFDF5
+    component "Academic Service\n(FR-02) [.NET 10]" as academicSvc <<dependency>> #ECFDF5
+    component "Assessment Service\n(FR-04) [.NET 10]" as assessmentSvc <<dependency>> #ECFDF5
+    component "Scheduling Service\n(FR-07) [Planned]" as schedulingSvc <<dependency>>
+    component "Adaptation Service\n(FR-08) [Planned]" as adaptationSvc <<dependency>>
+    component "Career Service\n(FR-09) [Planned]" as careerSvc <<dependency>>
+    component "Habit Service\n(FR-13) [.NET 10]" as habitSvc <<dependency>> #ECFDF5
+    component "Analytics Service\n(FR-14) [Planned]" as analyticsSvc <<dependency>>
+    component "Prediction Service\n(FR-15) [Planned]" as predictionSvc <<dependency>>
+  }
+
+  p_dash -- dashboardSvc
+  p_notif -- notificationSvc
+  p_group -- studyGroupSvc
+  p_admin -- adminSvc
+
+  dashboardSvc -(0- academicSvc : IGoal
+  dashboardSvc -(0- schedulingSvc : IScheduling
+  dashboardSvc -(0- adaptationSvc : IAdaptation
+  dashboardSvc -(0- habitSvc : IHabit
+  dashboardSvc -(0- analyticsSvc : IAnalytics
+  dashboardSvc -(0- careerSvc : ICareer
+
+  notificationSvc -(0- assessmentSvc : IAssessment
+  notificationSvc -(0- schedulingSvc : IScheduling
+  notificationSvc -(0- habitSvc : IHabit
+  notificationSvc -(0- predictionSvc : IPrediction
+
+  studyGroupSvc -(0- studentSvc : IStudentProfile
+  studyGroupSvc -(0- academicSvc : IGoal
+  studyGroupSvc -(0- analyticsSvc : IAnalytics
+
+  adminSvc -(0- studentSvc : IStudentProfile
+
+  notificationSvc -- p_email
+
+  dashboardSvc -- p_db_dash
+  notificationSvc -- p_db_notif
+  studyGroupSvc -- p_db_group
+  adminSvc -- p_db_admin
+
+  notificationSvc -- p_health
+}
+
+component "Email Gateway\n(External Email Service)" as emailGateway <<external>>
+database "Aspirra Database\n(PostgreSQL 16)\nSchemas: dashboard, notification,\nstudy_group, administration" as sharedDb <<database>>
+component "Prometheus & Grafana\n(Metrics, /health & Alerts)" as observability <<external>>
+
+ext_idash -- p_dash
+ext_inotif -- p_notif
+ext_igroup -- p_group
+ext_iadmin -- p_admin
+
+student --( ext_idash
+student --( ext_inotif
+student --( ext_igroup
+admin --( ext_iadmin
+
+p_email -(0- emailGateway : IEmailGateway
+p_db_dash -(0- sharedDb : IDashboardDB
+p_db_notif -(0- sharedDb : INotificationDB
+p_db_group -(0- sharedDb : IStudyGroupDB
+p_db_admin -(0- sharedDb : IAdministrationDB
+p_health -0)- observability : IHealthCheck / /metrics
+
+legend bottom
+  |= Symbol |= UML Meaning |
+  | Square on boundary | Boundary port (portin / portout) |
+  | Ball-and-socket -(0- | Assembly connector (requiring -> providing) |
+  | <<service>> / <<dependency>> | Owned service / peer service (green = implemented .NET 10) |
+endlegend
+@enduml

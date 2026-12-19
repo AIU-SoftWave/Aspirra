@@ -1,0 +1,56 @@
+@startuml
+title Object Diagram — Generate Goal Plan (snapshot after draft creation and approval)
+left to right direction
+skinparam shadowing false
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+
+object "<u>controller : PlansController</u>" as Controller {
+  goalPlanner = service
+}
+object "<u>service : GoalPlannerService</u>" as Service {
+  aiProvider = aiProvider
+  repository = repository
+  goalClient = goalClient
+}
+object "<u>aiProvider : IAIProvider</u> «mock»" as AIProvider
+object "<u>repository : IPlanDraftRepository</u> «mock»" as Repository
+object "<u>goalClient : IGoalClient</u> «mock»" as GoalClient
+object "<u>draft : PlanDraft</u>" as Draft {
+  draftId = "draft-101"
+  studentId = "student-1"
+  goalId = "goal-101"
+  goalText = "Prepare for CSE454 final exam"
+  status = Draft -> Approved
+  createdAt = 2026-11-28T10:00:00Z
+  updatedAt = 2026-11-28T10:05:00Z
+}
+object "<u>milestone : Milestone</u>" as Milestone {
+  milestoneId = "milestone-1"
+  draftId = "draft-101"
+  title = "Review Architecture & UML"
+  deadline = 2026-12-10
+  orderIndex = 0
+}
+object "<u>task : PlanTask</u>" as Task {
+  taskId = "task-1"
+  milestoneId = "milestone-1"
+  title = "Practice sequence and state diagrams"
+  durationHours = 3
+  deadline = 2026-12-08
+  dependsOnTaskId = null
+  orderIndex = 0
+}
+
+Controller -- Service : uses IGoalPlanner
+Service -- AIProvider : uses
+Service -- Repository : uses
+Service -- GoalClient : uses
+Service -- Draft : creates / approves
+Repository "1" -- "0..*" Draft : stores
+Draft *-- "1..*" Milestone
+Milestone *-- "1..*" Task
+
+@enduml

@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.obsidian
+
+# .NET
+bin/
+obj/
+.vs/
+TestResults/
+artifacts/
+*.user
+*.suo
+project.lock.json
+
+# Environment
+.env
+.env.*
+!.env.example
+k8s/secret.yaml
+
+# IDE
+.idea/
+.vscode/
